@@ -2481,7 +2481,10 @@
       return new Date(y, m - 1, d).getDay();
     }
     function ensureDayRecord(dateStr) {
-      if (!appDatabase.history[dateStr]) {
+      if (!appDatabase.history || typeof appDatabase.history !== 'object') {
+        appDatabase.history = {};
+      }
+      if (!appDatabase.history[dateStr] || typeof appDatabase.history[dateStr] !== 'object') {
         appDatabase.history[dateStr] = {
           meals: { breakfast: [], lunch: [], dinner: [], snack: [] },
           burnedCal: 0,
@@ -2490,7 +2493,18 @@
           habits: []
         };
       }
-      return appDatabase.history[dateStr];
+      const rec = appDatabase.history[dateStr];
+      if (!rec.meals || typeof rec.meals !== 'object') {
+        rec.meals = { breakfast: [], lunch: [], dinner: [], snack: [] };
+      } else {
+        ['breakfast', 'lunch', 'dinner', 'snack'].forEach(slot => {
+          if (!Array.isArray(rec.meals[slot])) rec.meals[slot] = [];
+        });
+      }
+      if (typeof rec.burnedCal !== 'number') rec.burnedCal = Number(rec.burnedCal) || 0;
+      if (typeof rec.water !== 'number') rec.water = Number(rec.water) || 0;
+      if (!Array.isArray(rec.habits)) rec.habits = [];
+      return rec;
     }
 
     function showToast(message, type = 'success') {
@@ -2596,7 +2610,18 @@
         if (remoteOwner?.passwordHash) {
           localStorage.setItem(OWNER_ACCOUNT_KEY, JSON.stringify({ name: "Huynh Phuc Hau", passwordHash: remoteOwner.passwordHash }));
         }
-        if (activeUserSlot !== 'guest' && remoteDb.history) {
+        if (activeUserSlot !== 'guest' && remoteDb.history && typeof remoteDb.history === 'object') {
+          Object.keys(remoteDb.history).forEach(d => {
+            if (!remoteDb.history[d] || typeof remoteDb.history[d] !== 'object') {
+              remoteDb.history[d] = { meals: { breakfast: [], lunch: [], dinner: [], snack: [] }, burnedCal: 0, water: 0, waist: "70", habits: [] };
+            } else if (!remoteDb.history[d].meals || typeof remoteDb.history[d].meals !== 'object') {
+              remoteDb.history[d].meals = { breakfast: [], lunch: [], dinner: [], snack: [] };
+            } else {
+              ['breakfast', 'lunch', 'dinner', 'snack'].forEach(slot => {
+                if (!Array.isArray(remoteDb.history[d].meals[slot])) remoteDb.history[d].meals[slot] = [];
+              });
+            }
+          });
           const localHistory = appDatabase.history || {};
           const mergedHistory = { ...remoteDb.history };
           for (const dateKey of Object.keys(localHistory)) {
@@ -3060,8 +3085,9 @@
 
     function computeDayTotals(mealsObj) {
       const totals = { cal: 0, carb: 0, pro: 0, fat: 0, fiber: 0, purine: 0 };
+      const safeMeals = mealsObj && typeof mealsObj === 'object' ? mealsObj : {};
       ['breakfast', 'lunch', 'dinner', 'snack'].forEach(slot => {
-        (mealsObj[slot] || []).forEach(it => {
+        (Array.isArray(safeMeals[slot]) ? safeMeals[slot] : []).forEach(it => {
           totals.cal += it.cal; totals.carb += it.carb; totals.pro += it.pro;
           totals.fat += it.fat; totals.fiber += (it.fiber || 0); totals.purine += it.purine;
         });
