@@ -2047,38 +2047,38 @@
 
     const WORKOUT_PLAN = {
       1: {
-        dayName: "Thứ 2", shortLabel: "T2 • Upper Strength", title: "Buổi 1: Upper Body + Máy Chạy Bộ Zone 2", isRest: false,
-        goal: "Tập trung tạ nặng (6–10 reps) phát triển độ dày thân trên, kết thúc bằng Hít đất & 15 phút máy chạy bộ Zone 2 hỗ trợ hạ Triglyceride.",
-        exerciseIds: ["ex_bb_bench", "ex_pullup", "ex_db_ohp", "ex_bb_row", "ex_bb_curl", "ex_pushup_finisher", "ex_treadmill_zone2"]
+        dayName: "Thứ 2", shortLabel: "T2 • Upper Strength", title: "Buổi 1: Upper Body (Ngực - Lưng - Vai - Tay)", isRest: false,
+        goal: "Kích thích toàn diện thân trên lần 1 (Ngực, Lưng Xô, Bay Vai ngang, Tay trước/sau) + 15 phút máy chạy bộ Zone 2 hỗ trợ hạ Triglyceride.",
+        exerciseIds: ["ex_bb_bench", "ex_pullup", "ex_db_ohp", "ex_db_lat_raise", "ex_bb_row", "ex_bb_curl", "ex_diamond_pushup", "ex_treadmill_zone2"]
       },
       2: {
-        dayName: "Thứ 3", shortLabel: "T3 • Lower Strength", title: "Buổi 2: Lower Body (Sức Mạnh Chân & Mông)", isRest: false,
-        goal: "Kích thích nội tiết tố tăng cân tự nhiên qua Squat, RDL kết hợp cụm đá đùi trước & móc đùi sau trên ghế đa năng.",
-        exerciseIds: ["ex_bb_squat", "ex_bb_rdl", "ex_leg_ext", "ex_leg_curl", "ex_hanging_leg"]
-      },
-      3: {
-        dayName: "Thứ 4", shortLabel: "T4 • Nghỉ", title: "Nghỉ Ngơi & Phục Hồi Cơ Bắp", isRest: true,
-        goal: "Ngày vàng để cơ bắp tổng hợp protein và hạ mỡ máu. Ngủ đủ 7.5–8 tiếng, duy trì mục tiêu calo & đạm ít Purine.",
+        dayName: "Thứ 3", shortLabel: "T3 • Nghỉ", title: "Nghỉ Ngơi & Phục Hồi Cơ Bắp", isRest: true,
+        goal: "Ngày nghỉ phục hồi giữa tuần để cơ thân trên tổng hợp protein và hạ mỡ máu. Ngủ đủ 7.5–8 tiếng, duy trì mục tiêu calo & đạm ít Purine.",
         exerciseIds: []
       },
+      3: {
+        dayName: "Thứ 4", shortLabel: "T4 • Lower + Core", title: "Buổi 2: Lower Body & Bụng (Lần 1)", isRest: false,
+        goal: "Tăng sức mạnh & khối lượng đùi trước, đùi sau, mông và cơ bụng lần 1 qua Squat, RDL kết hợp cụm đá/móc chân trên ghế đa năng.",
+        exerciseIds: ["ex_bb_squat", "ex_bb_rdl", "ex_leg_ext", "ex_leg_curl", "ex_hanging_leg"]
+      },
       4: {
-        dayName: "Thứ 5", shortLabel: "T5 • Push Hyper", title: "Buổi 3: Push + Đi Bộ Dốc Máy Chạy Bộ", isRest: false,
-        goal: "Khai thác ghế đa năng (dốc lên & dốc xuống), Hít đất kê chân/kim cương & 20 phút đi bộ dốc giữ cơ siết mỡ bụng.",
-        exerciseIds: ["ex_inc_db_press", "ex_dec_db_press", "ex_db_lat_raise", "ex_skullcrusher", "ex_inc_pushup", "ex_diamond_pushup", "ex_treadmill_incline_walk"]
+        dayName: "Thứ 5", shortLabel: "T5 • Push + Bay Vai", title: "Buổi 3: Push (Ngực - Vai - Bay Vai - Tay Sau)", isRest: false,
+        goal: "Phát triển thân trên nhóm đẩy lần 2: Ngực trên/dưới, Bay vai ngang & vai sau mở rộng khung vai, Tay sau + 20 phút đi bộ dốc giữ cơ siết mỡ.",
+        exerciseIds: ["ex_inc_db_press", "ex_dec_db_press", "ex_db_lat_raise", "ex_rear_delt_fly", "ex_skullcrusher", "ex_pushup_finisher", "ex_treadmill_incline_walk"]
       },
       5: {
-        dayName: "Thứ 6", shortLabel: "T6 • Pull Hyper", title: "Buổi 4: Pull (Lưng Xô - Vai Sau - Tay Trước)", isRest: false,
-        goal: "Mở rộng độ rộng xô & độ dày lưng giữa với Xà đơn, Ghế dốc và Tạ đòn.",
-        exerciseIds: ["ex_chinup", "ex_db_row", "ex_rear_delt_fly", "ex_bb_shrug", "ex_inc_db_curl"]
+        dayName: "Thứ 6", shortLabel: "T6 • Pull + Bay Vai", title: "Buổi 4: Pull (Lưng Xô - Vai Sau - Bay Vai - Tay Trước)", isRest: false,
+        goal: "Phát triển thân trên nhóm kéo lần 2: Xà đơn, Kéo lưng ghế dốc, Bay vai ngang/sau, Cầu vai & Tay trước ghế nghiêng.",
+        exerciseIds: ["ex_chinup", "ex_db_row", "ex_rear_delt_fly", "ex_db_lat_raise", "ex_bb_shrug", "ex_inc_db_curl"]
       },
       6: {
-        dayName: "Thứ 7", shortLabel: "T7 • Legs & Core", title: "Buổi 5: Legs, Core & Treadmill Conditioning", isRest: false,
-        goal: "Hoàn thiện khối lượng thân dưới (Hip Thrust, Bulgarian Split Squat, Đá/Móc chân ghế), Bụng dốc xuống & 15 phút máy chạy bộ.",
+        dayName: "Thứ 7", shortLabel: "T7 • Lower + Core", title: "Buổi 5: Legs, Mông & Bụng (Lần 2)", isRest: false,
+        goal: "Hoàn thiện tần suất 2 buổi/tuần cho Đùi trước, Đùi sau, Mông & Bụng (Hip Thrust, Bulgarian Split Squat, Đá/Móc chân ghế) + 15 phút máy chạy bộ.",
         exerciseIds: ["ex_hip_thrust", "ex_bulgarian", "ex_leg_ext", "ex_leg_curl", "ex_decline_crunch", "ex_treadmill_zone2"]
       },
       0: {
         dayName: "Chủ Nhật", shortLabel: "CN • Nghỉ", title: "Nghỉ Hoàn Toàn & Tổng Kết Tuần", isRest: true,
-        goal: "Thư giãn hoàn toàn, kiểm tra cân nặng buổi sáng (mục tiêu tăng +0.25–0.4 kg/tuần).",
+        goal: "Thư giãn hoàn toàn, kiểm tra cân nặng & vòng eo buổi sáng để đánh giá tiến độ Body Recomp.",
         exerciseIds: []
       }
     };
