@@ -555,10 +555,6 @@
           <strong id="sidebarPurineTarget" class="text-red-600">&lt; 200 mg</strong>
         </div>
         <div class="flex justify-between text-slate-600">
-          <span>Nước đào thải:</span>
-          <strong id="sidebarWaterTarget" class="text-cyan-700">2,800 ml</strong>
-        </div>
-        <div class="flex justify-between text-slate-600">
           <span>Vòng eo mục tiêu:</span>
           <strong id="sidebarWaistTarget" class="text-amber-700">&le; 70 cm</strong>
         </div>
@@ -905,8 +901,8 @@
           </div>
         </section>
 
-        <!-- 3 TIỆN ÍCH THEO DÕI NHANH (ĐỒNG HỒ CALO, NƯỚC, TẬP LUYỆN) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 2 TIỆN ÍCH THEO DÕI NHANH (ĐỒNG HỒ CALO, TẬP LUYỆN) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- THẺ NHẬP CALO TIÊU HAO TỪ ĐỒNG HỒ -->
           <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
@@ -932,28 +928,6 @@
               <button onclick="addBurnedCalories(250)" class="flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-[11px] font-bold rounded-xl transition cursor-pointer">+250</button>
               <button onclick="addBurnedCalories(400)" class="flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-[11px] font-bold rounded-xl transition cursor-pointer">+400</button>
               <button onclick="resetBurnedCalories()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-[11px] transition cursor-pointer" title="Đặt về 0"><i class="fa-solid fa-rotate-left"></i></button>
-            </div>
-          </div>
-
-          <!-- THẺ NƯỚC ĐÀO THẢI URAT -->
-          <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs"><i class="fa-solid fa-glass-water"></i></span>
-                  Nước Đào Thải Urat
-                </h3>
-                <span class="text-xs font-extrabold text-blue-600" id="waterCounterText">0 / 2,800 ml</span>
-              </div>
-              <div class="w-full bg-slate-100 h-3.5 rounded-full mt-4 overflow-hidden border border-slate-200 p-0.5">
-                <div id="waterProgressBar" class="bg-gradient-to-r from-cyan-400 to-blue-600 h-full w-0 transition-all duration-500 rounded-full"></div>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">Thận lọc tốt (eGFR 103.3). Uống đủ <span id="waterCardTargetLit">2.8L</span>/ngày giúp hòa tan và đào thải Acid Uric 8.5 mg/dL.</p>
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-              <button onclick="addWater(250)" class="flex-1 py-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs font-bold rounded-xl transition cursor-pointer">+250ml</button>
-              <button onclick="addWater(500)" class="flex-1 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer">+500ml</button>
-              <button onclick="resetWater()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs transition cursor-pointer" title="Đặt lại"><i class="fa-solid fa-rotate-left"></i></button>
             </div>
           </div>
 
@@ -1035,7 +1009,7 @@
                 <i class="fa-solid fa-person mr-1"></i> Sơ Đồ Nhóm Cơ (98 Bài)
               </button>
               <button onclick="switchWorkoutSubView('tracker')" id="wkSubBtn-tracker" class="wk-seg-btn">
-                <i class="fa-solid fa-chart-line mr-1"></i> Theo Dõi Mức Tạ & PR
+                <i class="fa-solid fa-table-list mr-1"></i> Bảng Tạ Theo Bài Tập
               </button>
             </div>
 
@@ -1057,7 +1031,7 @@
                   <i class="fa-solid fa-clock-rotate-left"></i> Nạp tạ buổi trước
                 </button>
                 <button onclick="saveWorkoutSessionToHistory()" class="px-3.5 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
-                  <i class="fa-solid fa-floppy-disk"></i> Lưu Buổi Tập & PR
+                  <i class="fa-solid fa-floppy-disk"></i> Lưu Buổi Tập
                 </button>
                 <button onclick="markAllExercisesDone()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
                   <i class="fa-solid fa-check-double"></i> Hoàn thành cả buổi
@@ -1147,54 +1121,31 @@
           </div>
         </div>
 
-        <!-- PHÂN KHU C: THEO DÕI MỨC TẠ & KỶ LỤC PR -->
+                <!-- PHÂN KHU C: BẢNG TẠ THEO BÀI TẬP -->
         <div id="wkView-tracker" class="hidden space-y-5">
           <div class="wk-card p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
               <div>
                 <h3 class="wk-text-main font-extrabold text-base text-slate-900 flex items-center gap-2">
-                  <i class="fa-solid fa-trophy text-amber-500"></i> Biểu Đồ Tiến Triển Mức Tạ & Kỷ Lục Cá Nhân (PR)
+                  <i class="fa-solid fa-table-list text-lime-600"></i> Bảng Tạ Theo Từng Bài Tập
                 </h3>
-                <p class="wk-text-sub text-xs text-slate-500 mt-0.5">Tự động phân biệt bài dùng tạ (kg & 1RM Epley) và bài Bodyweight (Hít đất, Xà đơn)</p>
+                <p class="wk-text-sub text-xs text-slate-500 mt-0.5">Theo dõi mức tạ (VD: 2 x 2,5kg) và số reps qua các buổi tập của từng bài</p>
               </div>
-
               <div class="flex flex-wrap items-center gap-2">
-                <select id="trackerExerciseSelect" onchange="renderExerciseProgressChart()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold bg-white text-slate-800 max-w-[260px]"></select>
-              </div>
-            </div>
-
-            <div id="trackerStatsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4"></div>
-
-            <div class="wk-surface mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-extrabold text-slate-700" id="trackerChartTitle">Biểu đồ tiến triển</span>
-                <span class="text-[11px] text-slate-400">Dữ liệu đồng bộ tự động lên GitHub</span>
-              </div>
-              <div id="trackerSvgChartContainer" class="w-full h-48 flex items-center justify-center"></div>
-            </div>
-
-            <div class="wk-surface mt-4 p-4 rounded-2xl bg-lime-50/60 border border-lime-200/80">
-              <div class="text-xs font-extrabold text-slate-800 mb-2">
-                <i class="fa-solid fa-plus-circle text-lime-600 mr-1"></i> Ghi nhận nhanh kết quả hôm nay (<span id="trackerQuickDate"></span>):
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div id="trackerQuickWeightWrap">
-                  <label class="block text-[10px] font-bold text-slate-500 mb-1" id="trackerQuickWeightLabel">Mức tạ (kg)</label>
-                  <input type="number" step="0.5" id="trackerQuickWeight" placeholder="VD: 45" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-1">Số hiệp (Sets)</label>
-                  <input type="number" id="trackerQuickSets" value="4" min="1" max="10" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-1">Số Reps trung bình</label>
-                  <input type="number" id="trackerQuickReps" placeholder="VD: 10" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                </div>
-                <div class="flex items-end">
-                  <button onclick="addManualTrackerLog()" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-lime-500 hover:text-slate-950 text-white text-xs font-extrabold transition cursor-pointer">
-                    + Lưu Kỷ Lục
-                  </button>
-                </div>
+                <select id="trackerMuscleFilter" onchange="renderExerciseWeightTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800">
+                  <option value="all">Tất cả nhóm cơ</option>
+                  <option value="chest">Ngực</option>
+                  <option value="back">Lưng</option>
+                  <option value="shoulders">Vai</option>
+                  <option value="biceps">Tay trước</option>
+                  <option value="triceps">Tay sau</option>
+                  <option value="quads">Đùi trước</option>
+                  <option value="hamstrings">Đùi sau</option>
+                  <option value="glutes">Mông</option>
+                  <option value="abs">Bụng</option>
+                  <option value="cardio">Cardio</option>
+                </select>
+                <input type="text" id="trackerSearchInput" oninput="renderExerciseWeightTable()" placeholder="Tìm tên bài tập..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-800">
               </div>
             </div>
 
@@ -1202,14 +1153,14 @@
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-100 text-slate-600 uppercase font-bold">
                   <tr>
-                    <th class="p-2.5 rounded-tl-xl">Ngày tập</th>
-                    <th class="p-2.5">Mức tạ / Hình thức</th>
-                    <th class="p-2.5">Chi tiết Hiệp &times; Reps</th>
-                    <th class="p-2.5">1RM Ước tính / Volume</th>
-                    <th class="p-2.5 text-right rounded-tr-xl">Xóa</th>
+                    <th class="p-3 rounded-tl-xl">Bài tập</th>
+                    <th class="p-3">Nhóm cơ / Dụng cụ</th>
+                    <th class="p-3">Mức tạ gần nhất</th>
+                    <th class="p-3">Lịch sử các buổi tập</th>
+                    <th class="p-3 text-right rounded-tr-xl">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody id="trackerHistoryTableBody" class="divide-y divide-slate-200"></tbody>
+                <tbody id="exerciseWeightTableBody" class="divide-y divide-slate-200"></tbody>
               </table>
             </div>
           </div>
@@ -1241,7 +1192,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-5">
             <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200/80 text-center">
               <span class="text-[11px] text-blue-700 font-bold uppercase">Số Ngày Đã Ghi Nhận</span>
               <p class="text-2xl font-extrabold text-blue-900 mt-1" id="statTotalDays">0</p>
@@ -1254,11 +1205,7 @@
               <span class="text-[11px] text-red-600 font-bold uppercase">Purine Trung Bình / Ngày</span>
               <p class="text-2xl font-extrabold text-red-600 mt-1"><span id="statAvgPurine">0</span> <span class="text-xs font-normal">mg</span></p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-cyan-50/60 border border-cyan-200/80 text-center">
-              <span class="text-[11px] text-cyan-700 font-bold uppercase">Nước Uống TB / Ngày</span>
-              <p class="text-2xl font-extrabold text-cyan-800 mt-1"><span id="statAvgWater">0</span> <span class="text-xs font-normal">ml</span></p>
             </div>
-          </div>
 
           <div class="overflow-x-auto mt-5">
             <table class="w-full text-xs text-left text-slate-700">
@@ -1269,7 +1216,6 @@
                   <th class="p-3">Macros (C / P / F)</th>
                   <th class="p-3 text-emerald-700">Chất Xơ</th>
                   <th class="p-3 text-red-600">Purine (mg)</th>
-                  <th class="p-3 text-cyan-700">Nước Uống</th>
                   <th class="p-3">Vòng Eo</th>
                   <th class="p-3 text-right rounded-tr-xl">Thao tác</th>
                 </tr>
@@ -1590,10 +1536,6 @@
             <div>
               <label class="block font-bold text-red-700 mb-1">Purine tối đa (mg)</label>
               <input type="number" id="psTargetPurine" min="50" max="1000" required class="w-full px-3 py-2 bg-white border border-red-200 rounded-xl font-extrabold text-red-600 text-center focus:outline-none focus:ring-2 focus:ring-red-500">
-            </div>
-            <div>
-              <label class="block font-bold text-cyan-800 mb-1">Nước uống (ml)</label>
-              <input type="number" id="psTargetWater" min="500" max="6000" step="50" required class="w-full px-3 py-2 bg-white border border-cyan-200 rounded-xl font-extrabold text-cyan-700 text-center focus:outline-none focus:ring-2 focus:ring-cyan-500">
             </div>
             <div>
               <label class="block font-bold text-amber-800 mb-1">Vòng eo mục tiêu (cm)</label>
@@ -2117,7 +2059,7 @@
     };
 
     function getUserTargets() {
-      const defaults = { calories: 2000, carbsG: 220, proteinG: 110, fatG: 50, fiberG: 28, purineMg: 200, waterMl: 2800, maxWaistCm: 70 };
+      const defaults = { calories: 2000, carbsG: 220, proteinG: 110, fatG: 50, fiberG: 28, purineMg: 200, maxWaistCm: 70 };
       const t = appDatabase?.patientProfile?.targets || {};
       return {
         calories: Number(t.calories) || defaults.calories,
@@ -2126,7 +2068,6 @@
         fatG: Number(t.fatG) || defaults.fatG,
         fiberG: Number(t.fiberG) || defaults.fiberG,
         purineMg: Number(t.purineMg) || defaults.purineMg,
-        waterMl: Number(t.waterMl) || defaults.waterMl,
         maxWaistCm: Number(t.maxWaistCm) || defaults.maxWaistCm
       };
     }
@@ -2173,7 +2114,6 @@
       if ($('psTargetFat')) $('psTargetFat').value = t.fatG;
       if ($('psTargetFiber')) $('psTargetFiber').value = t.fiberG;
       if ($('psTargetPurine')) $('psTargetPurine').value = t.purineMg;
-      if ($('psTargetWater')) $('psTargetWater').value = t.waterMl;
       if ($('psTargetWaist')) $('psTargetWaist').value = t.maxWaistCm;
 
       updatePersonalSettingsPreview();
@@ -2215,14 +2155,12 @@
       const pro = Math.round(w * proPerKg);
       const fat = Math.round((cal * 0.23) / 9);
       const carb = Math.max(60, Math.round((cal - pro * 4 - fat * 9) / 4));
-      const water = Math.round((w * 45) / 50) * 50;
       const waist = Math.round(h * 0.45);
 
       if ($('psTargetCal')) $('psTargetCal').value = cal;
       if ($('psTargetPro')) $('psTargetPro').value = pro;
       if ($('psTargetFat')) $('psTargetFat').value = fat;
       if ($('psTargetCarb')) $('psTargetCarb').value = carb;
-      if ($('psTargetWater')) $('psTargetWater').value = Math.max(1800, water);
       if ($('psTargetWaist')) $('psTargetWaist').value = waist;
 
       showToast(`Đã tính gợi ý (${mode === 'cut' ? 'Giảm mỡ' : mode === 'bulk' ? 'Tăng cơ' : 'Body Recomp'}): ${cal.toLocaleString()} kcal!`);
@@ -2240,7 +2178,6 @@
       if ($('psTargetFat')) $('psTargetFat').value = d.targets.fatG;
       if ($('psTargetFiber')) $('psTargetFiber').value = d.targets.fiberG;
       if ($('psTargetPurine')) $('psTargetPurine').value = d.targets.purineMg;
-      if ($('psTargetWater')) $('psTargetWater').value = d.targets.waterMl;
       if ($('psTargetWaist')) $('psTargetWaist').value = d.targets.maxWaistCm;
       updatePersonalSettingsPreview();
       showToast("Đã điền lại thông số mặc định!");
@@ -2261,7 +2198,6 @@
         fatG: Math.max(10, Math.round(parseFloat($('psTargetFat')?.value) || 50)),
         fiberG: Math.max(5, Math.round(parseFloat($('psTargetFiber')?.value) || 28)),
         purineMg: Math.max(50, Math.round(parseFloat($('psTargetPurine')?.value) || 200)),
-        waterMl: Math.max(500, Math.round(parseFloat($('psTargetWater')?.value) || 2800)),
         maxWaistCm: round1(parseFloat($('psTargetWaist')?.value) || 70)
       };
 
@@ -2302,7 +2238,6 @@
       if ($('sidebarCalTarget')) $('sidebarCalTarget').textContent = `${t.calories.toLocaleString()} kcal`;
       if ($('sidebarProTarget')) $('sidebarProTarget').textContent = `${t.proteinG} g`;
       if ($('sidebarPurineTarget')) $('sidebarPurineTarget').textContent = `< ${t.purineMg} mg`;
-      if ($('sidebarWaterTarget')) $('sidebarWaterTarget').textContent = `${t.waterMl.toLocaleString()} ml`;
       if ($('sidebarWaistTarget')) $('sidebarWaistTarget').textContent = `≤ ${t.maxWaistCm} cm`;
 
       // 4 Medical Cards
@@ -2330,7 +2265,6 @@
       if ($('targetPurineSub')) $('targetPurineSub').textContent = t.purineMg;
 
       // Water & Workout & Clinical Labels
-      if ($('waterCardTargetLit')) $('waterCardTargetLit').textContent = `${(t.waterMl / 1000).toFixed(1)}L`;
       if ($('wkBodySpecText')) $('wkBodySpecText').textContent = `${((p.heightCm || 158) / 100).toFixed(2).replace('.', 'm')} • ${p.weightKg || 56}kg`;
       if ($('wkNutritionGoalBadge')) {
         $('wkNutritionGoalBadge').innerHTML = `<i class="fa-solid fa-fire text-orange-500 mr-1"></i> Mục tiêu ngày: ${t.calories.toLocaleString()} kcal (Net) • ${t.proteinG}g Đạm sạch • Purine &lt;${t.purineMg}mg`;
@@ -2890,7 +2824,6 @@
       syncWaistIndicators();
       if (activeTabId === 'tab-daily') {
         renderMealLogs();
-        updateWaterUI();
         updateDailyWorkoutWidget();
       } else if (activeTabId === 'tab-workout') {
         renderWorkoutTab();
@@ -3603,23 +3536,7 @@
       showToast("Đã đặt lại calo tiêu hao về 0", "warn");
     }
 
-    function addWater(ml) {
-      const rec = ensureDayRecord(currentDate);
-      rec.water = (Number(rec.water) || 0) + ml;
-      saveDatabase();
-      showToast(`+${ml}ml nước (Tổng: ${rec.water.toLocaleString()}ml)`, 'water');
-    }
-    function resetWater() {
-      ensureDayRecord(currentDate).water = 0;
-      saveDatabase();
-      showToast("Đã đặt lại bộ đếm nước", 'warn');
-    }
-    function updateWaterUI() {
-      const water = Number(ensureDayRecord(currentDate).water) || 0;
-      const targetWater = getUserTargets().waterMl || 2800;
-      $('waterCounterText').textContent = `${water.toLocaleString()} / ${targetWater.toLocaleString()} ml`;
-      $('waterProgressBar').style.width = `${Math.min(100, (water / targetWater) * 100)}%`;
-    }
+
 
     // --- LỊCH SỬ & KHO THỰC PHẨM ---
     function updateHistoryBadge() {
@@ -3636,9 +3553,9 @@
       if (!tbody) return;
       const t = getUserTargets();
       const allDates = Object.keys(appDatabase?.history || {}).sort((a, b) => b.localeCompare(a));
-      let totalCalSum = 0, totalPurineSum = 0, totalWaterSum = 0, validDayCount = 0;
+      let totalCalSum = 0, totalPurineSum = 0, validDayCount = 0;
       if (!allDates.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400 italic">Chưa có dữ liệu lịch sử nào.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Chưa có dữ liệu lịch sử nào.</td></tr>`;
         return;
       }
       tbody.innerHTML = allDates.map(dateStr => {
@@ -3649,8 +3566,8 @@
         });
         const burned = Number(rec.burnedCal) || 0;
         const net = Math.max(0, Math.round(intake - burned));
-        if (intake > 0 || burned > 0 || (rec.water || 0) > 0) {
-          totalCalSum += net; totalPurineSum += pur; totalWaterSum += (rec.water || 0); validDayCount++;
+        if (intake > 0 || burned > 0) {
+          totalCalSum += net; totalPurineSum += pur; validDayCount++;
         }
         const isCurrent = dateStr === currentDate;
         return `<tr class="${isCurrent ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50'}">
@@ -3659,7 +3576,6 @@
           <td class="p-3 text-slate-600">C:${round1(c)}g • P:${round1(p)}g • F:${round1(f)}g</td>
           <td class="p-3 font-bold text-emerald-700">${round1(fib)}g</td>
           <td class="p-3 font-bold ${pur > t.purineMg ? 'text-red-600' : 'text-emerald-600'}">${Math.round(pur)} mg</td>
-          <td class="p-3 text-cyan-700 font-semibold">${(rec.water || 0).toLocaleString()} ml</td>
           <td class="p-3 font-bold text-amber-700">${rec.waist ? rec.waist + ' cm' : '--'}</td>
           <td class="p-3 text-right space-x-1">
             <button onclick="openDateFromHistory('${dateStr}')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-600 text-blue-700 hover:text-white font-bold transition cursor-pointer">Xem / Sửa</button>
@@ -3670,7 +3586,6 @@
       if ($('statTotalDays')) $('statTotalDays').textContent = validDayCount;
       if ($('statAvgCal')) $('statAvgCal').textContent = validDayCount ? Math.round(totalCalSum / validDayCount).toLocaleString() : 0;
       if ($('statAvgPurine')) $('statAvgPurine').textContent = validDayCount ? Math.round(totalPurineSum / validDayCount) : 0;
-      if ($('statAvgWater')) $('statAvgWater').textContent = validDayCount ? Math.round(totalWaterSum / validDayCount).toLocaleString() : 0;
     }
 
     function openDateFromHistory(dateStr) { loadDateState(dateStr); switchTab('tab-daily'); }
@@ -3726,7 +3641,6 @@
       syncPersonalizedLabelsUI();
       syncWaistIndicators();
       renderMealLogs();
-      updateWaterUI();
       updateDailyWorkoutWidget();
       if (activeTabId === 'tab-workout') renderWorkoutTab();
       if (activeTabId === 'tab-clinical') renderClinicalWaistHistory();
@@ -3937,6 +3851,48 @@
       return rec.workout;
     }
 
+    function parseWeightExpression(rawVal) {
+      if (rawVal === null || rawVal === undefined) return { text: '', numeric: 0 };
+      if (typeof rawVal === 'number') {
+        const num = isNaN(rawVal) ? 0 : rawVal;
+        return { text: num > 0 ? String(num) : '', numeric: num };
+      }
+      const str = String(rawVal).trim();
+      if (!str) return { text: '', numeric: 0 };
+      const normalized = str.replace(/,/g, '.').replace(/kg/gi, '').trim();
+      const multMatch = normalized.match(/^(\d+(?:\.\d+)?)\s*[xX*×]\s*(\d+(?:\.\d+)?)$/);
+      if (multMatch) {
+        const total = round1(parseFloat(multMatch[1]) * parseFloat(multMatch[2]));
+        return { text: str, numeric: isNaN(total) ? 0 : total };
+      }
+      const singleMatch = normalized.match(/^[+]?(\d+(?:\.\d+)?)$/);
+      if (singleMatch) {
+        const val = round1(parseFloat(singleMatch[1]));
+        return { text: str, numeric: isNaN(val) ? 0 : val };
+      }
+      const fallbackNums = normalized.match(/\d+(?:\.\d+)?/g);
+      if (fallbackNums && fallbackNums.length >= 2 && /[xX*×]/.test(normalized)) {
+        const total = round1(parseFloat(fallbackNums[0]) * parseFloat(fallbackNums[1]));
+        return { text: str, numeric: isNaN(total) ? 0 : total };
+      }
+      if (fallbackNums && fallbackNums.length === 1) {
+        return { text: str, numeric: round1(parseFloat(fallbackNums[0])) };
+      }
+      return { text: str, numeric: 0 };
+    }
+
+    function formatPrevEntryWeight(ex, prevEntry) {
+      if (!prevEntry) return '';
+      if (ex.isCardio) return `${prevEntry.maxWeight || 15} phút`;
+      if (ex.isBodyweight && !prevEntry.maxWeight && !prevEntry.maxWeightText) {
+        return `${prevEntry.avgReps} reps BW`;
+      }
+      const wDisplay = prevEntry.maxWeightText
+        ? (/[a-zA-Z]/.test(prevEntry.maxWeightText) ? prevEntry.maxWeightText : `${prevEntry.maxWeightText}kg`)
+        : `${prevEntry.maxWeight}kg`;
+      return `${wDisplay} × ${prevEntry.avgReps} reps`;
+    }
+
     function getLastRecordedExerciseEntry(exId, beforeDateStr) {
       const hist = appDatabase.exerciseHistory?.[exId] || [];
       const sorted = [...hist].filter(h => h.date <= beforeDateStr).sort((a, b) => b.date.localeCompare(a.date));
@@ -4012,10 +3968,11 @@
         if (exState.completed) doneCount++;
 
         const prevBadge = prevEntry
-          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold"><i class="fa-solid fa-history mr-1"></i>Lần gần nhất (${formatDisplayDate(prevEntry.date)}): ${ex.isCardio ? `${prevEntry.maxWeight || 15} phút` : (ex.isBodyweight && !prevEntry.maxWeight ? `${prevEntry.avgReps} reps BW` : `${prevEntry.maxWeight}kg × ${prevEntry.avgReps} reps`)}</span>`
-          : `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-500 font-semibold">Chưa có lịch sử PR</span>`;
+          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold"><i class="fa-solid fa-history mr-1"></i>Lần gần nhất (${formatDisplayDate(prevEntry.date)}): ${escHtml(formatPrevEntryWeight(ex, prevEntry))}</span>`
+          : `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-500 font-semibold">Chưa có lịch sử tạ</span>`;
 
         const rowsHtml = exState.sets.map((st, sIdx) => {
+          const weightValStr = st.weightText !== undefined ? st.weightText : (st.weight ? String(st.weight) : '');
           const weightCell = ex.isCardio
             ? `<div class="flex items-center gap-1">
                  <input type="number" step="1" min="0" value="${st.weight ?? ''}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'weight', this.value)" placeholder="15" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
@@ -4024,8 +3981,7 @@
             : (ex.isBodyweight && !ex.allowExtraWeight)
             ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">Trọng lượng cơ thể (BW)</span>`
             : `<div class="flex items-center gap-1">
-                 <input type="number" step="0.5" min="0" value="${st.weight ?? ''}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight ? '+0' : 'kg'}" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
-                 <span class="text-[10px] text-slate-400 font-bold">${ex.isBodyweight ? '+kg' : 'kg'}</span>
+                 <input type="text" value="${escHtml(weightValStr)}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight ? 'VD: +2,5kg' : 'VD: 2 x 2,5kg'}" class="w-28 sm:w-32 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
                </div>`;
 
           const repsPlaceholder = ex.isCardio ? '6.5' : ex.reps.split('–')[0];
@@ -4070,8 +4026,8 @@
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 ${prevBadge}
-                <button onclick="openTrackerForExercise('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition cursor-pointer" title="Xem biểu đồ tiến triển mức tạ">
-                  <i class="fa-solid fa-chart-line"></i> Biểu đồ
+                <button onclick="openTrackerForExercise('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition cursor-pointer" title="Xem bảng tạ của bài tập này">
+                  <i class="fa-solid fa-table-list"></i> Bảng tạ
                 </button>
               </div>
             </div>
@@ -4110,7 +4066,14 @@
       const dow = getActiveWorkoutDow();
       const wkRec = ensureWorkoutRecord(currentDate, dow);
       if (!wkRec.exercises[exId]) return;
-      wkRec.exercises[exId].sets[setIdx][field] = rawVal === '' ? '' : parseFloat(rawVal);
+      const ex = getExerciseById(exId);
+      if (field === 'weight' && ex && !ex.isCardio) {
+        const parsed = parseWeightExpression(rawVal);
+        wkRec.exercises[exId].sets[setIdx].weightText = parsed.text;
+        wkRec.exercises[exId].sets[setIdx].weight = parsed.numeric;
+      } else {
+        wkRec.exercises[exId].sets[setIdx][field] = rawVal === '' ? '' : parseFloat(rawVal);
+      }
       saveDatabase();
     }
 
@@ -4131,8 +4094,8 @@
       const wkRec = ensureWorkoutRecord(currentDate, dow);
       const exObj = wkRec.exercises[exId];
       if (!exObj) return;
-      const last = exObj.sets[exObj.sets.length - 1] || { weight: '', reps: '', done: false };
-      exObj.sets.push({ weight: last.weight, reps: last.reps, done: false });
+      const last = exObj.sets[exObj.sets.length - 1] || { weight: '', weightText: '', reps: '', done: false };
+      exObj.sets.push({ weight: last.weight, weightText: last.weightText ?? '', reps: last.reps, done: false });
       exObj.completed = false;
       saveDatabase();
       renderWorkoutTab();
@@ -4164,8 +4127,10 @@
         const prev = getLastRecordedExerciseEntry(id, shiftISODate(currentDate, -1));
         if (prev && wkRec.exercises[id]) {
           wkRec.exercises[id].sets.forEach((s, idx) => {
-            s.weight = prev.sets?.[idx]?.weight ?? prev.maxWeight ?? s.weight;
-            s.reps = prev.sets?.[idx]?.reps ?? prev.avgReps ?? s.reps;
+            const prevSet = prev.sets?.[idx];
+            s.weight = prevSet?.weight ?? prev.maxWeight ?? s.weight;
+            s.weightText = prevSet?.weightText ?? prev.maxWeightText ?? (s.weight ? String(s.weight) : '');
+            s.reps = prevSet?.reps ?? prev.avgReps ?? s.reps;
           });
           loaded++;
         }
@@ -4187,13 +4152,23 @@
         const ex = getExerciseById(exId);
         const exState = wkRec.exercises[exId];
         if (!ex || !exState) return;
-        const validSets = exState.sets.filter(s => (Number(s.reps) || 0) > 0 || (Number(s.weight) || 0) > 0);
+        const validSets = exState.sets.filter(s => (Number(s.reps) || 0) > 0 || (Number(s.weight) || 0) > 0 || (s.weightText && s.weightText.trim() !== ''));
         if (!validSets.length) return;
 
-        const maxWeight = Math.max(0, ...validSets.map(s => Number(s.weight) || 0));
+        let maxWeight = 0;
+        let maxWeightText = '';
+        validSets.forEach(s => {
+          const parsed = ex.isCardio ? { numeric: Number(s.weight) || 0, text: '' } : parseWeightExpression(s.weightText || s.weight);
+          s.weight = parsed.numeric;
+          if (!ex.isCardio) s.weightText = parsed.text;
+          if (parsed.numeric >= maxWeight) {
+            maxWeight = parsed.numeric;
+            maxWeightText = parsed.text;
+          }
+        });
+
         const avgReps = round1(validSets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0) / validSets.length);
         const totalVolume = Math.round(validSets.reduce((acc, s) => acc + ((Number(s.weight) || 1) * (Number(s.reps) || 0)), 0));
-        const best1RM = maxWeight > 0 ? round1(Math.max(...validSets.map(s => (Number(s.weight) || 0) * (1 + (Number(s.reps) || 0) / 30)))) : 0;
 
         if (!appDatabase.exerciseHistory[exId]) appDatabase.exerciseHistory[exId] = [];
         const existingIdx = appDatabase.exerciseHistory[exId].findIndex(item => item.date === currentDate);
@@ -4201,9 +4176,9 @@
           date: currentDate,
           sets: JSON.parse(JSON.stringify(validSets)),
           maxWeight,
+          maxWeightText,
           avgReps,
-          totalVolume,
-          est1RM: best1RM
+          totalVolume
         };
         if (existingIdx >= 0) appDatabase.exerciseHistory[exId][existingIdx] = entry;
         else appDatabase.exerciseHistory[exId].push(entry);
@@ -4213,7 +4188,7 @@
       wkRec.savedToHistory = true;
       saveDatabase('all');
       renderWorkoutTab();
-      showToast(savedCount ? `Đã lưu ${savedCount} bài tập vào lịch sử PR & đồng bộ GitHub!` : "Hãy nhập số reps hoặc mức tạ trước khi lưu!", savedCount ? "success" : "warn");
+      showToast(savedCount ? `Đã lưu mức tạ ${savedCount} bài tập & đồng bộ GitHub!` : "Hãy nhập mức tạ hoặc số reps trước khi lưu!", savedCount ? "success" : "warn");
     }
 
     function updateDailyWorkoutWidget() {
@@ -4334,7 +4309,7 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button onclick="openTrackerForExercise('${ex.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-lime-500 hover:text-slate-950 text-white text-[11px] font-bold transition cursor-pointer">
-                <i class="fa-solid fa-chart-line mr-1"></i> Theo dõi tạ
+                <i class="fa-solid fa-table-list mr-1"></i> Bảng tạ
               </button>
             </div>
           </div>`;
@@ -4342,172 +4317,138 @@
     }
 
     function openTrackerForExercise(exId) {
-      trackerSelectedExId = exId;
+      const ex = getExerciseById(exId);
+      if ($('trackerMuscleFilter')) $('trackerMuscleFilter').value = 'all';
+      if ($('trackerSearchInput')) $('trackerSearchInput').value = ex ? ex.name.split('(')[0].trim() : '';
       switchWorkoutSubView('tracker');
     }
 
     function initAndRenderTracker() {
-      const sel = $('trackerExerciseSelect');
-      if (sel) {
-        sel.innerHTML = EXERCISE_DATABASE.map(ex =>
-          `<option value="${ex.id}" ${ex.id === trackerSelectedExId ? 'selected' : ''}>${ex.name} [${ex.tool}]</option>`
-        ).join('');
-      }
-      if ($('trackerQuickDate')) $('trackerQuickDate').textContent = formatDisplayDate(currentDate);
-      renderExerciseProgressChart();
+      renderExerciseWeightTable();
     }
 
-    function renderExerciseProgressChart() {
-      const sel = $('trackerExerciseSelect');
-      if (sel && sel.value) trackerSelectedExId = sel.value;
-      const ex = getExerciseById(trackerSelectedExId) || EXERCISE_DATABASE[0];
+    function renderExerciseWeightTable() {
+      const tbody = $('exerciseWeightTableBody');
+      if (!tbody) return;
+      const muscleFilter = $('trackerMuscleFilter')?.value || 'all';
+      const query = ($('trackerSearchInput')?.value || '').trim().toLowerCase();
 
-      const wWrap = $('trackerQuickWeightWrap');
-      const wLabel = $('trackerQuickWeightLabel');
-      const wInput = $('trackerQuickWeight');
-      if (wWrap && wLabel && wInput) {
-        if (ex.isCardio) {
-          wWrap.classList.remove('hidden');
-          wLabel.textContent = 'Thời gian chạy / đi bộ (phút)';
-          wInput.placeholder = 'VD: 20';
-        } else if (ex.isBodyweight && !ex.allowExtraWeight) {
-          wWrap.classList.add('hidden');
-          wInput.value = 0;
-        } else {
-          wWrap.classList.remove('hidden');
-          wLabel.textContent = ex.isBodyweight ? 'Tạ kẹp thêm (kg - 0 nếu không)' : 'Mức tạ đạt được (kg)';
-          wInput.placeholder = ex.isBodyweight ? '0' : 'VD: 45';
+      const filtered = EXERCISE_DATABASE.filter(ex => {
+        const matchMuscle = muscleFilter === 'all' || ex.muscle === muscleFilter;
+        const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.tool.toLowerCase().includes(query);
+        return matchMuscle && matchQuery;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 italic">Không tìm thấy bài tập phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(ex => {
+        const hist = [...(appDatabase.exerciseHistory?.[ex.id] || [])].sort((a, b) => b.date.localeCompare(a.date));
+        const latest = hist[0];
+        const muscleLabel = MUSCLE_CATALOG[ex.muscle]?.label || ex.muscle;
+
+        let latestHtml = `<span class="text-slate-400 italic">Chưa ghi nhận</span>`;
+        if (latest) {
+          if (ex.isCardio) {
+            latestHtml = `<span class="font-extrabold text-cyan-700">${latest.maxWeight} phút</span> <span class="text-[11px] text-slate-500">(${latest.avgReps} km/h • ${formatDisplayDate(latest.date)})</span>`;
+          } else if (ex.isBodyweight && !latest.maxWeight && !latest.maxWeightText) {
+            latestHtml = `<span class="font-extrabold text-emerald-700">Bodyweight</span> <span class="text-[11px] text-slate-500">(~${latest.avgReps} reps • ${formatDisplayDate(latest.date)})</span>`;
+          } else {
+            const wLabel = latest.maxWeightText
+              ? `${escHtml(latest.maxWeightText)} <span class="text-[10px] font-semibold text-slate-500">(= ${latest.maxWeight}kg)</span>`
+              : `${latest.maxWeight} kg`;
+            latestHtml = `<span class="font-extrabold text-lime-700">${wLabel}</span> <span class="text-[11px] text-slate-500">× ~${latest.avgReps} reps (${formatDisplayDate(latest.date)})</span>`;
+          }
         }
-      }
 
-      const hist = [...(appDatabase.exerciseHistory?.[ex.id] || [])].sort((a, b) => a.date.localeCompare(b.date));
-      const isBwOnly = ex.isBodyweight && !ex.allowExtraWeight && !ex.isCardio;
+        const historyPills = hist.length
+          ? `<div class="flex flex-wrap gap-1.5">${hist.slice(0, 6).map(h => {
+              const wShort = ex.isCardio
+                ? `${h.maxWeight}p`
+                : (h.maxWeightText ? escHtml(h.maxWeightText) : (h.maxWeight > 0 ? `${h.maxWeight}kg` : 'BW'));
+              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px]">
+                <span class="text-slate-500">${formatDisplayDate(h.date).slice(0, 5)}:</span>
+                <strong class="text-slate-800">${wShort}</strong>
+                <span class="text-slate-500">×${h.avgReps}</span>
+                <button onclick="deleteExerciseHistoryEntry('${ex.id}', '${h.date}')" class="text-slate-400 hover:text-red-600 ml-0.5 cursor-pointer" title="Xóa buổi này">&times;</button>
+              </span>`;
+            }).join('')}</div>`
+          : `<span class="text-slate-400 italic text-[11px]">Chưa có dữ liệu các buổi trước</span>`;
 
-      const bestWeight = hist.length ? Math.max(...hist.map(h => h.maxWeight || 0)) : 0;
-      const bestReps = hist.length ? Math.max(...hist.map(h => h.avgReps || 0)) : 0;
-      const best1RM = hist.length ? Math.max(...hist.map(h => h.est1RM || 0)) : 0;
-      const latest = hist[hist.length - 1];
-
-      if ($('trackerStatsGrid')) {
-        $('trackerStatsGrid').innerHTML = ex.isCardio ? `
-          <div class="wk-surface p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-200">
-            <span class="text-[10px] font-bold uppercase text-cyan-800">Thời Gian Dài Nhất</span>
-            <p class="text-2xl font-black text-cyan-700 mt-0.5">${bestWeight} <span class="text-xs font-normal">phút</span></p>
-          </div>
-          <div class="wk-surface p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
-            <span class="text-[10px] font-bold uppercase text-blue-800">Tốc Độ Cao Nhất</span>
-            <p class="text-2xl font-black text-blue-700 mt-0.5">${bestReps} <span class="text-xs font-normal">km/h</span></p>
-          </div>
-          <div class="wk-surface p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[10px] font-bold uppercase text-slate-500">Buổi Tập Gần Nhất</span>
-            <p class="text-sm font-extrabold text-slate-800 mt-1.5">${latest ? `${latest.maxWeight} phút • ${latest.avgReps} km/h (${formatDisplayDate(latest.date)})` : 'Chưa có dữ liệu'}</p>
-          </div>
-        ` : `
-          <div class="wk-surface p-3.5 rounded-2xl bg-lime-50/70 border border-lime-200">
-            <span class="text-[10px] font-bold uppercase text-lime-800">${isBwOnly ? 'Kỷ Lục Reps Trung Bình' : 'Kỷ Lục Mức Tạ (PR)'}</span>
-            <p class="text-2xl font-black text-lime-700 mt-0.5">${isBwOnly ? `${bestReps} reps` : `${bestWeight} kg`}</p>
-          </div>
-          <div class="wk-surface p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
-            <span class="text-[10px] font-bold uppercase text-blue-800">${isBwOnly ? 'Tổng Volume Cao Nhất' : '1RM Ước Tính (Epley)'}</span>
-            <p class="text-2xl font-black text-blue-700 mt-0.5">${isBwOnly ? `${Math.max(0, ...hist.map(h => h.totalVolume || 0))} reps` : `${best1RM} kg`}</p>
-          </div>
-          <div class="wk-surface p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[10px] font-bold uppercase text-slate-500">Buổi Tập Gần Nhất</span>
-            <p class="text-sm font-extrabold text-slate-800 mt-1.5">${latest ? `${latest.maxWeight > 0 ? latest.maxWeight + 'kg × ' : ''}${latest.avgReps} reps (${formatDisplayDate(latest.date)})` : 'Chưa có dữ liệu'}</p>
-          </div>
-        `;
-      }
-
-      if ($('trackerChartTitle')) {
-        $('trackerChartTitle').textContent = ex.isCardio
-          ? `Tiến triển thời gian chạy/đi bộ (phút) — ${ex.name}`
-          : isBwOnly
-          ? `Tiến triển số Reps — ${ex.name}`
-          : `Tiến triển mức tạ (kg) — ${ex.name}`;
-      }
-
-      const chartBox = $('trackerSvgChartContainer');
-      if (chartBox) {
-        if (!hist.length) {
-          chartBox.innerHTML = `<span class="text-xs text-slate-400 italic">Chưa có dữ liệu lịch sử cho bài này. Hãy ghi nhận buổi đầu tiên bên dưới!</span>`;
-        } else {
-          const vals = hist.map(h => isBwOnly ? (h.avgReps || 0) : (h.maxWeight || h.avgReps || 0));
-          const maxV = Math.max(...vals, 1);
-          const minV = Math.min(...vals, 0);
-          const span = Math.max(maxV - minV, 1);
-          const W = 560, H = 160, padX = 36, padY = 24;
-          const pts = hist.map((h, i) => {
-            const x = hist.length === 1 ? W / 2 : padX + (i * (W - padX * 2)) / (hist.length - 1);
-            const y = H - padY - ((vals[i] - minV) / span) * (H - padY * 2);
-            return { x, y, val: vals[i], date: formatDisplayDate(h.date).slice(0, 5) };
-          });
-          const polyPoints = pts.map(p => `${p.x},${p.y}`).join(' ');
-          chartBox.innerHTML = `
-            <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
-              <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
-              ${pts.length > 1 ? `<polyline fill="none" stroke="#84cc16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>` : ''}
-              ${pts.map(p => `
-                <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#0f172a" stroke="#84cc16" stroke-width="2.5"/>
-                <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="#4d7c0f">${p.val}${ex.isCardio ? 'p' : (isBwOnly ? '' : 'kg')}</text>
-                <text x="${p.x}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748b">${p.date}</text>
-              `).join('')}
-            </svg>`;
-        }
-      }
-
-      const tbody = $('trackerHistoryTableBody');
-      if (tbody) {
-        if (!hist.length) {
-          tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Chưa có bản ghi nào.</td></tr>`;
-        } else {
-          tbody.innerHTML = [...hist].reverse().map(h => `
-            <tr>
-              <td class="p-2.5 font-bold">${formatDisplayDate(h.date)}</td>
-              <td class="p-2.5 font-extrabold text-lime-700">${ex.isCardio ? `${h.maxWeight} phút` : (h.maxWeight > 0 ? `${h.maxWeight} kg` : 'Bodyweight (0 kg)')}</td>
-              <td class="p-2.5">${h.sets.length} hiệp × ~${h.avgReps} ${ex.isCardio ? 'km/h' : 'reps'}</td>
-              <td class="p-2.5 font-semibold text-blue-700">${ex.isCardio ? `${round1((h.maxWeight / 60) * h.avgReps)} km (ước tính)` : (h.est1RM > 0 ? `1RM ~ ${h.est1RM} kg` : `Tổng ${h.totalVolume} reps`)}</td>
-              <td class="p-2.5 text-right">
-                <button onclick="deleteExerciseHistoryEntry('${ex.id}', '${h.date}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
-              </td>
-            </tr>`).join('');
-        }
-      }
+        return `<tr class="hover:bg-slate-50/80 transition">
+          <td class="p-3">
+            <div class="flex items-center gap-2">
+              <span class="wk-text-main font-extrabold text-slate-900">${escHtml(ex.name)}</span>
+              <button onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif" title="Xem GIF form chuẩn"><i class="fa-solid fa-play text-[8px]"></i> Show</button>
+            </div>
+          </td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded bg-lime-100 text-lime-800 text-[10px] font-extrabold">${escHtml(muscleLabel)}</span>
+            <span class="block text-[10px] text-slate-500 mt-1">${escHtml(ex.tool)}</span>
+          </td>
+          <td class="p-3">${latestHtml}</td>
+          <td class="p-3">${historyPills}</td>
+          <td class="p-3 text-right whitespace-nowrap">
+            <button onclick="quickPromptLogWeight('${ex.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-lime-500 hover:text-slate-950 text-white text-[11px] font-bold transition cursor-pointer">
+              + Nhập tạ
+            </button>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
-    function addManualTrackerLog() {
-      const ex = getExerciseById(trackerSelectedExId);
+    function quickPromptLogWeight(exId) {
+      const ex = getExerciseById(exId);
       if (!ex) return;
-      const w = parseFloat($('trackerQuickWeight')?.value) || 0;
-      const setsCount = Math.max(1, parseInt($('trackerQuickSets')?.value) || 3);
-      const reps = parseFloat($('trackerQuickReps')?.value) || 0;
-      if (reps <= 0 && w <= 0) return showToast(ex.isCardio ? "Vui lòng nhập thời gian (phút) hoặc tốc độ!" : "Vui lòng nhập số reps đạt được!", "warn");
+      const last = getLastRecordedExerciseEntry(exId, currentDate);
+      const defaultW = ex.isCardio ? (last?.maxWeight || '20') : (last?.maxWeightText || (last?.maxWeight ? String(last.maxWeight) : '2 x 2,5kg'));
+      const rawW = prompt(
+        ex.isCardio
+          ? `Nhập thời gian (phút) cho "${ex.name}" ngày ${formatDisplayDate(currentDate)}:`
+          : `Nhập mức tạ (VD: 2 x 2,5kg hoặc 15kg) cho "${ex.name}" ngày ${formatDisplayDate(currentDate)}:`,
+        defaultW
+      );
+      if (rawW === null) return;
+      const rawReps = prompt(
+        ex.isCardio ? 'Nhập tốc độ (km/h):' : 'Nhập số Reps trung bình mỗi hiệp:',
+        last?.avgReps ? String(last.avgReps) : (ex.isCardio ? '6.5' : '10')
+      );
+      if (rawReps === null) return;
+
+      const parsedW = ex.isCardio ? { numeric: parseFloat(rawW) || 0, text: '' } : parseWeightExpression(rawW);
+      const reps = parseFloat(rawReps) || 0;
+      if (parsedW.numeric <= 0 && reps <= 0) return showToast('Vui lòng nhập mức tạ hoặc số reps hợp lệ!', 'warn');
 
       if (!appDatabase.exerciseHistory) appDatabase.exerciseHistory = {};
       if (!appDatabase.exerciseHistory[ex.id]) appDatabase.exerciseHistory[ex.id] = [];
 
-      const setsArr = Array.from({ length: setsCount }, () => ({ weight: w, reps, done: true }));
+      const setsCount = ex.sets || 3;
+      const setsArr = Array.from({ length: setsCount }, () => ({ weight: parsedW.numeric, weightText: parsedW.text, reps, done: true }));
       const entry = {
         date: currentDate,
         sets: setsArr,
-        maxWeight: w,
+        maxWeight: parsedW.numeric,
+        maxWeightText: parsedW.text,
         avgReps: reps,
-        totalVolume: Math.round((w || 1) * reps * setsCount),
-        est1RM: (!ex.isCardio && w > 0) ? round1(w * (1 + reps / 30)) : 0
+        totalVolume: Math.round((parsedW.numeric || 1) * reps * setsCount)
       };
+
       const idx = appDatabase.exerciseHistory[ex.id].findIndex(item => item.date === currentDate);
       if (idx >= 0) appDatabase.exerciseHistory[ex.id][idx] = entry;
       else appDatabase.exerciseHistory[ex.id].push(entry);
 
       saveDatabase();
-      renderExerciseProgressChart();
-      showToast(`Đã lưu kỷ lục ${ex.name} ngày ${formatDisplayDate(currentDate)}!`);
+      renderExerciseWeightTable();
+      showToast(`Đã lưu mức tạ "${parsedW.text || parsedW.numeric}" cho ${ex.name}!`);
     }
 
     function deleteExerciseHistoryEntry(exId, dateStr) {
       if (!appDatabase.exerciseHistory?.[exId]) return;
       appDatabase.exerciseHistory[exId] = appDatabase.exerciseHistory[exId].filter(h => h.date !== dateStr);
       saveDatabase();
-      renderExerciseProgressChart();
+      renderExerciseWeightTable();
       showToast("Đã xóa bản ghi buổi tập!", "warn");
     }
 
