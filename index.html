@@ -414,14 +414,6 @@
               <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
             </button>
 
-            <button onclick="openGoalsModal(); closeHeaderSettingsMenu();" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold flex items-center justify-between transition cursor-pointer">
-              <span class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300"><i class="fa-solid fa-sliders"></i></span>
-                <span>Cá Nhân Hóa Mục Tiêu</span>
-              </span>
-              <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
-            </button>
-
             <button onclick="switchTab('tab-json'); closeHeaderSettingsMenu();" id="btn-tab-json" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold flex items-center justify-between transition cursor-pointer">
               <span class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300"><i class="fa-solid fa-code"></i></span>
@@ -530,33 +522,24 @@
 
       <!-- THẺ NHẮC NHỞ MỤC TIÊU NHANH TRÊN SIDEBAR -->
       <div class="glass-card p-3.5 rounded-2xl text-[11px] space-y-2 border-l-4 border-l-blue-500">
-        <div class="flex items-center justify-between">
-          <div class="font-extrabold text-slate-800 flex items-center gap-1.5">
-            <i class="fa-solid fa-bullseye text-blue-600"></i> Ngưỡng An Toàn Ngày
-          </div>
-          <button onclick="openGoalsModal()" class="px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[10px] transition cursor-pointer" title="Chỉnh sửa mục tiêu">
-            <i class="fa-solid fa-pen"></i> Sửa
-          </button>
+        <div class="font-extrabold text-slate-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-bullseye text-blue-600"></i> Ngưỡng An Toàn Ngày
         </div>
         <div class="flex justify-between text-slate-600">
           <span>Calo mục tiêu:</span>
-          <strong id="sbTargetCal" class="text-slate-900">2,000 kcal</strong>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span>Protein mục tiêu:</span>
-          <strong id="sbTargetPro" class="text-sky-700">110 g</strong>
+          <strong class="text-slate-900">2,000 kcal</strong>
         </div>
         <div class="flex justify-between text-slate-600">
           <span>Purine (Gout):</span>
-          <strong id="sbTargetPurine" class="text-red-600">&lt; 200 mg</strong>
+          <strong class="text-red-600">&lt; 200 mg</strong>
         </div>
         <div class="flex justify-between text-slate-600">
           <span>Nước đào thải:</span>
-          <strong id="sbTargetWater" class="text-cyan-700">2,800 ml</strong>
+          <strong class="text-cyan-700">2,800 ml</strong>
         </div>
         <div class="flex justify-between text-slate-600">
           <span>Vòng eo mục tiêu:</span>
-          <strong id="sbTargetWaist" class="text-amber-700">&le; 70 cm</strong>
+          <strong class="text-amber-700">&le; 70 cm</strong>
         </div>
       </div>
     </aside>
@@ -662,12 +645,9 @@
                   Nhật Ký Dinh Dưỡng Ngày <span id="displayDateTitle" class="text-blue-600"></span>
                 </h2>
               </div>
-              <p id="dailyGoalSummaryText" class="text-xs text-slate-500 mt-1">Mục tiêu ngày: <strong class="text-slate-700">2,000 kcal (Net)</strong> • Đạm: <strong class="text-sky-700">110g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; 28g</strong> • Purine: <strong class="text-red-600">&lt; 200mg</strong></p>
+              <p class="text-xs text-slate-500 mt-1">Mục tiêu Body Recomp: <strong class="text-slate-700">2,000 kcal (Net)</strong> • Đạm sạch: <strong class="text-sky-700">110g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; 28g</strong> • Purine: <strong class="text-red-600">&lt; 200mg</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openGoalsModal()" class="px-3.5 py-2 text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition font-bold cursor-pointer flex items-center gap-1.5">
-                <i class="fa-solid fa-sliders"></i> Thiết lập mục tiêu
-              </button>
               <button onclick="pushToGithub(true)" id="btnManualPush" class="hidden px-3.5 py-2 text-xs text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition font-bold cursor-pointer">
                 <i class="fa-solid fa-cloud-arrow-up"></i> Đẩy lên GitHub ngay
               </button>
@@ -714,151 +694,105 @@
             </div>
           </div>
 
-          <!-- THANH TỔNG HỢP 6 CHỈ SỐ DINH DƯỠNG TRỰC QUAN -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 mt-5">
-            <!-- 1. CALO THỰC (NET) -->
-            <div id="calRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-blue-50/95 via-white to-sky-50/50 border border-blue-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-bolt"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Calo Thực (Net)</div>
-                    <div class="text-[11px] text-slate-500 font-medium">
-                      Nạp <strong id="calInVal" class="text-slate-800 tabular-nums">0</strong> • Đốt <strong id="calOutVal" class="text-orange-600 tabular-nums">0</strong>
-                    </div>
-                  </div>
+          <!-- THANH TỔNG HỢP 6 CHỈ SỐ DINH DƯỠNG DẠNG VÒNG TRÒN -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 mt-5 sm:mt-6 justify-items-center">
+            <!-- 1. NĂNG LƯỢNG -->
+            <div id="calRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-blue-50 via-white to-blue-50/40 border-2 border-blue-200/80 shadow-md shadow-blue-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="calPctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradCal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#dbeafe" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="calProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradCal)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-bolt"></i></span>
+                <span class="text-[9px] font-extrabold text-blue-700 uppercase tracking-tight">Calo Thực (Net)</span>
+                <span id="sumCalories" class="text-lg font-black text-slate-900 leading-tight mt-0.5">0</span>
+                <div class="inline-flex items-center justify-center gap-1 px-1.5 py-0.5 mt-0.5 rounded-full bg-slate-100/95 border border-slate-200/80 text-[8.5px] leading-none shadow-2xs">
+                  <span class="inline-flex items-center gap-0.5 text-slate-500 font-semibold"><span class="w-1 h-1 rounded-full bg-blue-500 shrink-0"></span>Nạp <strong id="calInVal" class="font-extrabold text-slate-800 tabular-nums">0</strong></span>
+                  <span class="text-slate-300">|</span>
+                  <span class="inline-flex items-center gap-0.5 text-slate-500 font-semibold"><span class="w-1 h-1 rounded-full bg-orange-500 shrink-0"></span>Đốt <strong id="calOutVal" class="font-extrabold text-orange-600 tabular-nums">0</strong></span>
                 </div>
-                <span id="calPctBadge" class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumCalories" class="text-2xl font-black text-slate-900">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ <span id="targetCalLabel">2,000</span> kcal</span>
-                </div>
-                <span id="remCalText" class="text-[11px] font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-lg tabular-nums">Còn 2,000 kcal</span>
-              </div>
-              <div class="w-full h-2.5 bg-blue-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="calProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
 
-            <!-- 2. PROTEIN -->
-            <div id="proRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/95 via-white to-cyan-50/50 border border-sky-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-600 to-cyan-400 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-fish"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Protein (Đạm)</div>
-                    <div class="text-[11px] text-slate-500 font-medium">Xây dựng &amp; phục hồi cơ</div>
-                  </div>
-                </div>
-                <span id="proPctBadge" class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumProtein" class="text-2xl font-black text-sky-700">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ <span id="targetProLabel">110</span> g</span>
-                </div>
-                <span id="remProText" class="text-[11px] font-bold text-sky-700 bg-sky-100/70 px-2 py-0.5 rounded-lg tabular-nums">Thiếu 110g</span>
-              </div>
-              <div class="w-full h-2.5 bg-sky-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="proProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <!-- 2. CARBS -->
+            <div id="carbRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-amber-50 via-white to-amber-50/40 border-2 border-amber-200/80 shadow-md shadow-amber-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="carbPctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradCarb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#fef3c7" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="carbProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradCarb)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-wheat-awn"></i></span>
+                <span class="text-[9px] font-extrabold text-amber-800 uppercase tracking-tight">Carbs</span>
+                <span id="sumCarbs" class="text-lg font-black text-amber-700 leading-tight mt-0.5">0</span>
+                <span class="text-[9px] font-semibold text-slate-400">&le;220g</span>
               </div>
             </div>
 
-            <!-- 3. PURINE (GOUT) -->
-            <div id="purineRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-rose-50/95 via-white to-red-50/50 border border-red-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-500 to-red-600 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-bone"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Purine (Kiểm soát Gout)</div>
-                    <div class="text-[11px] text-slate-500 font-medium">Giới hạn an toàn tối đa</div>
-                  </div>
-                </div>
-                <span id="purinePctBadge" class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumPurine" class="text-2xl font-black text-red-600">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ &lt;<span id="targetPurineLabel">200</span> mg</span>
-                </div>
-                <span id="remPurineText" class="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-lg tabular-nums">An toàn (còn 200mg)</span>
-              </div>
-              <div class="w-full h-2.5 bg-rose-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="purineProgressBar" class="h-full bg-gradient-to-r from-rose-400 to-red-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <!-- 3. PROTEIN -->
+            <div id="proRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-sky-50 via-white to-sky-50/40 border-2 border-sky-200/80 shadow-md shadow-sky-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-sky-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="proPctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradPro" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#e0f2fe" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="proProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradPro)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-400 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-fish"></i></span>
+                <span class="text-[9px] font-extrabold text-sky-800 uppercase tracking-tight">Protein</span>
+                <span id="sumProtein" class="text-lg font-black text-sky-700 leading-tight mt-0.5">0</span>
+                <span class="text-[9px] font-semibold text-slate-400">~110g</span>
               </div>
             </div>
 
-            <!-- 4. CARBS -->
-            <div id="carbRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/95 via-white to-orange-50/50 border border-amber-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-400 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-wheat-awn"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Carbs (Tinh bột)</div>
-                    <div class="text-[11px] text-slate-500 font-medium">Năng lượng &amp; Triglyceride</div>
-                  </div>
-                </div>
-                <span id="carbPctBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumCarbs" class="text-2xl font-black text-amber-700">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ &le;<span id="targetCarbLabel">220</span> g</span>
-                </div>
-                <span id="remCarbText" class="text-[11px] font-bold text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded-lg tabular-nums">Còn 220g</span>
-              </div>
-              <div class="w-full h-2.5 bg-amber-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="carbProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <!-- 4. FAT -->
+            <div id="fatRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-purple-50 via-white to-purple-50/40 border-2 border-purple-200/80 shadow-md shadow-purple-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="fatPctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradFat" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7e22ce"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#f3e8ff" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="fatProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradFat)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-600 to-fuchsia-400 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-oil-can"></i></span>
+                <span class="text-[9px] font-extrabold text-purple-800 uppercase tracking-tight">Fat (Béo)</span>
+                <span id="sumFat" class="text-lg font-black text-purple-700 leading-tight mt-0.5">0</span>
+                <span class="text-[9px] font-semibold text-slate-400">&le;50g</span>
               </div>
             </div>
 
-            <!-- 5. FAT -->
-            <div id="fatRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-purple-50/95 via-white to-fuchsia-50/50 border border-purple-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-fuchsia-400 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-oil-can"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Fat (Chất béo)</div>
-                    <div class="text-[11px] text-slate-500 font-medium">Hỗ trợ nội tiết &amp; mỡ máu</div>
-                  </div>
-                </div>
-                <span id="fatPctBadge" class="px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumFat" class="text-2xl font-black text-purple-700">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ &le;<span id="targetFatLabel">50</span> g</span>
-                </div>
-                <span id="remFatText" class="text-[11px] font-bold text-purple-700 bg-purple-100/70 px-2 py-0.5 rounded-lg tabular-nums">Còn 50g</span>
-              </div>
-              <div class="w-full h-2.5 bg-purple-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="fatProgressBar" class="h-full bg-gradient-to-r from-purple-400 to-fuchsia-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <!-- 5. CHẤT XƠ -->
+            <div id="fiberRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-emerald-50 via-white to-emerald-50/40 border-2 border-emerald-200/80 shadow-md shadow-emerald-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="fiberPctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradFiber" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#d1fae5" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="fiberProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradFiber)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-seedling"></i></span>
+                <span class="text-[9px] font-extrabold text-emerald-800 uppercase tracking-tight">Chất Xơ</span>
+                <span id="sumFiber" class="text-lg font-black text-emerald-700 leading-tight mt-0.5">0</span>
+                <span class="text-[9px] font-semibold text-slate-400">&ge;28g</span>
               </div>
             </div>
 
-            <!-- 6. CHẤT XƠ -->
-            <div id="fiberRingCard" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/50 border border-emerald-200/90 shadow-xs hover:shadow-md transition-all">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-seedling"></i></span>
-                  <div>
-                    <div class="text-xs font-extrabold text-slate-900">Chất Xơ</div>
-                    <div class="text-[11px] text-slate-500 font-medium">Tiêu hóa &amp; giảm hấp thu mỡ</div>
-                  </div>
-                </div>
-                <span id="fiberPctBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold shadow-2xs tabular-nums">0%</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between gap-2">
-                <div class="tabular-nums">
-                  <span id="sumFiber" class="text-2xl font-black text-emerald-700">0</span>
-                  <span class="text-xs font-semibold text-slate-500">/ &ge;<span id="targetFiberLabel">28</span> g</span>
-                </div>
-                <span id="remFiberText" class="text-[11px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-lg tabular-nums">Cần thêm 28g</span>
-              </div>
-              <div class="w-full h-2.5 bg-emerald-100 rounded-full mt-2.5 overflow-hidden p-0.5">
-                <div id="fiberProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <!-- 6. PURINE -->
+            <div id="purineRingCard" class="group relative w-36 h-36 rounded-full bg-gradient-to-b from-rose-50 via-white to-rose-50/40 border-2 border-red-200/80 shadow-md shadow-red-500/10 hover:-translate-y-1 hover:scale-105 hover:shadow-xl hover:shadow-red-500/20 transition-all duration-300 flex items-center justify-center cursor-default">
+              <span id="purinePctBadge" class="absolute -top-1.5 right-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold shadow-sm">0%</span>
+              <svg class="w-full h-full -rotate-90 p-1.5" viewBox="0 0 120 120">
+                <defs><linearGradient id="gradPurine" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#ffe4e6" stroke-width="9.5" stroke-linecap="round" />
+                <circle id="purineProgressRing" cx="60" cy="60" r="50" fill="none" stroke="url(#gradPurine)" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700 ease-out" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-500 to-red-600 text-white shadow-xs flex items-center justify-center text-[10px] mb-0.5 group-hover:animate-bounce"><i class="fa-solid fa-bone"></i></span>
+                <span class="text-[9px] font-extrabold text-red-700 uppercase tracking-tight">Purine</span>
+                <span id="sumPurine" class="text-lg font-black text-red-600 leading-tight mt-0.5">0</span>
+                <span class="text-[9px] font-semibold text-slate-400">&lt;200mg</span>
               </div>
             </div>
           </div>
@@ -2061,7 +1995,14 @@
     const cachedDb = JSON.parse(localStorage.getItem('healthtrack_unified_json_v50') || localStorage.getItem('healthtrack_unified_json_v44') || 'null');
     if (cachedDb) {
       appDatabase = { ...appDatabase, ...cachedDb };
-
+      if (appDatabase.patientProfile?.targets) {
+        if ([1750, 1950].includes(appDatabase.patientProfile.targets.calories)) {
+          appDatabase.patientProfile.targets.calories = 2000;
+        }
+        if (appDatabase.patientProfile.targets.proteinG === 85) {
+          appDatabase.patientProfile.targets.proteinG = 110;
+        }
+      }
     }
 
     let githubConfig = JSON.parse(localStorage.getItem('healthtrack_github_cfg') || 'null');
@@ -2650,21 +2591,44 @@
         if (!res.ok) throw new Error((await res.json()).message || `HTTP ${res.status}`);
         const data = await res.json();
         currentFileSha = data.sha;
-        const remoteDb = JSON.parse(base64ToUtf8(data.content));
+        const rawContent = base64ToUtf8(data.content || "").trim();
+        let remoteDb = null;
+        if (rawContent) {
+          try {
+            remoteDb = JSON.parse(rawContent);
+          } catch (parseErr) {
+            remoteDb = null;
+          }
+        }
+        if (!remoteDb || typeof remoteDb !== 'object' || Array.isArray(remoteDb)) {
+          await pushToGithub(false);
+          if (notify) showToast("File trên GitHub trống/chưa đúng định dạng, đã đồng bộ lại dữ liệu chuẩn!");
+          return;
+        }
         const remoteOwner = remoteDb.ownerAuth || remoteDb.authAccounts?.owner;
         if (remoteOwner?.passwordHash) {
           localStorage.setItem(OWNER_ACCOUNT_KEY, JSON.stringify({ name: "Huynh Phuc Hau", passwordHash: remoteOwner.passwordHash }));
         }
-        if (activeUserSlot !== 'guest' && remoteDb.history) {
-          const localHistory = appDatabase.history || {};
-          const mergedHistory = { ...remoteDb.history };
+        if (activeUserSlot !== 'guest') {
+          const localHistory = (appDatabase && typeof appDatabase.history === 'object' && appDatabase.history) ? appDatabase.history : {};
+          const remoteHistory = (remoteDb.history && typeof remoteDb.history === 'object' && !Array.isArray(remoteDb.history)) ? remoteDb.history : {};
+          const mergedHistory = { ...remoteHistory };
           for (const dateKey of Object.keys(localHistory)) {
             if (localHistory[dateKey]?.waist && !mergedHistory[dateKey]?.waist) {
-              mergedHistory[dateKey] = { ...mergedHistory[dateKey], waist: localHistory[dateKey].waist };
+              mergedHistory[dateKey] = { ...(mergedHistory[dateKey] || {}), waist: localHistory[dateKey].waist };
             }
           }
           appDatabase = { ...appDatabase, ...remoteDb, history: mergedHistory };
-
+          if (!Array.isArray(appDatabase.customFoods)) appDatabase.customFoods = [];
+          if (!Array.isArray(appDatabase.workoutLogs)) appDatabase.workoutLogs = [];
+          if (appDatabase.patientProfile?.targets) {
+            if ([1750, 1950].includes(appDatabase.patientProfile.targets.calories)) {
+              appDatabase.patientProfile.targets.calories = 2000;
+            }
+            if (appDatabase.patientProfile.targets.proteinG === 85) {
+              appDatabase.patientProfile.targets.proteinG = 110;
+            }
+          }
           localStorage.setItem(OWNER_DB_KEY, JSON.stringify(appDatabase));
         }
         refreshAllViews();
@@ -3178,65 +3142,42 @@
       if ($('cardIntakeCal')) $('cardIntakeCal').textContent = intakeCal.toLocaleString();
       if ($('cardBurnedCal')) $('cardBurnedCal').textContent = `-${burned.toLocaleString()}`;
       if ($('cardNetCal')) $('cardNetCal').textContent = netCal.toLocaleString();
-      const t = getActiveTargets();
-      syncTargetLabelsUI(t);
-      if ($('netCalBadge')) $('netCalBadge').textContent = `Net: ${netCal.toLocaleString()} / ${t.calories.toLocaleString()} kcal`;
+      if ($('netCalBadge')) $('netCalBadge').textContent = `Net: ${netCal.toLocaleString()} / 2,000 kcal`;
 
-      const updateMetricCard = (barId, badgeId, lblId, remId, val, target, unit, mode) => {
-        const safeTarget = Math.max(1, target);
-        const pct = Math.round((val / safeTarget) * 100);
-        if ($(badgeId)) $(badgeId).textContent = `${pct}%`;
-        if ($(lblId)) $(lblId).textContent = unit === 'kcal' ? safeTarget.toLocaleString() : safeTarget;
-        if ($(barId)) $(barId).style.width = `${Math.min(100, Math.max(0, pct))}%`;
-        if ($(remId)) {
-          const diff = round1(safeTarget - val);
-          const fmtDiff = unit === 'kcal' ? Math.round(Math.abs(diff)).toLocaleString() : Math.abs(diff);
-          if (mode === 'safe') {
-            if (diff >= 0) {
-              $(remId).textContent = `An toàn (còn ${fmtDiff}${unit})`;
-              $(remId).className = 'text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-lg tabular-nums';
-            } else {
-              $(remId).textContent = `Vượt ${fmtDiff}${unit}!`;
-              $(remId).className = 'text-[11px] font-bold text-white bg-red-600 px-2 py-0.5 rounded-lg tabular-nums';
-            }
-          } else if (mode === 'need') {
-            $(remId).textContent = diff > 0 ? `Cần thêm ${fmtDiff}${unit}` : `Đạt mục tiêu (+${fmtDiff}${unit})`;
-          } else {
-            $(remId).textContent = diff >= 0 ? `Còn ${fmtDiff} ${unit}` : `Vượt ${fmtDiff} ${unit}`;
-          }
-        }
+      const RING_C = 314.16;
+      const updateRing = (rId, bId, val, target) => {
+        if ($(bId)) $(bId).textContent = `${Math.round((val / target) * 100)}%`;
+        if ($(rId)) $(rId).style.strokeDashoffset = (RING_C * (1 - Math.min(1, Math.max(0, val / target)))).toFixed(2);
       };
+      updateRing('calProgressRing', 'calPctBadge', netCal, 2000);
+      updateRing('carbProgressRing', 'carbPctBadge', totals.carb, 220);
+      updateRing('proProgressRing', 'proPctBadge', totals.pro, 110);
+      updateRing('fatProgressRing', 'fatPctBadge', totals.fat, 50);
+      updateRing('fiberProgressRing', 'fiberPctBadge', totals.fiber, 28);
+      updateRing('purineProgressRing', 'purinePctBadge', totals.purine, 200);
 
-      updateMetricCard('calProgressBar', 'calPctBadge', 'targetCalLabel', 'remCalText', netCal, t.calories, 'kcal', 'remain');
-      updateMetricCard('carbProgressBar', 'carbPctBadge', 'targetCarbLabel', 'remCarbText', totals.carb, t.carbsG, 'g', 'remain');
-      updateMetricCard('proProgressBar', 'proPctBadge', 'targetProLabel', 'remProText', totals.pro, t.proteinG, 'g', 'need');
-      updateMetricCard('fatProgressBar', 'fatPctBadge', 'targetFatLabel', 'remFatText', totals.fat, t.fatG, 'g', 'remain');
-      updateMetricCard('fiberProgressBar', 'fiberPctBadge', 'targetFiberLabel', 'remFiberText', totals.fiber, t.fiberG, 'g', 'need');
-      updateMetricCard('purineProgressBar', 'purinePctBadge', 'targetPurineLabel', 'remPurineText', totals.purine, t.purineMg, 'mg', 'safe');
-
-      $('purineRingCard')?.classList.toggle('ring-alert-pulse', totals.purine >= t.purineMg);
-      $('purineRingCard')?.classList.toggle('border-red-400', totals.purine >= t.purineMg);
+      $('purineRingCard')?.classList.toggle('ring-alert-pulse', totals.purine >= 200);
+      $('purineRingCard')?.classList.toggle('border-red-400', totals.purine >= 200);
       updateHealthAlignmentBox(totals);
     }
 
     function updateHealthAlignmentBox(totals) {
       const box = $('healthAlignmentBox'), iconBox = $('evalIconBox'), titleEl = $('evalTitle'), descEl = $('evalDesc');
       if (!box) return;
-      const t = getActiveTargets();
       const warnings = [];
-      if (totals.purine >= t.purineMg) warnings.push(`Purine đạt ${Math.round(totals.purine)}mg (vượt ngưỡng ${t.purineMg}mg)`);
-      if (totals.carb > t.carbsG) warnings.push(`Tinh bột ${Math.round(totals.carb)}g (>${t.carbsG}g, dễ tăng Triglyceride)`);
-      if (totals.fat > t.fatG) warnings.push(`Chất béo ${Math.round(totals.fat)}g (>${t.fatG}g)`);
-      if (totals.netCal > t.calories) warnings.push(`Calo Net đạt ${totals.netCal.toLocaleString()} kcal (>${t.calories.toLocaleString()} kcal)`);
+      if (totals.purine >= 200) warnings.push(`Purine đạt ${Math.round(totals.purine)}mg (vượt ngưỡng 200mg)`);
+      if (totals.carb > 220) warnings.push(`Tinh bột ${Math.round(totals.carb)}g (>220g, dễ tăng Triglyceride)`);
+      if (totals.fat > 50) warnings.push(`Chất béo ${Math.round(totals.fat)}g (>50g)`);
+      if (totals.netCal > 2000) warnings.push(`Calo Net đạt ${totals.netCal} kcal (>2,000 kcal)`);
 
-      if (totals.purine >= t.purineMg) {
+      if (totals.purine >= 200) {
         box.className = "mt-4 p-3.5 rounded-2xl border border-red-200 bg-red-50/80 flex items-center gap-3.5 transition-all";
         iconBox.className = "w-9 h-9 rounded-xl bg-red-500 text-white flex items-center justify-center shrink-0 shadow-sm";
         iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
         titleEl.className = "font-bold text-red-900 text-sm";
         titleEl.textContent = "Cảnh báo Đỏ: Vượt ngưỡng Purine an toàn cho Gout!";
         descEl.className = "text-red-800 mt-0.5";
-        descEl.textContent = `${warnings.join(" • ")}. Hãy uống đủ ${(t.waterMl/1000).toFixed(1)}L nước để đào thải urat.`;
+        descEl.textContent = `${warnings.join(" • ")}. Hãy uống đủ >2.8L nước để đào thải urat.`;
       } else if (warnings.length) {
         box.className = "mt-4 p-3.5 rounded-2xl border border-amber-200 bg-amber-50/80 flex items-center gap-3.5 transition-all";
         iconBox.className = "w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm";
@@ -3254,7 +3195,7 @@
         descEl.className = "text-slate-600 mt-0.5";
         descEl.textContent = "Thêm món ăn để hệ thống tự động đánh giá độ an toàn với Acid Uric và Triglyceride.";
       } else {
-        const fiberNote = totals.fiber < t.fiberG ? ` (Bổ sung thêm chất xơ: hiện đạt ${round1(totals.fiber)}/${t.fiberG}g)` : " Lượng chất xơ rất tốt!";
+        const fiberNote = totals.fiber < 28 ? ` (Bổ sung thêm chất xơ: hiện đạt ${round1(totals.fiber)}/28g)` : " Lượng chất xơ rất tốt!";
         box.className = "mt-4 p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex items-center gap-3.5 transition-all";
         iconBox.className = "w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm";
         iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
@@ -3313,9 +3254,8 @@
     const resetWater = () => { ensureDayRecord(currentDate).water = 0; saveDatabase(); };
     function updateWaterUI() {
       const w = ensureDayRecord(currentDate).water || 0;
-      const waterTarget = getActiveTargets().waterMl || 2800;
-      if ($('waterCounterText')) $('waterCounterText').textContent = `${w.toLocaleString()} / ${waterTarget.toLocaleString()} ml`;
-      if ($('waterProgressBar')) $('waterProgressBar').style.width = `${Math.min(100, Math.round((w / waterTarget) * 100))}%`;
+      if ($('waterCounterText')) $('waterCounterText').textContent = `${w.toLocaleString()} / 2,800 ml`;
+      if ($('waterProgressBar')) $('waterProgressBar').style.width = `${Math.min(100, Math.round((w / 2800) * 100))}%`;
     }
 
     // =========================================================================
@@ -4856,165 +4796,6 @@
       } else if (restoredSlot === 'guest') {
         updateGithubStatusUI('offline', 'Chế độ cục bộ (Không đồng bộ GitHub)');
       }
-    });
-  </script>
-  <!-- MODAL CÁ NHÂN HÓA MỤC TIÊU NGÀY -->
-  <div id="goalsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 fade-in">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
-            <i class="fa-solid fa-sliders"></i>
-          </span>
-          <div>
-            <h3 class="font-extrabold text-base text-slate-900">Cá Nhân Hóa Mục Tiêu Ngày</h3>
-            <p class="text-[11px] text-slate-500">Điều chỉnh ngưỡng dinh dưỡng &amp; theo dõi theo giai đoạn</p>
-          </div>
-        </div>
-        <button onclick="$('goalsModal').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">&times;</button>
-      </div>
-
-      <!-- Chọn nhanh chế độ gợi ý -->
-      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Áp dụng nhanh theo giai đoạn</div>
-        <div class="grid grid-cols-3 gap-2 text-[11px]">
-          <button type="button" onclick="applyGoalPreset('cut')" class="px-2.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 font-bold text-slate-700 transition cursor-pointer">
-            🔥 Siết mỡ (Cut)
-          </button>
-          <button type="button" onclick="applyGoalPreset('recomp')" class="px-2.5 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 font-bold text-blue-700 transition cursor-pointer">
-            ⚖️ Body Recomp
-          </button>
-          <button type="button" onclick="applyGoalPreset('bulk')" class="px-2.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 font-bold text-emerald-700 transition cursor-pointer">
-            💪 Tăng cơ (Lean)
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 text-xs">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Calo Net mục tiêu (kcal)</label>
-          <input type="number" id="inpGoalCal" min="800" max="6000" step="50" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-900">
-        </div>
-        <div>
-          <label class="block font-bold text-sky-700 mb-1">Protein mục tiêu (g)</label>
-          <input type="number" id="inpGoalPro" min="20" max="400" step="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-bold text-sky-800">
-        </div>
-        <div>
-          <label class="block font-bold text-amber-700 mb-1">Carbs tối đa (g)</label>
-          <input type="number" id="inpGoalCarb" min="20" max="700" step="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 font-bold text-amber-800">
-        </div>
-        <div>
-          <label class="block font-bold text-purple-700 mb-1">Fat tối đa (g)</label>
-          <input type="number" id="inpGoalFat" min="10" max="250" step="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-500 font-bold text-purple-800">
-        </div>
-        <div>
-          <label class="block font-bold text-emerald-700 mb-1">Chất xơ tối thiểu (g)</label>
-          <input type="number" id="inpGoalFiber" min="5" max="100" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold text-emerald-800">
-        </div>
-        <div>
-          <label class="block font-bold text-red-600 mb-1">Purine tối đa (mg)</label>
-          <input type="number" id="inpGoalPurine" min="50" max="1000" step="10" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 font-bold text-red-700">
-        </div>
-        <div>
-          <label class="block font-bold text-cyan-700 mb-1">Nước uống / ngày (ml)</label>
-          <input type="number" id="inpGoalWater" min="500" max="6000" step="100" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 font-bold text-cyan-800">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Vòng eo mục tiêu (cm)</label>
-          <input type="number" id="inpGoalWaist" min="40" max="150" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 font-bold text-slate-900">
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
-        <button type="button" onclick="applyGoalPreset('recomp')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
-          <i class="fa-solid fa-rotate-left mr-1"></i> Mặc định
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="$('goalsModal').classList.add('hidden')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer">Hủy</button>
-          <button type="button" onclick="saveCustomGoals()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-md transition cursor-pointer">
-            <i class="fa-solid fa-check mr-1"></i> Lưu &amp; Áp dụng
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function getActiveTargets() {
-      const defaults = { calories: 2000, carbsG: 220, proteinG: 110, fatG: 50, fiberG: 28, purineMg: 200, waterMl: 2800, maxWaistCm: 70 };
-      return Object.assign({}, defaults, appDatabase?.patientProfile?.targets || {});
-    }
-
-    function syncTargetLabelsUI(t) {
-      t = t || getActiveTargets();
-      if ($('sbTargetCal')) $('sbTargetCal').textContent = `${t.calories.toLocaleString()} kcal`;
-      if ($('sbTargetPro')) $('sbTargetPro').textContent = `${t.proteinG} g`;
-      if ($('sbTargetPurine')) $('sbTargetPurine').textContent = `< ${t.purineMg} mg`;
-      if ($('sbTargetWater')) $('sbTargetWater').textContent = `${t.waterMl.toLocaleString()} ml`;
-      if ($('sbTargetWaist')) $('sbTargetWaist').innerHTML = `&le; ${t.maxWaistCm} cm`;
-      if ($('dailyGoalSummaryText')) {
-        $('dailyGoalSummaryText').innerHTML = `Mục tiêu ngày: <strong class="text-slate-700">${t.calories.toLocaleString()} kcal (Net)</strong> • Đạm: <strong class="text-sky-700">${t.proteinG}g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; ${t.fiberG}g</strong> • Purine: <strong class="text-red-600">&lt; ${t.purineMg}mg</strong>`;
-      }
-    }
-
-    function openGoalsModal() {
-      const t = getActiveTargets();
-      $('inpGoalCal').value = t.calories;
-      $('inpGoalPro').value = t.proteinG;
-      $('inpGoalCarb').value = t.carbsG;
-      $('inpGoalFat').value = t.fatG;
-      $('inpGoalFiber').value = t.fiberG;
-      $('inpGoalPurine').value = t.purineMg;
-      $('inpGoalWater').value = t.waterMl;
-      $('inpGoalWaist').value = t.maxWaistCm;
-      $('goalsModal').classList.remove('hidden');
-    }
-
-    function applyGoalPreset(mode) {
-      const presets = {
-        cut:    { calories: 1750, proteinG: 120, carbsG: 170, fatG: 45, fiberG: 30, purineMg: 200, waterMl: 2800, maxWaistCm: 70 },
-        recomp: { calories: 2000, proteinG: 110, carbsG: 220, fatG: 50, fiberG: 28, purineMg: 200, waterMl: 2800, maxWaistCm: 70 },
-        bulk:   { calories: 2300, proteinG: 125, carbsG: 275, fatG: 60, fiberG: 30, purineMg: 220, waterMl: 3000, maxWaistCm: 72 }
-      };
-      const p = presets[mode] || presets.recomp;
-      $('inpGoalCal').value = p.calories;
-      $('inpGoalPro').value = p.proteinG;
-      $('inpGoalCarb').value = p.carbsG;
-      $('inpGoalFat').value = p.fatG;
-      $('inpGoalFiber').value = p.fiberG;
-      $('inpGoalPurine').value = p.purineMg;
-      $('inpGoalWater').value = p.waterMl;
-      $('inpGoalWaist').value = p.maxWaistCm;
-    }
-
-    function saveCustomGoals() {
-      if (!appDatabase.patientProfile) appDatabase.patientProfile = {};
-      appDatabase.patientProfile.targets = {
-        calories: Math.max(800, parseInt($('inpGoalCal').value) || 2000),
-        proteinG: Math.max(20, parseInt($('inpGoalPro').value) || 110),
-        carbsG: Math.max(20, parseInt($('inpGoalCarb').value) || 220),
-        fatG: Math.max(10, parseInt($('inpGoalFat').value) || 50),
-        fiberG: Math.max(5, parseInt($('inpGoalFiber').value) || 28),
-        purineMg: Math.max(50, parseInt($('inpGoalPurine').value) || 200),
-        waterMl: Math.max(500, parseInt($('inpGoalWater').value) || 2800),
-        maxWaistCm: Math.max(40, parseFloat($('inpGoalWaist').value) || 70)
-      };
-      if (typeof saveUnifiedDatabase === 'function') {
-        saveUnifiedDatabase();
-      } else if (typeof saveDatabaseToStorage === 'function') {
-        saveDatabaseToStorage();
-      }
-      if (typeof refreshAllViews === 'function') {
-        refreshAllViews();
-      } else if (typeof renderDailyTotals === 'function') {
-        renderDailyTotals();
-      }
-      $('goalsModal').classList.add('hidden');
-      if (typeof showToast === 'function') showToast("Đã cập nhật mục tiêu cá nhân hóa!", "success");
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      syncTargetLabelsUI();
     });
   </script>
 </body>
