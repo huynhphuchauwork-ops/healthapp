@@ -245,7 +245,6 @@
       color: #f8fafc !important;
     }
 
-
     /* === ANIMATED EXERCISE DEMO GIF ENGINE === */
     .btn-show-gif {
       display: inline-flex;
@@ -285,7 +284,6 @@
       background-size: 22px 22px;
     }
 
-
     /* === 2-USER AUTH & PER-USER GITHUB / ONBOARDING ENGINE === */
     #authLoginModal {
       backdrop-filter: blur(12px);
@@ -296,7 +294,6 @@
     .auth-role-card:hover {
       transform: translateY(-2px);
     }
-
   </style>
 </head>
 <body class="text-slate-800 min-h-screen pb-24 lg:pb-14 relative overflow-x-hidden">
@@ -355,7 +352,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <h1 class="font-extrabold text-sm sm:text-lg tracking-tight text-white truncate">HealthTrack Pro</h1>
-            <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold shrink-0">v6.1 Personalized</span>
+            <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold shrink-0">v6.2 Personalized</span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 truncate">
             <strong id="headerUserNameDisplay" class="text-white">HUỲNH PHÚC HẬU</strong> <span id="headerAgeTag" class="hidden md:inline">• 27T</span> • <span id="headerWeightDisplay">56</span>kg • <span id="headerHeightDisplay">1.58</span>m • Eo <span id="headerWaistDisplay" class="text-amber-400 font-bold">70cm</span> <span class="hidden sm:inline">(WHtR <span id="headerWhtrDisplay" class="text-slate-200">0.44</span>)</span>
@@ -670,7 +667,7 @@
                   Nhật Ký Dinh Dưỡng Ngày <span id="displayDateTitle" class="text-blue-600"></span>
                 </h2>
               </div>
-              <p id="dailyTargetSubtitle" class="text-xs text-slate-500 mt-1">Mục tiêu Body Recomp: <strong class="text-slate-700">2,000 kcal (Net)</strong> • Đạm sạch: <strong class="text-sky-700">110g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; 28g</strong> • Purine: <strong class="text-red-600">&lt; 200mg</strong></p>
+              <p id="dailyTargetSubtitle" class="text-xs text-slate-500 mt-1">Mục tiêu Body Recomp: <strong class="text-slate-700">2,000 kcal</strong> • Đạm sạch: <strong class="text-sky-700">110g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; 28g</strong> • Purine: <strong class="text-red-600">&lt; 200mg</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="pushToGithub(true)" id="btnManualPush" class="hidden px-3.5 py-2 text-xs text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition font-bold cursor-pointer">
@@ -685,7 +682,7 @@
             </div>
           </div>
 
-          <!-- KHUNG NHẬP MÓN + BỮA TIÊU CHUẨN HẬU -->
+          <!-- KHUNG NHẬP MÓN + BỮA TIÊU CHUẨN HẬU (25g YẾN MẠCH) -->
           <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-blue-50 to-cyan-50 border border-indigo-200/80">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <div class="relative flex-1">
@@ -708,7 +705,7 @@
             <div class="mt-3 pt-2.5 border-t border-indigo-200/50 flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-bold text-indigo-800 mr-1"><i class="fa-solid fa-fire-flame-curved text-amber-500"></i> Chọn nhanh:</span>
               <button onclick="insertStandardMeal()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg text-[11px] shadow-2xs transition cursor-pointer flex items-center gap-1">
-                <i class="fa-solid fa-star text-amber-300"></i> Bữa Tiêu Chuẩn Hậu (339 kcal)
+                <i class="fa-solid fa-star text-amber-300"></i> Bữa Tiêu Chuẩn Hậu (25g yến mạch)
               </button>
               <div id="quickPillsContainer" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -721,14 +718,14 @@
 
           <!-- THANH TỔNG HỢP 6 CHỈ SỐ DINH DƯỠNG DẠNG THANH NGANG -->
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-3.5 mt-5 sm:mt-6">
-            <!-- 1. NĂNG LƯỢNG (CALO NET) -->
+            <!-- 1. NĂNG LƯỢNG (CALO NẠP) -->
             <div id="calBarCard" class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-blue-50/40 border border-blue-200/80 shadow-xs hover:shadow-md transition-all">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-7 h-7 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 text-white shadow-xs flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-bolt"></i></span>
                   <div>
-                    <div class="text-[11px] font-extrabold text-blue-800 uppercase tracking-tight">Calo Thực (Net)</div>
-                    <div class="text-[10px] text-slate-500 font-semibold">Nạp <strong id="calInVal" class="text-slate-700">0</strong> • Đốt <strong id="calOutVal" class="text-orange-600">0</strong></div>
+                    <div class="text-[11px] font-extrabold text-blue-800 uppercase tracking-tight">Tổng Calo Nạp</div>
+                    <div class="text-[10px] text-slate-500 font-semibold">Mục tiêu <span id="targetCalSub">2,000</span> kcal/ngày</div>
                   </div>
                 </div>
                 <div class="text-right">
@@ -901,57 +898,26 @@
           </div>
         </section>
 
-        <!-- 2 TIỆN ÍCH THEO DÕI NHANH (ĐỒNG HỒ CALO, TẬP LUYỆN) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- THẺ NHẬP CALO TIÊU HAO TỪ ĐỒNG HỒ -->
-          <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-xs"><i class="fa-solid fa-fire-flame-curved"></i></span>
-                  Calo Tiêu Hao (Đồng Hồ)
-                </h3>
-                <span id="netCalBadge" class="text-[11px] font-extrabold text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-lg border border-orange-200/70">Net: 0 / 2,000 kcal</span>
-              </div>
-              <div class="flex gap-2 mt-4">
-                <input type="number" id="burnedCalInput" min="0" step="1" onkeydown="if(event.key==='Enter') saveBurnedCalories()" placeholder="Nhập calo đồng hồ đo được (kcal)..." class="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 font-bold text-slate-800">
-                <button onclick="saveBurnedCalories()" class="px-4 py-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer">Lưu</button>
-              </div>
-              <div class="mt-3 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
-                <span>Nạp: <strong id="cardIntakeCal" class="text-slate-800">0</strong></span>
-                <span>Đốt: <strong id="cardBurnedCal" class="text-orange-600">-0</strong></span>
-                <span>Net: <strong id="cardNetCal" class="text-blue-700 text-sm">0</strong> kcal</span>
-              </div>
+        <!-- THẺ TÓM TẮT LỊCH TẬP HÔM NAY -->
+        <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-xs"><i class="fa-solid fa-dumbbell"></i></span>
+                Lịch Tập Hôm Nay
+              </h3>
+              <span id="dailyWorkoutBadge" class="text-[11px] font-extrabold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-lg border border-violet-200/70">--</span>
             </div>
-            <div class="flex items-center gap-1.5 mt-3.5">
-              <button onclick="addBurnedCalories(100)" class="flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-[11px] font-bold rounded-xl transition cursor-pointer">+100</button>
-              <button onclick="addBurnedCalories(250)" class="flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-[11px] font-bold rounded-xl transition cursor-pointer">+250</button>
-              <button onclick="addBurnedCalories(400)" class="flex-1 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-[11px] font-bold rounded-xl transition cursor-pointer">+400</button>
-              <button onclick="resetBurnedCalories()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-[11px] transition cursor-pointer" title="Đặt về 0"><i class="fa-solid fa-rotate-left"></i></button>
+            <p id="dailyWorkoutTitle" class="font-extrabold text-slate-800 text-xs mt-3">--</p>
+            <div class="w-full bg-slate-100 h-3 rounded-full mt-2.5 overflow-hidden border border-slate-200 p-0.5">
+              <div id="dailyWorkoutBar" class="bg-gradient-to-r from-violet-500 to-fuchsia-600 h-full w-0 transition-all duration-500 rounded-full"></div>
             </div>
+            <p id="dailyWorkoutSub" class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">Theo dõi mức tạ & số reps từng hiệp để tăng cơ giảm mỡ.</p>
           </div>
-
-          <!-- THẺ TÓM TẮT LỊCH TẬP HÔM NAY -->
-          <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-xs"><i class="fa-solid fa-dumbbell"></i></span>
-                  Lịch Tập Hôm Nay
-                </h3>
-                <span id="dailyWorkoutBadge" class="text-[11px] font-extrabold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-lg border border-violet-200/70">--</span>
-              </div>
-              <p id="dailyWorkoutTitle" class="font-extrabold text-slate-800 text-xs mt-3">--</p>
-              <div class="w-full bg-slate-100 h-3 rounded-full mt-2.5 overflow-hidden border border-slate-200 p-0.5">
-                <div id="dailyWorkoutBar" class="bg-gradient-to-r from-violet-500 to-fuchsia-600 h-full w-0 transition-all duration-500 rounded-full"></div>
-              </div>
-              <p id="dailyWorkoutSub" class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">Theo dõi mức tạ & số reps từng hiệp để tăng cơ giảm mỡ.</p>
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-              <button onclick="switchTab('tab-workout')" class="flex-1 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-list-check"></i> Mở Bảng Tập & Ghi Reps
-              </button>
-            </div>
+          <div class="flex items-center gap-2 mt-4">
+            <button onclick="switchTab('tab-workout')" class="flex-1 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-list-check"></i> Mở Bảng Tập & Ghi Reps
+            </button>
           </div>
         </div>
       </div>
@@ -960,7 +926,6 @@
       <!-- TAB 2: LỊCH TẬP GYM CHUẨN QUỐC TẾ & HIGHLIGHT NHÓM CƠ -->
       <!-- ========================================================= -->
       <div id="tab-workout" class="hidden space-y-5 fade-in">
-        <!-- HEADER BAR CỦA PHẦN TẬP GYM -->
         <div class="wk-card p-4 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
             <div class="flex items-center gap-3">
@@ -981,13 +946,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <!-- Nút Chế độ Đêm riêng cho Tab Gym -->
               <button onclick="toggleWorkoutDarkMode()" id="btnWkDarkMode" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer" title="Chuyển chế độ Sáng / Tối">
                 <i id="wkDarkIcon" class="fa-solid fa-moon text-amber-300"></i>
                 <span id="wkDarkText">Chế độ đêm</span>
               </button>
 
-              <!-- Đồng hồ nghỉ giữa hiệp -->
               <div class="flex items-center gap-1.5 bg-slate-900 text-white px-3 py-1.5 rounded-xl shadow-md">
                 <i class="fa-solid fa-stopwatch text-lime-400 text-xs"></i>
                 <span id="restTimerDisplay" class="font-mono-code font-extrabold text-sm text-lime-400 min-w-[44px] text-center">00:00</span>
@@ -999,7 +962,6 @@
             </div>
           </div>
 
-          <!-- THANH CHUYỂN PHÂN KHU TRONG TAB GYM -->
           <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
             <div class="wk-seg">
               <button onclick="switchWorkoutSubView('schedule')" id="wkSubBtn-schedule" class="wk-seg-btn active">
@@ -1015,7 +977,7 @@
 
             <div class="flex items-center gap-2 text-xs">
               <span id="wkNutritionGoalBadge" class="wk-surface px-3 py-1.5 rounded-xl bg-lime-50 border border-lime-200 text-lime-800 font-extrabold">
-                <i class="fa-solid fa-fire text-orange-500 mr-1"></i> Body Recomp: 2,000 kcal (Net) • 110g Đạm sạch • Purine &lt;200mg
+                <i class="fa-solid fa-fire text-orange-500 mr-1"></i> Mục tiêu ngày: 2,000 kcal • 110g Đạm sạch • Purine &lt;200mg
               </span>
             </div>
           </div>
@@ -1121,7 +1083,7 @@
           </div>
         </div>
 
-                <!-- PHÂN KHU C: BẢNG TẠ THEO BÀI TẬP -->
+        <!-- PHÂN KHU C: BẢNG TẠ THEO BÀI TẬP -->
         <div id="wkView-tracker" class="hidden space-y-5">
           <div class="wk-card p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
@@ -1205,7 +1167,7 @@
               <span class="text-[11px] text-red-600 font-bold uppercase">Purine Trung Bình / Ngày</span>
               <p class="text-2xl font-extrabold text-red-600 mt-1"><span id="statAvgPurine">0</span> <span class="text-xs font-normal">mg</span></p>
             </div>
-            </div>
+          </div>
 
           <div class="overflow-x-auto mt-5">
             <table class="w-full text-xs text-left text-slate-700">
@@ -1317,7 +1279,6 @@
       <!-- TAB 6: HỒ SƠ KHÁM SỨC KHỎE & ĐO VÒNG EO (WHtR) -->
       <!-- ========================================================= -->
       <div id="tab-clinical" class="hidden space-y-6 fade-in">
-        <!-- KHỐI ĐO VÒNG EO (WHtR) & THEO DÕI MỠ NỘI TẠNG -->
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
           <div class="flex flex-wrap items-center justify-between pb-4 border-b border-slate-200 gap-2">
             <div>
@@ -1331,7 +1292,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
-            <!-- Form nhập số đo -->
             <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80 flex flex-col justify-between">
               <div>
                 <label class="block text-xs font-extrabold text-slate-800 mb-1.5">Nhập số đo vòng eo ngày <span id="clinicalWaistDateText" class="text-amber-700"></span> (cm):</label>
@@ -1345,7 +1305,6 @@
               <p class="text-[11px] text-slate-500 mt-3">* Đo ngang rốn buổi sáng trước khi ăn. Dữ liệu tự động đồng bộ lên GitHub.</p>
             </div>
 
-            <!-- Thẻ đánh giá chỉ số WHtR -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span id="clinicalWhtrFormulaLabel" class="text-xs font-bold text-slate-500 uppercase">Chỉ số WHtR (Eo / 158cm)</span>
@@ -1369,7 +1328,6 @@
               </div>
             </div>
 
-            <!-- Lịch sử đo vòng eo gần đây -->
             <div class="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <span class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-clock-rotate-left text-amber-600 mr-1"></i> Lịch sử đo gần đây</span>
@@ -1382,7 +1340,6 @@
           </div>
         </div>
 
-        <!-- BẢNG KẾT QUẢ XÉT NGHIỆM BERNARD -->
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
           <div class="flex flex-wrap items-center justify-between pb-4 border-b border-slate-200 gap-2">
             <div>
@@ -1468,7 +1425,6 @@
       </div>
 
       <form onsubmit="savePersonalSettings(event)" class="space-y-4 mt-4 text-xs">
-        <!-- NHÓM 1: THÔNG TIN CƠ BẢN & THỂ TRẠNG -->
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-slate-800 uppercase tracking-wider text-[11px]"><i class="fa-solid fa-id-badge text-blue-600 mr-1"></i> 1. Thông tin cơ thể</span>
@@ -1494,7 +1450,6 @@
           </div>
         </div>
 
-        <!-- NHÓM 2: MỤC TIÊU DINH DƯỠNG & Y KHOA -->
         <div class="p-3.5 rounded-2xl bg-blue-50/50 border border-blue-200/80 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-extrabold text-blue-900 uppercase tracking-wider text-[11px]"><i class="fa-solid fa-sliders text-blue-600 mr-1"></i> 2. Ngưỡng dinh dưỡng & chỉ số ngày</span>
@@ -1513,7 +1468,7 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label class="block font-bold text-blue-800 mb-1">Calo Net (kcal)</label>
+              <label class="block font-bold text-blue-800 mb-1">Calo mục tiêu (kcal)</label>
               <input type="number" id="psTargetCal" min="800" max="6000" step="10" required class="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <div>
@@ -1880,7 +1835,7 @@
 
   <script>
     // =========================================================================
-    // HEALTHTRACK PRO ENGINE v6.1 - HORIZONTAL BARS & PERSONALIZED PROFILE
+    // HEALTHTRACK PRO ENGINE v6.2 - NO BURNED CALORIES + 25G OATS STANDARD MEAL
     // =========================================================================
     const DEFAULT_FOOD_LIBRARY = [
       { id: "def_1", keys: ["sữa chua không đường", "sua chua khong duong"], name: "Sữa chua không đường (100g)", cal: 65, carb: 6.0, pro: 3.8, fat: 2.5, fiber: 0, purine: 0, unitType: "100g", pinned: false },
@@ -2049,7 +2004,7 @@
     };
 
     let appDatabase = {
-      schemaVersion: "6.1-personalized",
+      schemaVersion: "6.2-personalized",
       lastUpdated: new Date().toISOString(),
       patientProfile: JSON.parse(JSON.stringify(DEFAULT_OWNER_PROFILE)),
       customFoods: [],
@@ -2142,7 +2097,6 @@
       const by = parseInt($('psBirthYear')?.value, 10) || 1999;
       const age = Math.max(15, new Date().getFullYear() - by);
 
-      // Mifflin-St Jeor (Male baseline * 1.45 moderate activity)
       const bmr = 10 * w + 6.25 * h - 5 * age + 5;
       const tdee = Math.round(bmr * 1.48);
 
@@ -2234,13 +2188,11 @@
       const bmi = round1((p.weightKg || 56) / Math.pow((p.heightCm || 158) / 100, 2));
       const bmiCat = getBmiCategory(bmi);
 
-      // Sidebar targets
       if ($('sidebarCalTarget')) $('sidebarCalTarget').textContent = `${t.calories.toLocaleString()} kcal`;
       if ($('sidebarProTarget')) $('sidebarProTarget').textContent = `${t.proteinG} g`;
       if ($('sidebarPurineTarget')) $('sidebarPurineTarget').textContent = `< ${t.purineMg} mg`;
       if ($('sidebarWaistTarget')) $('sidebarWaistTarget').textContent = `≤ ${t.maxWaistCm} cm`;
 
-      // 4 Medical Cards
       if ($('cardWeightDisplay')) $('cardWeightDisplay').textContent = p.weightKg || 56;
       if ($('cardBmiBadge')) {
         $('cardBmiBadge').textContent = `BMI ${bmi}`;
@@ -2248,10 +2200,10 @@
       }
       if ($('cardPurineLimit')) $('cardPurineLimit').textContent = t.purineMg;
 
-      // Daily Nutrition Header & Horizontal Bar Targets
       if ($('dailyTargetSubtitle')) {
-        $('dailyTargetSubtitle').innerHTML = `Mục tiêu cá nhân: <strong class="text-slate-700">${t.calories.toLocaleString()} kcal (Net)</strong> • Đạm sạch: <strong class="text-sky-700">${t.proteinG}g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; ${t.fiberG}g</strong> • Purine: <strong class="text-red-600">&lt; ${t.purineMg}mg</strong>`;
+        $('dailyTargetSubtitle').innerHTML = `Mục tiêu cá nhân: <strong class="text-slate-700">${t.calories.toLocaleString()} kcal</strong> • Đạm sạch: <strong class="text-sky-700">${t.proteinG}g</strong> • Chất xơ: <strong class="text-emerald-600">&ge; ${t.fiberG}g</strong> • Purine: <strong class="text-red-600">&lt; ${t.purineMg}mg</strong>`;
       }
+      if ($('targetCalSub')) $('targetCalSub').textContent = t.calories.toLocaleString();
       if ($('targetCalLabel')) $('targetCalLabel').textContent = t.calories.toLocaleString();
       if ($('targetCarbLabel')) $('targetCarbLabel').textContent = t.carbsG;
       if ($('targetCarbSub')) $('targetCarbSub').textContent = t.carbsG;
@@ -2264,10 +2216,9 @@
       if ($('targetPurineLabel')) $('targetPurineLabel').textContent = t.purineMg;
       if ($('targetPurineSub')) $('targetPurineSub').textContent = t.purineMg;
 
-      // Water & Workout & Clinical Labels
       if ($('wkBodySpecText')) $('wkBodySpecText').textContent = `${((p.heightCm || 158) / 100).toFixed(2).replace('.', 'm')} • ${p.weightKg || 56}kg`;
       if ($('wkNutritionGoalBadge')) {
-        $('wkNutritionGoalBadge').innerHTML = `<i class="fa-solid fa-fire text-orange-500 mr-1"></i> Mục tiêu ngày: ${t.calories.toLocaleString()} kcal (Net) • ${t.proteinG}g Đạm sạch • Purine &lt;${t.purineMg}mg`;
+        $('wkNutritionGoalBadge').innerHTML = `<i class="fa-solid fa-fire text-orange-500 mr-1"></i> Mục tiêu ngày: ${t.calories.toLocaleString()} kcal • ${t.proteinG}g Đạm sạch • Purine &lt;${t.purineMg}mg`;
       }
       if ($('clinicalHeightDisplay')) $('clinicalHeightDisplay').textContent = `${p.heightCm || 158} cm`;
       if ($('clinicalMaxWaistDisplay')) {
@@ -2567,7 +2518,7 @@
           appDatabase.patientProfile.targets.calories = targetCal;
         } else {
           appDatabase = {
-            schemaVersion: "6.1-guest-local-only",
+            schemaVersion: "6.2-guest-local-only",
             lastUpdated: new Date().toISOString(),
             patientProfile: {
               name,
@@ -2750,7 +2701,6 @@
       if (!appDatabase.history[dateStr] || typeof appDatabase.history[dateStr] !== 'object') {
         appDatabase.history[dateStr] = {
           meals: { breakfast: [], lunch: [], dinner: [], snack: [] },
-          burnedCal: 0,
           water: 0,
           waist: defaultWaist,
           habits: []
@@ -2764,7 +2714,7 @@
           if (!Array.isArray(rec.meals[slot])) rec.meals[slot] = [];
         });
       }
-      if (typeof rec.burnedCal !== 'number') rec.burnedCal = Number(rec.burnedCal) || 0;
+      delete rec.burnedCal;
       if (typeof rec.water !== 'number') rec.water = Number(rec.water) || 0;
       if (!Array.isArray(rec.habits)) rec.habits = [];
       return rec;
@@ -2877,7 +2827,7 @@
         if (activeUserSlot !== 'guest' && remoteDb.history && typeof remoteDb.history === 'object') {
           Object.keys(remoteDb.history).forEach(d => {
             if (!remoteDb.history[d] || typeof remoteDb.history[d] !== 'object') {
-              remoteDb.history[d] = { meals: { breakfast: [], lunch: [], dinner: [], snack: [] }, burnedCal: 0, water: 0, waist: "70", habits: [] };
+              remoteDb.history[d] = { meals: { breakfast: [], lunch: [], dinner: [], snack: [] }, water: 0, waist: "70", habits: [] };
             } else if (!remoteDb.history[d].meals || typeof remoteDb.history[d].meals !== 'object') {
               remoteDb.history[d].meals = { breakfast: [], lunch: [], dinner: [], snack: [] };
             } else {
@@ -2885,6 +2835,7 @@
                 if (!Array.isArray(remoteDb.history[d].meals[slot])) remoteDb.history[d].meals[slot] = [];
               });
             }
+            delete remoteDb.history[d].burnedCal;
           });
           const localHistory = appDatabase.history || {};
           const mergedHistory = { ...remoteDb.history };
@@ -3047,7 +2998,6 @@
       if ($('toggleIcon')) $('toggleIcon').className = `fa-solid ${isHidden ? 'fa-chevron-down' : 'fa-chevron-up'} text-blue-600`;
     }
 
-    // --- ĐO VÒNG EO (WHtR) TÍCH HỢP TRONG HỒ SƠ SỨC KHỎE ---
     async function saveWaistMeasurement() {
       const inputEl = $('clinicalWaistInput');
       if (!inputEl) return;
@@ -3120,7 +3070,6 @@
       }).join('');
     }
 
-    // --- KHO THỰC PHẨM & BỮA ĂN ---
     function getAllFoods() {
       const edited = appDatabase.editedDefaultFoods || {};
       const deleted = appDatabase.deletedDefaultIds || [];
@@ -3140,16 +3089,17 @@
         </button>`).join('');
     }
 
+    // Bữa Tiêu Chuẩn Hậu: sửa thành 25g yến mạch nguyên cám thay vì 15g
     function insertStandardMeal() {
       const slot = $('mealSlotSelect').value;
       const items = [
-        { name: "Cơm trắng nấu chín (150g)", cal: 195, carb: 42.0, pro: 4.1, fat: 0.5, fiber: 0.6, purine: 23 },
+        { name: "Yến mạch nguyên cám (25g)", cal: 97, carb: 16.5, pro: 4.2, fat: 1.7, fiber: 2.6, purine: 9 },
         { name: "Thịt ức gà luộc bỏ da (80g)", cal: 132, carb: 0, pro: 24.8, fat: 2.9, fiber: 0, purine: 76 },
         { name: "Rau củ luộc thập cẩm (100g)", cal: 12, carb: 2.2, pro: 0.8, fat: 0.1, fiber: 1.5, purine: 6 }
       ];
       items.forEach(item => ensureDayRecord(currentDate).meals[slot].push(item));
       saveDatabase();
-      showToast("Đã thêm Bữa Tiêu Chuẩn (339 kcal)!");
+      showToast("Đã thêm Bữa Tiêu Chuẩn (25g yến mạch • 241 kcal)!");
     }
 
     function handleLiveSearchSuggestions() {
@@ -3313,604 +3263,442 @@
       const quickCalMatch = rawText.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:kcal|calo|cal)?$/i);
       if (quickCalMatch) {
         const calVal = Math.round(parseFloat(quickCalMatch[1]));
-        if (!isNaN(calVal) && calVal !== 0) {
-          const itemName = `${calVal > 0 ? 'Nhập nhanh +' : 'Điều chỉnh '}${calVal} kcal`;
-          ensureDayRecord(currentDate).meals[slot].push({ name: itemName, cal: calVal, carb: 0, pro: 0, fat: 0, fiber: 0, purine: 0 });
+        if (calVal !== 0) {
+          ensureDayRecord(currentDate).meals[slot].push({
+            name: calVal > 0 ? `Món nạp thêm (${calVal} kcal)` : `Điều chỉnh giảm (${calVal} kcal)`,
+            cal: calVal, carb: 0, pro: 0, fat: 0, fiber: 0, purine: 0
+          });
           inputEl.value = "";
           saveDatabase();
-          showToast(`Đã thêm "${itemName}"!`);
-          return;
+          return showToast(`Đã ${calVal > 0 ? 'thêm' : 'trừ'} ${Math.abs(calVal)} kcal!`);
         }
       }
 
-      const localResult = parseWithLocalLibrary(rawText);
-      if (localResult) {
-        ensureDayRecord(currentDate).meals[slot].push(localResult);
+      const lower = rawText.toLowerCase();
+      const qtyMatch = rawText.match(/(\d+(?:\.\d+)?)\s*(g|gr|gram|ml|ly|hủ|quả|trái|chén|bát|phần)?/i);
+      const qty = qtyMatch ? parseFloat(qtyMatch[1]) : null;
+      const cleanName = lower.replace(/(\d+(?:\.\d+)?)\s*(g|gr|gram|ml|ly|hủ|quả|trái|chén|bát|phần)?/gi, '').trim();
+      const matched = getAllFoods().find(f => (f.keys || []).some(k => cleanName.includes(k.toLowerCase())) || (cleanName && f.name.toLowerCase().includes(cleanName)));
+      if (matched) {
+        const ratio = qty ? ((matched.unitType === '100g' || matched.unitType === '100ml') ? qty / 100 : qty) : 1;
+        const unitLabel = matched.unitType === '100ml' ? 'ml' : (matched.unitType === '100g' ? 'g' : ' phần');
+        const label = qty ? `${matched.name.split('(')[0].trim()} (${qty}${unitLabel})` : matched.name;
+        ensureDayRecord(currentDate).meals[slot].push({
+          name: label, cal: Math.round(matched.cal * ratio), carb: round1(matched.carb * ratio), pro: round1(matched.pro * ratio), fat: round1(matched.fat * ratio), fiber: round1((matched.fiber || 0) * ratio), purine: Math.round(matched.purine * ratio)
+        });
         inputEl.value = "";
         saveDatabase();
-        showToast(`Đã thêm "${localResult.name}"!`);
-        return;
+        return showToast(`Đã thêm "${label}" từ kho!`);
       }
 
-      const geminiKey = localStorage.getItem('healthtrack_gemini_key') || "";
-      if (!geminiKey) {
-        $('apiErrorText').innerHTML = `Không tìm thấy <strong>"${escHtml(rawText)}"</strong>. Hãy <button onclick="openAddFoodModal()" class="underline font-bold text-emerald-700 cursor-pointer">+ Thêm Món Mới</button> hoặc nhập số calo trực tiếp (VD: <code>+250</code>).`;
+      const apiKey = localStorage.getItem('gemini_api_key');
+      if (!apiKey) {
+        $('apiErrorText').innerHTML = `Chưa có món "<b>${escHtml(rawText)}</b>" trong kho. Nhập số calo (VD: <code>+250</code>) hoặc bấm <b>+ Thêm Món</b> / <b>Cài đặt → Cấu Hình AI Key</b>.`;
         errBox.classList.remove('hidden');
         return;
       }
 
-      const btn = $('btnAnalyze');
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tính...`;
+      const btn = $('btnAnalyze'), orig = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tính...`;
       try {
-        const prompt = `Phân tích dinh dưỡng món ăn Việt Nam: "${rawText}". Trả về JSON thuần nhất: {"name": "tên món kèm định lượng", "cal": số, "carb": số, "pro": số, "fat": số, "fiber": số_gam_chất_xơ, "purine": số_mg_purine_ước_tính}`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Phân tích dinh dưỡng món Việt: "${rawText}". Trả về DUY NHẤT JSON: {"name":"...","cal":0,"carb":0,"pro":0,"fat":0,"fiber":0,"purine":0}` }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
         const parsed = JSON.parse(data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
-        ensureDayRecord(currentDate).meals[slot].push({
-          name: parsed.name || rawText, cal: Number(parsed.cal) || 0, carb: Number(parsed.carb) || 0,
-          pro: Number(parsed.pro) || 0, fat: Number(parsed.fat) || 0, fiber: Number(parsed.fiber) || 0, purine: Number(parsed.purine) || 0
-        });
+        const item = { name: parsed.name || rawText, cal: Math.round(parsed.cal || 0), carb: round1(parsed.carb || 0), pro: round1(parsed.pro || 0), fat: round1(parsed.fat || 0), fiber: round1(parsed.fiber || 0), purine: Math.round(parsed.purine || 0) };
+        ensureDayRecord(currentDate).meals[slot].push(item);
+        if (!getAllFoods().some(f => f.name.toLowerCase() === item.name.toLowerCase())) {
+          appDatabase.customFoods.unshift({ id: 'ai_' + Date.now(), keys: [rawText.toLowerCase(), item.name.toLowerCase()], ...item, unitType: '1part', pinned: false });
+        }
         inputEl.value = "";
-        saveDatabase();
-        showToast(`AI đã tính và thêm "${parsed.name || rawText}"!`);
+        saveDatabase('all');
+        showToast(`AI đã thêm "${item.name}"!`);
       } catch (err) {
-        $('apiErrorText').innerHTML = `Lỗi AI (${escHtml(err.message)}). Bạn có thể <button onclick="openAddFoodModal()" class="underline font-bold text-emerald-700 cursor-pointer">+ Thêm Món Mới</button>.`;
+        $('apiErrorText').textContent = `Lỗi Gemini AI: ${err.message}`;
         errBox.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
+        btn.disabled = false; btn.innerHTML = orig;
       }
-    }
-
-    function parseWithLocalLibrary(text) {
-      const lower = text.toLowerCase();
-      const qtyMatch = lower.match(/(\d+(?:\.\d+)?)\s*(g|ml|ly|hủ|quả|trái|chén|bát|miếng|lát|ổ|cái|tô)?/);
-      let qty = qtyMatch ? parseFloat(qtyMatch[1]) : 1;
-      const unit = qtyMatch ? (qtyMatch[2] || '') : '';
-      let matched = null;
-      for (const item of getAllFoods()) {
-        if ((item.keys || []).some(k => lower.includes(k)) || lower.includes(item.name.split('(')[0].trim().toLowerCase())) {
-          matched = item; break;
-        }
-      }
-      if (!matched) return null;
-      let ratio = 1;
-      if (matched.unitType === '100g' || matched.unitType === '100ml') {
-        if (unit === 'g' || unit === 'ml' || (!unit && qty >= 15)) ratio = qty / 100;
-        else { qty = 100; ratio = 1; }
-      } else {
-        ratio = (qty > 0 && qty < 20) ? qty : 1;
-      }
-      const displayLabel = (matched.unitType === '100g' || matched.unitType === '100ml')
-        ? `${matched.name.split('(')[0].trim()} (${qty}${matched.unitType === '100ml' ? 'ml' : 'g'})`
-        : `${matched.name.split('(')[0].trim()} (${ratio} phần)`;
-      return {
-        name: displayLabel, cal: Math.round(matched.cal * ratio), carb: round1(matched.carb * ratio),
-        pro: round1(matched.pro * ratio), fat: round1(matched.fat * ratio), fiber: round1((matched.fiber || 0) * ratio), purine: Math.round(matched.purine * ratio)
-      };
     }
 
     function removeMealItem(slot, idx) {
-      ensureDayRecord(currentDate).meals[slot].splice(idx, 1);
+      const meals = ensureDayRecord(currentDate).meals[slot];
+      const removed = meals[idx];
+      meals.splice(idx, 1);
       saveDatabase();
-      showToast("Đã xóa món khỏi bữa ăn!", "warn");
-    }
-
-    // --- CẬP NHẬT THANH NGANG 6 CHỈ SỐ DINH DƯỠNG ---
-    function updateHorizontalBar(barId, pctBadgeId, val, target, isPurineAlert = false) {
-      const pct = target > 0 ? Math.round((val / target) * 100) : 0;
-      const bar = $(barId);
-      const badge = $(pctBadgeId);
-      if (bar) {
-        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-        if (barId === 'purineProgressBar') {
-          bar.className = `h-full rounded-full transition-all duration-500 ${
-            isPurineAlert ? 'bg-gradient-to-r from-red-500 to-rose-700' : 'bg-gradient-to-r from-rose-400 to-red-600'
-          }`;
-        }
-      }
-      if (badge) {
-        badge.textContent = `${pct}%`;
-        if (pct > 105 && (barId === 'calProgressBar' || barId === 'carbProgressBar' || barId === 'fatProgressBar' || barId === 'purineProgressBar')) {
-          badge.classList.add('ring-2', 'ring-red-300');
-        } else {
-          badge.classList.remove('ring-2', 'ring-red-300');
-        }
-      }
+      if (removed) showToast(`Đã xóa "${removed.name}"`, 'warn');
     }
 
     function renderMealLogs() {
       const rec = ensureDayRecord(currentDate);
       const t = getUserTargets();
       const slots = ['breakfast', 'lunch', 'dinner', 'snack'];
-      const slotMap = { breakfast: ['listBreakfast', 'calBreakfast'], lunch: ['listLunch', 'calLunch'], dinner: ['listDinner', 'calDinner'], snack: ['listSnack', 'calSnack'] };
-      let intakeCal = 0, tCarb = 0, tPro = 0, tFat = 0, tFiber = 0, tPurine = 0;
+      let totals = { cal: 0, carb: 0, pro: 0, fat: 0, fiber: 0, purine: 0 };
 
-      slots.forEach(s => {
-        const [listId, calId] = slotMap[s];
-        const listEl = $(listId), calEl = $(calId);
+      slots.forEach(slot => {
+        const items = rec.meals[slot] || [];
+        const listEl = $('list' + slot[0].toUpperCase() + slot.slice(1));
         let slotCal = 0;
-        if (!rec.meals[s] || !rec.meals[s].length) {
-          listEl.innerHTML = `<span class="text-slate-400 italic">Chưa có món</span>`;
+        if (!items.length) {
+          listEl.innerHTML = `<div class="py-4 text-center text-slate-400 italic text-[11px]">Chưa có món</div>`;
         } else {
-          listEl.innerHTML = rec.meals[s].map((item, idx) => {
-            slotCal += item.cal; intakeCal += item.cal; tCarb += item.carb; tPro += item.pro; tFat += item.fat; tFiber += (item.fiber || 0); tPurine += item.purine;
-            const purineBadge = item.purine >= 80 ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-red-100 text-red-700 font-bold ml-1">${item.purine}mg purine</span>` : '';
-            return `<div class="meal-item-card flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-slate-200/80 shadow-2xs hover:border-blue-300 transition">
-              <div class="pr-1">
-                <div class="font-semibold text-slate-800 leading-tight">${escHtml(item.name)} ${purineBadge}</div>
-                <div class="text-[10px] text-slate-500 mt-0.5"><strong class="text-slate-700">${item.cal} kcal</strong> • C:${item.carb}g P:${item.pro}g F:${item.fat}g <span class="text-emerald-600 font-semibold">Xơ:${round1(item.fiber || 0)}g</span></div>
-              </div>
-              <button onclick="removeMealItem('${s}', ${idx})" class="text-slate-300 hover:text-red-500 px-1.5 cursor-pointer" title="Xóa"><i class="fa-solid fa-xmark"></i></button>
-              <div class="nutrient-tooltip absolute left-0 right-0 bottom-full mb-1.5 bg-slate-900/95 text-white p-2.5 rounded-xl shadow-2xl border border-slate-700 text-[10px]">
-                <div class="font-bold text-cyan-300 border-b border-slate-700/80 pb-1 mb-1.5 truncate">${escHtml(item.name)}</div>
-                <div class="grid grid-cols-3 gap-x-2 gap-y-1">
-                  <div><span class="text-slate-400">Calo:</span> <strong class="text-white">${item.cal} kcal</strong></div>
-                  <div><span class="text-slate-400">Carbs:</span> <strong class="text-amber-300">${item.carb}g</strong></div>
-                  <div><span class="text-slate-400">Đạm:</span> <strong class="text-sky-300">${item.pro}g</strong></div>
-                  <div><span class="text-slate-400">Fat:</span> <strong class="text-purple-300">${item.fat}g</strong></div>
-                  <div><span class="text-slate-400">Xơ:</span> <strong class="text-emerald-400">${round1(item.fiber || 0)}g</strong></div>
-                  <div><span class="text-slate-400">Purine:</span> <strong class="${item.purine >= 80 ? 'text-red-400' : 'text-slate-200'}">${item.purine}mg</strong></div>
+          listEl.innerHTML = items.map((it, idx) => {
+            slotCal += (it.cal || 0);
+            totals.cal += (it.cal || 0); totals.carb += (it.carb || 0); totals.pro += (it.pro || 0);
+            totals.fat += (it.fat || 0); totals.fiber += (it.fiber || 0); totals.purine += (it.purine || 0);
+            const purineBadge = it.purine >= 100
+              ? `<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">${it.purine}mg purine</span>`
+              : `<span class="text-slate-400 text-[10px]">${it.purine}mg purine</span>`;
+            return `
+              <div class="meal-item-card p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 transition group">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-800 text-xs truncate">${escHtml(it.name)}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] text-slate-500">
+                      <span class="font-extrabold text-blue-700">${it.cal} kcal</span> •
+                      <span>C:${round1(it.carb)}g</span> • <span>P:${round1(it.pro)}g</span> • <span>F:${round1(it.fat)}g</span> •
+                      <span class="text-emerald-700 font-semibold">Xơ:${round1(it.fiber || 0)}g</span> • ${purineBadge}
+                    </div>
+                  </div>
+                  <button onclick="removeMealItem('${slot}', ${idx})" class="text-slate-300 hover:text-red-500 p-1 rounded transition cursor-pointer" title="Xóa món"><i class="fa-solid fa-trash-can text-xs"></i></button>
                 </div>
-              </div>
-            </div>`;
+                <div class="nutrient-tooltip absolute left-0 bottom-full mb-2 w-60 p-2.5 rounded-xl bg-slate-900 text-white text-[10px] shadow-2xl border border-slate-700">
+                  <div class="font-bold text-cyan-300 mb-1">${escHtml(it.name)}</div>
+                  <div class="grid grid-cols-3 gap-1">
+                    <div>Calo: <b>${it.cal}</b></div><div>Đạm: <b>${round1(it.pro)}g</b></div><div>Xơ: <b>${round1(it.fiber || 0)}g</b></div>
+                    <div>Carb: <b>${round1(it.carb)}g</b></div><div>Béo: <b>${round1(it.fat)}g</b></div><div>Purine: <b>${it.purine}mg</b></div>
+                  </div>
+                </div>
+              </div>`;
           }).join('');
         }
-        calEl.textContent = `${slotCal} kcal`;
+        $('cal' + slot[0].toUpperCase() + slot.slice(1)).textContent = `${slotCal.toLocaleString()} kcal`;
       });
 
-      const burnedCal = Number(rec.burnedCal) || 0;
-      const netCal = Math.max(0, Math.round(intakeCal - burnedCal));
+      const calVal = Math.round(totals.cal);
+      const setBar = (valId, barId, badgeId, val, target, isLimit = false) => {
+        const displayVal = Number.isInteger(val) ? val : round1(val);
+        if ($(valId)) $(valId).textContent = displayVal.toLocaleString();
+        const pct = Math.min(100, Math.round((Math.max(0, val) / (target || 1)) * 100));
+        const rawPct = Math.round((Math.max(0, val) / (target || 1)) * 100);
+        if ($(barId)) $(barId).style.width = `${pct}%`;
+        if ($(badgeId)) {
+          $(badgeId).textContent = `${rawPct}%`;
+          if (isLimit && rawPct > 100) {
+            $(badgeId).className = "inline-block mt-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold animate-pulse";
+          }
+        }
+      };
 
-      if ($('burnedCalInput') && document.activeElement !== $('burnedCalInput')) {
-        $('burnedCalInput').value = burnedCal > 0 ? burnedCal : '';
-      }
-      if ($('cardIntakeCal')) $('cardIntakeCal').textContent = Math.round(intakeCal).toLocaleString();
-      if ($('cardBurnedCal')) $('cardBurnedCal').textContent = `-${Math.round(burnedCal).toLocaleString()}`;
-      if ($('cardNetCal')) $('cardNetCal').textContent = netCal.toLocaleString();
-      if ($('netCalBadge')) $('netCalBadge').textContent = `Net: ${netCal.toLocaleString()} / ${t.calories.toLocaleString()} kcal`;
-      if ($('calInVal')) $('calInVal').textContent = Math.round(intakeCal).toLocaleString();
-      if ($('calOutVal')) $('calOutVal').textContent = Math.round(burnedCal).toLocaleString();
-
-      $('sumCalories').textContent = netCal.toLocaleString();
-      $('sumCarbs').textContent = round1(tCarb);
-      $('sumProtein').textContent = round1(tPro);
-      $('sumFat').textContent = round1(tFat);
-      $('sumFiber').textContent = round1(tFiber);
-      $('sumPurine').textContent = Math.round(tPurine);
-
-      const isPurineHigh = tPurine > t.purineMg;
-      $('purineBarCard')?.classList.toggle('ring-alert-pulse', isPurineHigh);
-      $('purineBarCard')?.classList.toggle('border-red-500', isPurineHigh);
-
-      updateHorizontalBar('calProgressBar', 'calPctBadge', netCal, t.calories);
-      updateHorizontalBar('carbProgressBar', 'carbPctBadge', tCarb, t.carbsG);
-      updateHorizontalBar('proProgressBar', 'proPctBadge', tPro, t.proteinG);
-      updateHorizontalBar('fatProgressBar', 'fatPctBadge', tFat, t.fatG);
-      updateHorizontalBar('fiberProgressBar', 'fiberPctBadge', tFiber, t.fiberG);
-      updateHorizontalBar('purineProgressBar', 'purinePctBadge', tPurine, t.purineMg, isPurineHigh);
+      setBar('sumCalories', 'calProgressBar', 'calPctBadge', calVal, t.calories, false);
+      setBar('sumCarbs', 'carbProgressBar', 'carbPctBadge', totals.carb, t.carbsG, true);
+      setBar('sumProtein', 'proProgressBar', 'proPctBadge', totals.pro, t.proteinG, false);
+      setBar('sumFat', 'fatProgressBar', 'fatPctBadge', totals.fat, t.fatG, true);
+      setBar('sumFiber', 'fiberProgressBar', 'fiberPctBadge', totals.fiber, t.fiberG, false);
+      setBar('sumPurine', 'purineProgressBar', 'purinePctBadge', totals.purine, t.purineMg, true);
 
       const box = $('healthAlignmentBox'), iconBox = $('evalIconBox'), titleEl = $('evalTitle'), descEl = $('evalDesc');
-      if (isPurineHigh) {
-        box.className = "mt-4 p-3.5 rounded-2xl border border-red-300 bg-red-50 flex items-center gap-3.5";
+      if (totals.purine > t.purineMg) {
+        box.className = "mt-4 p-3.5 rounded-2xl border border-red-300 bg-red-50/90 flex items-center gap-3.5 ring-alert-pulse";
         iconBox.className = "w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center flex-shrink-0";
         iconBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
-        titleEl.className = "font-bold text-red-900 text-sm"; titleEl.textContent = `Cảnh báo: Tổng Purine đạt ${Math.round(tPurine)}mg (vượt ngưỡng ${t.purineMg}mg)!`;
-        descEl.className = "text-red-800 mt-0.5"; descEl.textContent = "Hạn chế đạm động vật nhiều nhân purine và uống đủ nước để đào thải Acid Uric.";
-      } else if (netCal > t.calories + 150 || tCarb > t.carbsG + 30) {
-        box.className = "mt-4 p-3.5 rounded-2xl border border-amber-300 bg-amber-50 flex items-center gap-3.5";
+        titleEl.className = "font-bold text-red-900 text-sm";
+        titleEl.textContent = `Cảnh báo Purine vượt ngưỡng an toàn (${Math.round(totals.purine)}/${t.purineMg} mg)!`;
+        descEl.className = "text-red-800 mt-0.5";
+        descEl.textContent = "Ưu tiên uống nhiều nước lọc, giảm thịt đỏ/nội tạng/hải sản để tránh tăng Acid Uric.";
+      } else if (totals.carb > t.carbsG || totals.fat > t.fatG) {
+        box.className = "mt-4 p-3.5 rounded-2xl border border-amber-300 bg-amber-50/90 flex items-center gap-3.5";
         iconBox.className = "w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center flex-shrink-0";
-        iconBox.innerHTML = `<i class="fa-solid fa-fire"></i>`;
-        titleEl.className = "font-bold text-amber-900 text-sm"; titleEl.textContent = `Chú ý: Calo thực (Net: ${netCal} kcal) vượt mục tiêu ${t.calories.toLocaleString()} kcal`;
-        descEl.className = "text-amber-800 mt-0.5"; descEl.textContent = "Tiết chế đường/tinh bột nhanh vào bữa tối hoặc bổ sung vận động để giữ cân bằng năng lượng.";
+        iconBox.innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+        titleEl.className = "font-bold text-amber-900 text-sm";
+        titleEl.textContent = "Lưu ý kiểm soát Tinh bột / Chất béo trong ngày";
+        descEl.className = "text-amber-800 mt-0.5";
+        descEl.textContent = `Hiện tại Carbs: ${round1(totals.carb)}/${t.carbsG}g • Fat: ${round1(totals.fat)}/${t.fatG}g. Hạn chế tinh bột tinh chế và đồ chiên rán.`;
       } else {
         box.className = "mt-4 p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex items-center gap-3.5";
-        iconBox.className = "w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center flex-shrink-0";
+        iconBox.className = "w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm";
         iconBox.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
-        titleEl.className = "font-bold text-emerald-900 text-sm"; titleEl.textContent = "Thực đơn hiện tại rất cân đối & an toàn";
-        descEl.className = "text-emerald-800 mt-0.5"; descEl.textContent = `Các chỉ số Calo (${netCal}/${t.calories} kcal), Đạm (${round1(tPro)}/${t.proteinG}g) và Purine (<${t.purineMg}mg) đang nằm trong ngưỡng tối ưu.`;
+        titleEl.className = "font-bold text-emerald-900 text-sm";
+        titleEl.textContent = "Thực đơn hiện tại rất cân đối & an toàn";
+        descEl.className = "text-emerald-800 mt-0.5";
+        descEl.textContent = `Đang nạp ${calVal.toLocaleString()} / ${t.calories.toLocaleString()} kcal • Đạm ${round1(totals.pro)}g • Purine ${Math.round(totals.purine)}/${t.purineMg}mg.`;
       }
     }
 
-    function saveBurnedCalories() {
-      const val = Math.max(0, Math.round(parseFloat($('burnedCalInput').value) || 0));
-      ensureDayRecord(currentDate).burnedCal = val;
-      saveDatabase();
-      showToast(`Đã lưu calo tiêu hao: ${val} kcal!`);
-    }
-    function addBurnedCalories(amount) {
-      const rec = ensureDayRecord(currentDate);
-      rec.burnedCal = Math.max(0, (Number(rec.burnedCal) || 0) + amount);
-      saveDatabase();
-      showToast(`+${amount} kcal tiêu hao (Tổng đốt: ${rec.burnedCal} kcal)`);
-    }
-    function resetBurnedCalories() {
-      ensureDayRecord(currentDate).burnedCal = 0;
-      saveDatabase();
-      showToast("Đã đặt lại calo tiêu hao về 0", "warn");
-    }
-
-
-
-    // --- LỊCH SỬ & KHO THỰC PHẨM ---
-    function updateHistoryBadge() {
-      const activeDays = Object.keys(appDatabase?.history || {}).filter(d => {
-        const r = appDatabase.history[d];
-        const totalMeals = Object.values(r?.meals || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
-        return totalMeals > 0 || (r?.water || 0) > 0 || (r?.burnedCal || 0) > 0 || (r?.habits?.length || 0) > 0;
+    function copyYesterdayMenu() {
+      const yDate = shiftISODate(currentDate, -1);
+      const yRec = appDatabase.history?.[yDate];
+      if (!yRec || !yRec.meals) return showToast("Không có dữ liệu bữa ăn của ngày hôm qua!", "warn");
+      const curRec = ensureDayRecord(currentDate);
+      ['breakfast', 'lunch', 'dinner', 'snack'].forEach(slot => {
+        curRec.meals[slot] = JSON.parse(JSON.stringify(yRec.meals[slot] || []));
       });
-      if ($('historyCountBadge')) $('historyCountBadge').textContent = `${activeDays.length} ngày`;
+      saveDatabase();
+      showToast(`Đã sao chép thực đơn ngày ${formatDisplayDate(yDate)}!`);
     }
 
-    function renderHistoryTable() {
-      const tbody = $('historyTableBody');
-      if (!tbody) return;
-      const t = getUserTargets();
-      const allDates = Object.keys(appDatabase?.history || {}).sort((a, b) => b.localeCompare(a));
-      let totalCalSum = 0, totalPurineSum = 0, validDayCount = 0;
-      if (!allDates.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Chưa có dữ liệu lịch sử nào.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = allDates.map(dateStr => {
-        const rec = appDatabase.history[dateStr];
-        let intake = 0, c = 0, p = 0, f = 0, fib = 0, pur = 0;
-        ['breakfast', 'lunch', 'dinner', 'snack'].forEach(s => {
-          (rec.meals?.[s] || []).forEach(m => { intake += m.cal; c += m.carb; p += m.pro; f += m.fat; fib += (m.fiber || 0); pur += m.purine; });
-        });
-        const burned = Number(rec.burnedCal) || 0;
-        const net = Math.max(0, Math.round(intake - burned));
-        if (intake > 0 || burned > 0) {
-          totalCalSum += net; totalPurineSum += pur; validDayCount++;
-        }
-        const isCurrent = dateStr === currentDate;
-        return `<tr class="${isCurrent ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50'}">
-          <td class="p-3 font-bold text-slate-800">${formatDisplayDate(dateStr)} ${isCurrent ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">Đang xem</span>' : ''}</td>
-          <td class="p-3 font-extrabold text-blue-700">${net} kcal <span class="block text-[10px] font-normal text-slate-500">Nạp ${Math.round(intake)} • Đốt ${burned}</span></td>
-          <td class="p-3 text-slate-600">C:${round1(c)}g • P:${round1(p)}g • F:${round1(f)}g</td>
-          <td class="p-3 font-bold text-emerald-700">${round1(fib)}g</td>
-          <td class="p-3 font-bold ${pur > t.purineMg ? 'text-red-600' : 'text-emerald-600'}">${Math.round(pur)} mg</td>
-          <td class="p-3 font-bold text-amber-700">${rec.waist ? rec.waist + ' cm' : '--'}</td>
-          <td class="p-3 text-right space-x-1">
-            <button onclick="openDateFromHistory('${dateStr}')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-600 text-blue-700 hover:text-white font-bold transition cursor-pointer">Xem / Sửa</button>
-            <button onclick="deleteHistoryDate('${dateStr}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
-          </td>
-        </tr>`;
-      }).join('');
-      if ($('statTotalDays')) $('statTotalDays').textContent = validDayCount;
-      if ($('statAvgCal')) $('statAvgCal').textContent = validDayCount ? Math.round(totalCalSum / validDayCount).toLocaleString() : 0;
-      if ($('statAvgPurine')) $('statAvgPurine').textContent = validDayCount ? Math.round(totalPurineSum / validDayCount) : 0;
+    function resetDayLog() {
+      if (!confirm(`Xóa toàn bộ bữa ăn của ngày ${formatDisplayDate(currentDate)}?`)) return;
+      const rec = ensureDayRecord(currentDate);
+      rec.meals = { breakfast: [], lunch: [], dinner: [], snack: [] };
+      saveDatabase();
+      showToast(`Đã xóa bữa ăn ngày ${formatDisplayDate(currentDate)}`, "warn");
     }
-
-    function openDateFromHistory(dateStr) { loadDateState(dateStr); switchTab('tab-daily'); }
-    function deleteHistoryDate(dateStr) {
-      if (!confirm(`Xóa toàn bộ dữ liệu của ngày ${formatDisplayDate(dateStr)}?`)) return;
-      delete appDatabase.history[dateStr];
-      if (dateStr === currentDate) ensureDayRecord(currentDate);
-      saveDatabase('all');
-      showToast(`Đã xóa dữ liệu ngày ${formatDisplayDate(dateStr)}!`, 'warn');
-    }
-
-    function renderFoodTable(dataArray) {
-      const tbody = $('foodTableBody');
-      if (!tbody) return;
-      if (!dataArray.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 italic">Không có món ăn nào phù hợp.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = dataArray.map(item => {
-        const isCustom = !item.id.startsWith('def_');
-        const badge = isCustom ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold ml-1">Tự thêm</span>` : '';
-        return `<tr class="hover:bg-slate-50 transition">
-          <td class="p-3 font-bold text-slate-800">${escHtml(item.name)} ${badge}</td>
-          <td class="p-3 text-slate-500 max-w-[140px] truncate">${escHtml((item.keys || []).join(', '))}</td>
-          <td class="p-3 font-extrabold text-blue-600">${item.cal} kcal</td>
-          <td class="p-3">${item.carb}g</td>
-          <td class="p-3 font-semibold text-sky-700">${item.pro}g</td>
-          <td class="p-3">${item.fat}g</td>
-          <td class="p-3 font-bold text-emerald-700">${item.fiber || 0}g</td>
-          <td class="p-3 font-bold ${item.purine >= 80 ? 'text-red-600' : 'text-emerald-600'}">${item.purine} mg</td>
-          <td class="p-3 text-right whitespace-nowrap space-x-1">
-            <button onclick="togglePinFood('${item.id}')" class="px-2 py-1 rounded-lg ${item.pinned ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-400'} hover:bg-amber-200 transition cursor-pointer" title="Ghim"><i class="fa-solid fa-thumbtack"></i></button>
-            <button onclick="quickInsertById('${item.id}'); switchTab('tab-daily');" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold transition cursor-pointer">+ Bữa</button>
-            <button onclick="editFoodItem('${item.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white transition cursor-pointer" title="Sửa"><i class="fa-solid fa-pen"></i></button>
-            <button onclick="deleteFoodItem('${item.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition cursor-pointer" title="Xóa"><i class="fa-solid fa-trash-can"></i></button>
-          </td>
-        </tr>`;
-      }).join('');
-    }
-    function filterFoodLibrary() {
-      const q = $('foodSearchInput').value.toLowerCase();
-      renderFoodTable(getAllFoods().filter(f => f.name.toLowerCase().includes(q) || (f.keys || []).some(k => k.includes(q))));
-    }
-    const filterCustomOnly = () => renderFoodTable(appDatabase.customFoods || []);
 
     function loadDateState(dateStr) {
       currentDate = dateStr;
       if ($('activeDatePicker')) $('activeDatePicker').value = dateStr;
       if ($('mobileDatePicker')) $('mobileDatePicker').value = dateStr;
       if ($('displayDateTitle')) $('displayDateTitle').textContent = formatDisplayDate(dateStr);
-      selectedWorkoutDow = null;
+      if ($('workoutDateTitle')) $('workoutDateTitle').textContent = formatDisplayDate(dateStr);
       ensureDayRecord(dateStr);
-      syncPersonalizedLabelsUI();
-      syncWaistIndicators();
+      selectedWorkoutDow = getDayOfWeekFromISO(dateStr);
       renderMealLogs();
+      syncWaistIndicators();
       updateDailyWorkoutWidget();
       if (activeTabId === 'tab-workout') renderWorkoutTab();
       if (activeTabId === 'tab-clinical') renderClinicalWaistHistory();
     }
-    const changeDate = (delta) => loadDateState(shiftISODate(currentDate, delta));
-    const onDatePickerChange = () => { if ($('activeDatePicker').value) loadDateState($('activeDatePicker').value); };
-    const onMobileDatePickerChange = () => { if ($('mobileDatePicker').value) loadDateState($('mobileDatePicker').value); };
-    const jumpToToday = () => loadDateState(getTodayISO());
 
-    function resetDayLog() {
-      if (!confirm(`Xóa toàn bộ thực đơn & calo đốt của ngày ${formatDisplayDate(currentDate)}?`)) return;
-      const rec = ensureDayRecord(currentDate);
-      rec.meals = { breakfast: [], lunch: [], dinner: [], snack: [] };
-      rec.burnedCal = 0;
-      saveDatabase();
-      showToast(`Đã làm trống nhật ký ngày ${formatDisplayDate(currentDate)}!`, "warn");
+    function onDatePickerChange() { if ($('activeDatePicker')?.value) loadDateState($('activeDatePicker').value); }
+    function onMobileDatePickerChange() { if ($('mobileDatePicker')?.value) loadDateState($('mobileDatePicker').value); }
+    function changeDate(delta) { loadDateState(shiftISODate(currentDate, delta)); }
+    function jumpToToday() { loadDateState(getTodayISO()); showToast("Đã chuyển về Hôm nay!"); }
+
+    function updateHistoryBadge() {
+      const days = Object.keys(appDatabase.history || {}).filter(d => {
+        const h = appDatabase.history[d];
+        const m = h?.meals || {};
+        return ((m.breakfast?.length || 0) + (m.lunch?.length || 0) + (m.dinner?.length || 0) + (m.snack?.length || 0)) > 0 || h?.waist;
+      });
+      if ($('historyCountBadge')) $('historyCountBadge').textContent = `${days.length} ngày`;
     }
-    function copyYesterdayMenu() {
-      const yRec = appDatabase.history[shiftISODate(currentDate, -1)];
-      if (!yRec || !Object.values(yRec.meals || {}).some(arr => arr.length)) return showToast("Ngày hôm qua chưa có thực đơn để sao chép!", "warn");
-      ensureDayRecord(currentDate).meals = JSON.parse(JSON.stringify(yRec.meals));
-      saveDatabase();
-      showToast("Đã sao chép thực đơn từ ngày hôm qua!");
+
+    function renderHistoryTable() {
+      const tbody = $('historyTableBody');
+      if (!tbody) return;
+      const t = getUserTargets();
+      const dates = Object.keys(appDatabase.history || {}).sort((a, b) => b.localeCompare(a));
+      let totalCal = 0, totalPurine = 0, activeDays = 0;
+      const rows = [];
+      dates.forEach(d => {
+        const h = appDatabase.history[d];
+        const m = h.meals || {};
+        const allItems = [...(m.breakfast || []), ...(m.lunch || []), ...(m.dinner || []), ...(m.snack || [])];
+        if (!allItems.length && !h.waist) return;
+        let cal = 0, carb = 0, pro = 0, fat = 0, fiber = 0, purine = 0;
+        allItems.forEach(it => { cal += it.cal || 0; carb += it.carb || 0; pro += it.pro || 0; fat += it.fat || 0; fiber += it.fiber || 0; purine += it.purine || 0; });
+        if (allItems.length > 0) { activeDays++; totalCal += cal; totalPurine += purine; }
+        const purineCls = purine > t.purineMg ? 'text-red-600 font-extrabold' : 'text-slate-700 font-semibold';
+        rows.push(`
+          <tr class="hover:bg-slate-50 transition ${d === currentDate ? 'bg-blue-50/50' : ''}">
+            <td class="p-3 font-bold text-slate-900">${formatDisplayDate(d)} <span class="text-[10px] text-slate-400 font-normal">(${allItems.length} món)</span></td>
+            <td class="p-3 font-extrabold text-blue-700">${Math.round(cal).toLocaleString()} kcal</td>
+            <td class="p-3 text-[11px]">C: <b>${round1(carb)}g</b> • P: <b>${round1(pro)}g</b> • F: <b>${round1(fat)}g</b></td>
+            <td class="p-3 font-bold text-emerald-700">${round1(fiber)}g</td>
+            <td class="p-3 ${purineCls}">${Math.round(purine)} mg</td>
+            <td class="p-3 font-bold text-amber-700">${h.waist ? h.waist + ' cm' : '--'}</td>
+            <td class="p-3 text-right space-x-1">
+              <button onclick="loadDateState('${d}'); switchTab('tab-daily');" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] cursor-pointer">Xem</button>
+              <button onclick="deleteHistoryDay('${d}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px] cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            </td>
+          </tr>`);
+      });
+      if ($('statTotalDays')) $('statTotalDays').textContent = activeDays;
+      if ($('statAvgCal')) $('statAvgCal').textContent = activeDays ? Math.round(totalCal / activeDays).toLocaleString() : 0;
+      if ($('statAvgPurine')) $('statAvgPurine').textContent = activeDays ? Math.round(totalPurine / activeDays) : 0;
+      tbody.innerHTML = rows.length ? rows.join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Chưa có dữ liệu lịch sử ngày nào.</td></tr>`;
+    }
+
+    function deleteHistoryDay(d) {
+      if (!confirm(`Xóa toàn bộ dữ liệu ngày ${formatDisplayDate(d)}?`)) return;
+      delete appDatabase.history[d];
+      saveDatabase('all');
+      showToast(`Đã xóa dữ liệu ngày ${formatDisplayDate(d)}`, 'warn');
+    }
+
+    function renderFoodTable(foods) {
+      const tbody = $('foodTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = foods.map(f => {
+        const isCustom = !f.id.startsWith('def_');
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-3 font-bold text-slate-800">${escHtml(f.name)} ${isCustom ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold">Tự thêm</span>' : ''}</td>
+            <td class="p-3 text-[11px] text-slate-400">${escHtml((f.keys || []).slice(0, 3).join(', '))}</td>
+            <td class="p-3 font-extrabold text-blue-700">${f.cal}</td>
+            <td class="p-3">${f.carb}g</td>
+            <td class="p-3">${f.pro}g</td>
+            <td class="p-3">${f.fat}g</td>
+            <td class="p-3 font-bold text-emerald-700">${f.fiber || 0}g</td>
+            <td class="p-3 font-bold text-red-600">${f.purine}mg</td>
+            <td class="p-3 text-right whitespace-nowrap space-x-1">
+              <button onclick="togglePinFood('${f.id}')" class="px-2 py-1 rounded-lg ${f.pinned ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-400'} text-[11px] font-bold cursor-pointer" title="Ghim chọn nhanh"><i class="fa-solid fa-thumbtack"></i></button>
+              <button onclick="editFoodItem('${f.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold cursor-pointer">Sửa</button>
+              <button onclick="deleteFoodItem('${f.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+    function filterFoodLibrary() {
+      const q = ($('foodSearchInput')?.value || '').trim().toLowerCase();
+      renderFoodTable(getAllFoods().filter(f => !q || f.name.toLowerCase().includes(q) || (f.keys || []).some(k => k.toLowerCase().includes(q))));
+    }
+    function filterCustomOnly() { renderFoodTable(getAllFoods().filter(f => !f.id.startsWith('def_'))); }
+
+    function copyRawJson() {
+      navigator.clipboard?.writeText(JSON.stringify(appDatabase, null, 2));
+      showToast("Đã sao chép toàn bộ JSON!");
+    }
+    function downloadJsonSnapshot() {
+      const blob = new Blob([JSON.stringify(appDatabase, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `healthtrack_backup_${getTodayISO()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã tải bản sao JSON!");
+    }
+    function applyEditedRawJson() {
+      try {
+        const parsed = JSON.parse($('rawJsonViewer').value);
+        appDatabase = { ...appDatabase, ...parsed };
+        updateCurrentUserUI();
+        saveDatabase('all');
+        showToast("Đã áp dụng JSON & đồng bộ!");
+      } catch (e) { showToast(`JSON không hợp lệ: ${e.message}`, 'error'); }
     }
 
     function openGithubModal() {
-      if (activeUserSlot === 'guest') return showToast("Tài khoản Guest lưu cục bộ độc lập, không kết nối GitHub!", "warn");
-      if (githubConfig) {
-        $('ghOwner').value = githubConfig.owner || ''; $('ghRepo').value = githubConfig.repo || '';
-        $('ghPath').value = githubConfig.path || 'data/healthtrack_db.json'; $('ghBranch').value = githubConfig.branch || 'main';
-        $('ghToken').value = githubConfig.token || '';
-      }
-      $('githubModal').classList.remove('hidden');
+      if (activeUserSlot === 'guest') return showToast("Tài khoản Guest chỉ lưu cục bộ, không kết nối GitHub!", "warn");
+      const cfg = githubConfig || JSON.parse(localStorage.getItem(OWNER_GH_KEY) || 'null') || {};
+      $('ghOwner').value = cfg.owner || ''; $('ghRepo').value = cfg.repo || '';
+      $('ghPath').value = cfg.path || 'data/healthtrack_db.json'; $('ghBranch').value = cfg.branch || 'main';
+      $('ghToken').value = cfg.token || ''; $('githubModal').classList.remove('hidden');
     }
-    const closeGithubModal = () => $('githubModal').classList.add('hidden');
+    function closeGithubModal() { $('githubModal').classList.add('hidden'); }
     async function saveGithubConfig(e) {
       e.preventDefault();
-      if (activeUserSlot === 'guest') return closeGithubModal();
-      githubConfig = {
-        owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(),
-        path: $('ghPath').value.trim().replace(/^\/+/, ''), branch: $('ghBranch').value.trim() || 'main',
-        token: $('ghToken').value.trim()
-      };
+      if (activeUserSlot === 'guest') return showToast("Tài khoản Guest không thể cấu hình GitHub!", "warn");
+      githubConfig = { owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(), path: $('ghPath').value.trim() || 'data/healthtrack_db.json', branch: $('ghBranch').value.trim() || 'main', token: $('ghToken').value.trim() };
       localStorage.setItem(OWNER_GH_KEY, JSON.stringify(githubConfig));
-      currentFileSha = null;
-      closeGithubModal();
-      await pullFromGithub(true);
-      startPeriodicGithubSync(20000);
+      currentFileSha = null; closeGithubModal(); await pullFromGithub(true); startPeriodicGithubSync(20000);
     }
     function disconnectGithub() {
-      if (!confirm("Ngắt kết nối GitHub Repository trên thiết bị này?")) return;
-      stopPeriodicGithubSync();
-      localStorage.removeItem(OWNER_GH_KEY);
-      githubConfig = null; currentFileSha = null;
-      updateGithubStatusUI('offline', 'Chưa kết nối GitHub');
-      closeGithubModal();
-      showToast("Đã ngắt kết nối GitHub!", "warn");
+      githubConfig = null; currentFileSha = null; stopPeriodicGithubSync();
+      localStorage.removeItem(OWNER_GH_KEY); updateGithubStatusUI('offline', 'Chưa kết nối GitHub'); closeGithubModal(); showToast("Đã ngắt kết nối GitHub", "warn");
     }
-
-    function openApiModal() { $('geminiApiKeyInput').value = localStorage.getItem('healthtrack_gemini_key') || ''; $('apiModal').classList.remove('hidden'); }
-    const closeApiModal = () => $('apiModal').classList.add('hidden');
-    function saveApiKeys() { localStorage.setItem('healthtrack_gemini_key', $('geminiApiKeyInput').value.trim()); closeApiModal(); showToast("Đã lưu Gemini AI Key!"); }
-    function copyRawJson() { $('rawJsonViewer').select(); document.execCommand('copy'); showToast("Đã sao chép JSON vào khay nhớ tạm!"); }
-    function downloadJsonSnapshot() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(appDatabase, null, 2)], { type: 'application/json' }));
-      a.download = `healthtrack_db_${currentDate}.json`; a.click();
-    }
-    function applyEditedRawJson() {
-      try { appDatabase = JSON.parse($('rawJsonViewer').value); saveDatabase('all'); showToast("Đã áp dụng JSON & đồng bộ!"); }
-      catch (e) { showToast("Lỗi cú pháp JSON: " + e.message, "error"); }
-    }
+    function openApiModal() { $('geminiApiKeyInput').value = localStorage.getItem('gemini_api_key') || ''; $('apiModal').classList.remove('hidden'); }
+    function closeApiModal() { $('apiModal').classList.add('hidden'); }
+    function saveApiKeys() { localStorage.setItem('gemini_api_key', $('geminiApiKeyInput').value.trim()); closeApiModal(); showToast("Đã lưu Gemini API Key!"); }
 
     // =========================================================================
-    // WORKOUT MODULE: INTERACTIVE SVG MUSCLE HIGHLIGHT + 5-DAY PLAN + PR TRACKER
+    // WORKOUT ENGINE (5-DAY SCHEDULE + INTERACTIVE MUSCLE MAP + GIF DEMO)
     // =========================================================================
-    let wkSubView = 'schedule';
+    let activeWorkoutSubView = 'schedule';
+    let selectedMuscleKey = 'back';
+    let selectedSubMuscleId = 'all_back';
     let bodyViewSide = 'back';
-    let selectedPrimaryMuscle = 'back';
-    let selectedSubMuscle = 'all_back';
-    let trackerSelectedExId = 'ex_bb_bench';
-    let isWorkoutDark = localStorage.getItem('healthtrack_wk_dark') === '1';
-
-    function buildAnatomicalBodySvg(side = 'back', activeParts = [], interactive = false) {
-      const has = (p) => activeParts.includes(p) ? 'active' : '';
-      const clickAttr = (mKey, subKey = '') => interactive ? `onclick="selectMuscleFromSvg('${mKey}', '${subKey}')"` : '';
-      const titleTag = (txt) => interactive ? `<title>${txt}</title>` : '';
-
-      if (side === 'front') {
-        return `
-          <g>
-            <circle cx="110" cy="34" r="21" class="body-base"/>
-            <path d="M98,53 L122,53 L126,68 L94,68 Z" class="body-base"/>
-            <path d="M74,72 L146,72 L138,195 L82,195 Z" class="body-base"/>
-            <path d="M82,195 L108,195 L105,315 L84,315 Z" class="body-base"/>
-            <path d="M112,195 L138,195 L136,315 L115,315 Z" class="body-base"/>
-            <path d="M85,318 L104,318 L101,402 L88,402 Z" class="body-base"/>
-            <path d="M116,318 L135,318 L132,402 L119,402 Z" class="body-base"/>
-            <path d="M62,76 L76,74 L72,135 L56,132 Z" class="body-base"/>
-            <path d="M144,74 L158,76 L164,132 L148,135 Z" class="body-base"/>
-            <path d="M56,136 L71,138 L64,198 L51,196 Z" class="body-base"/>
-            <path d="M149,138 L164,136 L169,196 L156,198 Z" class="body-base"/>
-
-            <path d="M63,74 C70,66 82,68 85,78 L75,95 L61,88 Z" class="muscle-part ${has('front_delt')}" ${clickAttr('shoulders', 'front_delt')}>${titleTag('Vai trước')}</path>
-            <path d="M157,74 C150,66 138,68 135,78 L145,95 L159,88 Z" class="muscle-part ${has('front_delt')}" ${clickAttr('shoulders', 'front_delt')}>${titleTag('Vai trước')}</path>
-            <path d="M58,86 L65,86 L62,106 L55,103 Z" class="muscle-part ${has('side_delt')}" ${clickAttr('shoulders', 'side_delt')}>${titleTag('Vai giữa')}</path>
-            <path d="M155,86 L162,86 L165,103 L158,106 Z" class="muscle-part ${has('side_delt')}" ${clickAttr('shoulders', 'side_delt')}>${titleTag('Vai giữa')}</path>
-
-            <path d="M84,74 L108,76 L108,87 L81,87 Z" class="muscle-part ${has('upper_chest')}" ${clickAttr('chest', 'upper_chest')}>${titleTag('Ngực trên')}</path>
-            <path d="M112,76 L136,74 L139,87 L112,87 Z" class="muscle-part ${has('upper_chest')}" ${clickAttr('chest', 'upper_chest')}>${titleTag('Ngực trên')}</path>
-            <path d="M80,88 L108,88 L108,103 L79,102 Z" class="muscle-part ${has('mid_chest')}" ${clickAttr('chest', 'mid_chest')}>${titleTag('Ngực giữa')}</path>
-            <path d="M112,88 L140,88 L141,102 L112,103 Z" class="muscle-part ${has('mid_chest')}" ${clickAttr('chest', 'mid_chest')}>${titleTag('Ngực giữa')}</path>
-            <path d="M81,104 L108,104 L107,115 L84,113 Z" class="muscle-part ${has('lower_chest')}" ${clickAttr('chest', 'lower_chest')}>${titleTag('Ngực dưới')}</path>
-            <path d="M112,104 L139,104 L136,113 L113,115 Z" class="muscle-part ${has('lower_chest')}" ${clickAttr('chest', 'lower_chest')}>${titleTag('Ngực dưới')}</path>
-
-            <path d="M58,105 L73,102 L71,134 L56,131 Z" class="muscle-part ${has('biceps')}" ${clickAttr('biceps', 'all_biceps')}>${titleTag('Tay trước')}</path>
-            <path d="M147,102 L162,105 L164,131 L149,134 Z" class="muscle-part ${has('biceps')}" ${clickAttr('biceps', 'all_biceps')}>${titleTag('Tay trước')}</path>
-            <path d="M55,137 L70,139 L63,192 L52,190 Z" class="muscle-part ${has('forearms')}" ${clickAttr('biceps', 'all_biceps')}>${titleTag('Cẳng tay')}</path>
-            <path d="M150,139 L165,137 L168,190 L157,192 Z" class="muscle-part ${has('forearms')}" ${clickAttr('biceps', 'all_biceps')}>${titleTag('Cẳng tay')}</path>
-
-            <rect x="97" y="119" width="11" height="15" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-            <rect x="112" y="119" width="11" height="15" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-            <rect x="97" y="137" width="11" height="15" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-            <rect x="112" y="137" width="11" height="15" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-            <rect x="98" y="155" width="10" height="18" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-            <rect x="112" y="155" width="10" height="18" rx="3" class="muscle-part ${has('abs')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Cơ bụng')}</rect>
-
-            <path d="M81,120 L94,122 L95,172 L83,168 Z" class="muscle-part ${has('obliques')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Liên sườn')}</path>
-            <path d="M126,122 L139,120 L137,168 L125,172 Z" class="muscle-part ${has('obliques')}" ${clickAttr('abs', 'all_abs')}>${titleTag('Liên sườn')}</path>
-
-            <path d="M82,196 L107,202 L105,302 L85,298 Z" class="muscle-part ${has('quads')}" ${clickAttr('quads', 'all_quads')}>${titleTag('Đùi trước')}</path>
-            <path d="M113,202 L138,196 L135,298 L115,302 Z" class="muscle-part ${has('quads')}" ${clickAttr('quads', 'all_quads')}>${titleTag('Đùi trước')}</path>
-          </g>
-        `;
-      }
-
-      return `
-        <g>
-          <circle cx="110" cy="34" r="21" class="body-base"/>
-          <path d="M97,53 L123,53 L128,70 L92,70 Z" class="body-base"/>
-          <path d="M72,72 L148,72 L139,192 L81,192 Z" class="body-base"/>
-          <path d="M81,192 L139,192 L137,242 L83,242 Z" class="body-base"/>
-          <path d="M83,242 L108,242 L105,318 L85,318 Z" class="body-base"/>
-          <path d="M112,242 L137,242 L135,318 L115,318 Z" class="body-base"/>
-          <path d="M85,322 L104,322 L101,402 L88,402 Z" class="body-base"/>
-          <path d="M116,322 L135,322 L132,402 L119,402 Z" class="body-base"/>
-          <path d="M56,136 L71,138 L64,196 L51,194 Z" class="body-base"/>
-          <path d="M149,138 L164,136 L169,194 L156,196 Z" class="body-base"/>
-
-          <path d="M95,58 L125,58 L134,76 L110,104 L86,76 Z" class="muscle-part ${has('traps')}" ${clickAttr('back', 'mid_back')}>${titleTag('Cầu vai (Traps)')}</path>
-          <path d="M60,76 C68,67 80,69 84,78 L75,98 L58,92 Z" class="muscle-part ${has('rear_delt')}" ${clickAttr('shoulders', 'rear_delt')}>${titleTag('Vai sau')}</path>
-          <path d="M160,76 C152,67 140,69 136,78 L145,98 L162,92 Z" class="muscle-part ${has('rear_delt')}" ${clickAttr('shoulders', 'rear_delt')}>${titleTag('Vai sau')}</path>
-
-          <path d="M86,82 L109,105 L109,144 L88,136 Z" class="muscle-part ${has('mid_back')}" ${clickAttr('back', 'mid_back')}>${titleTag('Lưng giữa')}</path>
-          <path d="M134,82 L111,105 L111,144 L132,136 Z" class="muscle-part ${has('mid_back')}" ${clickAttr('back', 'mid_back')}>${titleTag('Lưng giữa')}</path>
-
-          <path d="M74,95 L87,96 L92,158 L81,154 Z" class="muscle-part ${has('lats')}" ${clickAttr('back', 'lats')}>${titleTag('Xô (Lats)')}</path>
-          <path d="M146,95 L133,96 L128,158 L139,154 Z" class="muscle-part ${has('lats')}" ${clickAttr('back', 'lats')}>${titleTag('Xô (Lats)')}</path>
-
-          <path d="M92,146 L128,146 L125,184 L95,184 Z" class="muscle-part ${has('lower_back')}" ${clickAttr('back', 'lower_back')}>${titleTag('Lưng dưới')}</path>
-
-          <path d="M58,96 L73,98 L71,135 L56,133 Z" class="muscle-part ${has('triceps')}" ${clickAttr('triceps', 'all_triceps')}>${titleTag('Tay sau (Triceps)')}</path>
-          <path d="M147,98 L162,96 L164,133 L149,135 Z" class="muscle-part ${has('triceps')}" ${clickAttr('triceps', 'all_triceps')}>${titleTag('Tay sau (Triceps)')}</path>
-
-          <path d="M82,188 L109,188 L109,236 L83,232 Z" class="muscle-part ${has('glutes')}" ${clickAttr('glutes', 'all_glutes')}>${titleTag('Cơ mông (Glutes)')}</path>
-          <path d="M111,188 L138,188 L137,232 L111,236 Z" class="muscle-part ${has('glutes')}" ${clickAttr('glutes', 'all_glutes')}>${titleTag('Cơ mông (Glutes)')}</path>
-
-          <path d="M84,238 L108,240 L105,312 L86,310 Z" class="muscle-part ${has('hamstrings')}" ${clickAttr('hamstrings', 'all_hamstrings')}>${titleTag('Đùi sau (Hamstrings)')}</path>
-          <path d="M112,240 L136,238 L134,310 L115,312 Z" class="muscle-part ${has('hamstrings')}" ${clickAttr('hamstrings', 'all_hamstrings')}>${titleTag('Đùi sau (Hamstrings)')}</path>
-
-          <path d="M85,326 L104,326 L101,374 L88,374 Z" class="muscle-part ${has('calves')}" ${clickAttr('hamstrings', 'all_hamstrings')}>${titleTag('Bắp chân (Calves)')}</path>
-          <path d="M116,326 L135,326 L132,374 L119,374 Z" class="muscle-part ${has('calves')}" ${clickAttr('hamstrings', 'all_hamstrings')}>${titleTag('Bắp chân (Calves)')}</path>
-        </g>
-      `;
-    }
 
     function toggleWorkoutDarkMode() {
-      isWorkoutDark = !isWorkoutDark;
-      localStorage.setItem('healthtrack_wk_dark', isWorkoutDark ? '1' : '0');
-      applyWorkoutDarkMode();
-    }
-    function applyWorkoutDarkMode() {
       const tab = $('tab-workout');
       if (!tab) return;
-      tab.classList.toggle('wk-dark', isWorkoutDark);
-      if ($('wkDarkIcon')) $('wkDarkIcon').className = isWorkoutDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-amber-300';
-      if ($('wkDarkText')) $('wkDarkText').textContent = isWorkoutDark ? 'Chế độ sáng' : 'Chế độ đêm';
+      const isDark = tab.classList.toggle('wk-dark');
+      localStorage.setItem('healthtrack_wk_dark', isDark ? '1' : '0');
+      if ($('wkDarkIcon')) $('wkDarkIcon').className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-amber-300';
+      if ($('wkDarkText')) $('wkDarkText').textContent = isDark ? 'Chế độ sáng' : 'Chế độ đêm';
     }
 
-    function switchWorkoutSubView(viewName) {
-      wkSubView = viewName;
-      ['schedule', 'muscles', 'tracker'].forEach(v => {
-        $(`wkView-${v}`)?.classList.toggle('hidden', v !== viewName);
-        $(`wkSubBtn-${v}`)?.classList.toggle('active', v === viewName);
-      });
-      if (viewName === 'muscles') renderMuscleExplorer();
-      if (viewName === 'tracker') initAndRenderTracker();
+    function initWorkoutDarkModePreference() {
+      const isDark = localStorage.getItem('healthtrack_wk_dark') === '1';
+      $('tab-workout')?.classList.toggle('wk-dark', isDark);
+      if ($('wkDarkIcon')) $('wkDarkIcon').className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-amber-300';
+      if ($('wkDarkText')) $('wkDarkText').textContent = isDark ? 'Chế độ sáng' : 'Chế độ đêm';
     }
 
-    function getActiveWorkoutDow() {
-      return selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
-    }
-
-    function ensureWorkoutRecord(dateStr, dow) {
+    function ensureWorkoutRecord(dateStr) {
       const rec = ensureDayRecord(dateStr);
-      if (!rec.workout) rec.workout = { dow, exercises: {}, savedToHistory: false };
-      if (!rec.workout.exercises) rec.workout.exercises = {};
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(dateStr);
+      if (!rec.workout || typeof rec.workout !== 'object') rec.workout = { dow, completedIds: [], exerciseLogs: {}, notes: '' };
+      if (!Array.isArray(rec.workout.completedIds)) rec.workout.completedIds = [];
+      if (!rec.workout.exerciseLogs || typeof rec.workout.exerciseLogs !== 'object') rec.workout.exerciseLogs = {};
       return rec.workout;
     }
 
-    function parseWeightExpression(rawVal) {
-      if (rawVal === null || rawVal === undefined) return { text: '', numeric: 0 };
-      if (typeof rawVal === 'number') {
-        const num = isNaN(rawVal) ? 0 : rawVal;
-        return { text: num > 0 ? String(num) : '', numeric: num };
-      }
-      const str = String(rawVal).trim();
-      if (!str) return { text: '', numeric: 0 };
-      const normalized = str.replace(/,/g, '.').replace(/kg/gi, '').trim();
-      const multMatch = normalized.match(/^(\d+(?:\.\d+)?)\s*[xX*×]\s*(\d+(?:\.\d+)?)$/);
-      if (multMatch) {
-        const total = round1(parseFloat(multMatch[1]) * parseFloat(multMatch[2]));
-        return { text: str, numeric: isNaN(total) ? 0 : total };
-      }
-      const singleMatch = normalized.match(/^[+]?(\d+(?:\.\d+)?)$/);
-      if (singleMatch) {
-        const val = round1(parseFloat(singleMatch[1]));
-        return { text: str, numeric: isNaN(val) ? 0 : val };
-      }
-      const fallbackNums = normalized.match(/\d+(?:\.\d+)?/g);
-      if (fallbackNums && fallbackNums.length >= 2 && /[xX*×]/.test(normalized)) {
-        const total = round1(parseFloat(fallbackNums[0]) * parseFloat(fallbackNums[1]));
-        return { text: str, numeric: isNaN(total) ? 0 : total };
-      }
-      if (fallbackNums && fallbackNums.length === 1) {
-        return { text: str, numeric: round1(parseFloat(fallbackNums[0])) };
-      }
-      return { text: str, numeric: 0 };
+    function getWorkoutSessionsByDate() {
+      const sessions = [];
+      const history = appDatabase.history || {};
+      Object.keys(history).sort((a, b) => b.localeCompare(a)).forEach(dateKey => {
+        const w = history[dateKey]?.workout;
+        if (!w || !w.exerciseLogs || typeof w.exerciseLogs !== 'object') return;
+        const plan = WORKOUT_PLAN[w.dow ?? getDayOfWeekFromISO(dateKey)] || WORKOUT_PLAN[1];
+        const loggedIds = Object.keys(w.exerciseLogs);
+        if (!loggedIds.length) return;
+        const entries = [];
+        loggedIds.forEach(exId => {
+          const ex = getExerciseById(exId);
+          if (!ex) return;
+          const log = w.exerciseLogs[exId] || {};
+          const setsArr = Array.isArray(log.sets) ? log.sets : [];
+          const hasAnyData = setsArr.some(s => (s.weight && String(s.weight).trim() !== '') || (s.reps && String(s.reps).trim() !== ''));
+          if (hasAnyData || (w.completedIds || []).includes(exId)) {
+            entries.push({ exId, ex, sets: setsArr, done: (w.completedIds || []).includes(exId) });
+          }
+        });
+        if (entries.length) sessions.push({ dateKey, dow: w.dow ?? getDayOfWeekFromISO(dateKey), plan, entries, completedCount: (w.completedIds || []).length, totalCount: plan.exerciseIds.length });
+      });
+      return sessions;
     }
 
-    function formatPrevEntryWeight(ex, prevEntry) {
-      if (!prevEntry) return '';
-      if (ex.isCardio) return `${prevEntry.maxWeight || 15} phút`;
-      if (ex.isBodyweight && !prevEntry.maxWeight && !prevEntry.maxWeightText) {
-        return `${prevEntry.avgReps} reps BW`;
-      }
-      const wDisplay = prevEntry.maxWeightText
-        ? (/[a-zA-Z]/.test(prevEntry.maxWeightText) ? prevEntry.maxWeightText : `${prevEntry.maxWeightText}kg`)
-        : `${prevEntry.maxWeight}kg`;
-      return `${wDisplay} × ${prevEntry.avgReps} reps`;
+    function getExerciseHistoryAcrossSessions(exId) {
+      const out = [];
+      const history = appDatabase.history || {};
+      Object.keys(history).sort((a, b) => b.localeCompare(a)).forEach(dateKey => {
+        const w = history[dateKey]?.workout;
+        const log = w?.exerciseLogs?.[exId];
+        if (!log || !Array.isArray(log.sets)) return;
+        const formattedSets = log.sets.map((s, i) => ({ setNum: i + 1, weight: (s.weight || '').trim(), reps: (s.reps || '').trim() })).filter(s => s.weight || s.reps);
+        if (formattedSets.length) out.push({ dateKey, sets: formattedSets });
+      });
+      return out;
     }
 
-    function getLastRecordedExerciseEntry(exId, beforeDateStr) {
-      const hist = appDatabase.exerciseHistory?.[exId] || [];
-      const sorted = [...hist].filter(h => h.date <= beforeDateStr).sort((a, b) => b.date.localeCompare(a.date));
-      return sorted[0] || null;
+    function switchWorkoutSubView(viewName) {
+      activeWorkoutSubView = viewName;
+      ['schedule', 'muscles', 'tracker'].forEach(v => {
+        $('wkView-' + v)?.classList.toggle('hidden', v !== viewName);
+        $('wkSubBtn-' + v)?.classList.toggle('active', v === viewName);
+      });
+      if (viewName === 'schedule') renderWorkoutScheduleView();
+      else if (viewName === 'muscles') renderMuscleMapView();
+      else if (viewName === 'tracker') renderExerciseWeightTable();
     }
 
     function renderWorkoutTab() {
-      applyWorkoutDarkMode();
-      if ($('workoutDateTitle')) $('workoutDateTitle').textContent = formatDisplayDate(currentDate);
-      const dow = getActiveWorkoutDow();
+      initWorkoutDarkModePreference();
+      if (selectedWorkoutDow === null) selectedWorkoutDow = getDayOfWeekFromISO(currentDate);
+      switchWorkoutSubView(activeWorkoutSubView);
+    }
+
+    function selectWorkoutDay(dow) { selectedWorkoutDow = dow; renderWorkoutScheduleView(); updateDailyWorkoutWidget(); }
+
+    function renderWorkoutScheduleView() {
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
       const plan = WORKOUT_PLAN[dow] || WORKOUT_PLAN[1];
+      const wLog = ensureWorkoutRecord(currentDate);
+      wLog.dow = dow;
 
       const order = [1, 2, 3, 4, 5, 6, 0];
       if ($('workoutDayPills')) {
         $('workoutDayPills').innerHTML = order.map(d => {
           const p = WORKOUT_PLAN[d];
-          const isAct = d === dow;
-          return `<button onclick="selectWorkoutDay(${d})" class="wk-pill ${isAct ? 'active' : ''}">${p.shortLabel}</button>`;
+          const active = d === dow;
+          return `<button onclick="selectWorkoutDay(${d})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${active ? 'bg-slate-900 text-lime-400 shadow-sm' : (p.isRest ? 'bg-slate-100 text-slate-400 hover:bg-slate-200' : 'bg-white text-slate-700 border border-slate-200 hover:border-lime-500')}">${escHtml(p.shortLabel)}</button>`;
         }).join('');
       }
 
@@ -3919,1131 +3707,518 @@
       if ($('sessionGoal')) $('sessionGoal').textContent = plan.goal;
 
       const activeParts = new Set();
-      const activeMuscleNames = new Set();
-      plan.exerciseIds.forEach(id => {
-        const ex = getExerciseById(id);
-        if (ex) {
-          ex.parts.forEach(pt => activeParts.add(pt));
-          if (MUSCLE_CATALOG[ex.muscle]) activeMuscleNames.add(MUSCLE_CATALOG[ex.muscle].label);
-        }
-      });
-      const partsArr = [...activeParts];
-      if ($('miniBodyFront')) $('miniBodyFront').innerHTML = buildAnatomicalBodySvg('front', partsArr, false);
-      if ($('miniBodyBack')) $('miniBodyBack').innerHTML = buildAnatomicalBodySvg('back', partsArr, false);
-      if ($('sessionMuscleTags')) {
-        $('sessionMuscleTags').innerHTML = [...activeMuscleNames].map(m =>
-          `<span class="px-2.5 py-0.5 rounded-full bg-lime-500/20 text-lime-800 dark:text-lime-300 border border-lime-500/40 text-[11px] font-extrabold"># ${m}</span>`
-        ).join('') || `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Phục hồi toàn thân</span>`;
-      }
+      plan.exerciseIds.forEach(id => (getExerciseById(id)?.parts || []).forEach(pt => activeParts.add(pt)));
+      renderHumanBodySvg($('miniBodyFront'), 'front', activeParts);
+      renderHumanBodySvg($('miniBodyBack'), 'back', activeParts);
 
       const listEl = $('workoutExerciseList');
       if (!listEl) return;
-      if (plan.isRest) {
-        if ($('sessionProgressText')) $('sessionProgressText').textContent = "Ngày Nghỉ";
-        listEl.innerHTML = `
-          <div class="wk-card p-6 text-center space-y-2">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mx-auto"><i class="fa-solid fa-bed"></i></div>
-            <h4 class="wk-text-main font-extrabold text-base text-slate-900">Hôm nay là ngày phục hồi cơ bắp</h4>
-            <p class="wk-text-sub text-xs text-slate-500 max-w-md mx-auto">Cơ bắp chỉ thực sự phát triển khi bạn nghỉ ngơi và nạp đủ protein & calo mục tiêu. Bạn có thể đi bộ nhẹ 15–20 phút hoặc giãn cơ.</p>
-          </div>`;
+
+      if (plan.isRest || !plan.exerciseIds.length) {
+        if ($('sessionProgressText')) $('sessionProgressText').textContent = 'Nghỉ ngơi';
+        if ($('sessionMuscleTags')) $('sessionMuscleTags').innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Phục hồi cơ bắp & hạ mỡ máu</span>`;
+        listEl.innerHTML = `<div class="wk-card p-8 text-center space-y-2"><div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mx-auto"><i class="fa-solid fa-spa"></i></div><h4 class="wk-text-main font-extrabold text-base text-slate-900">${escHtml(plan.title)}</h4><p class="wk-text-sub text-xs text-slate-500 max-w-md mx-auto">${escHtml(plan.goal)}</p><button onclick="selectWorkoutDay(1)" class="mt-2 px-4 py-2 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 text-xs font-extrabold cursor-pointer">Xem lịch Thứ 2 (Upper Body)</button></div>`;
         return;
       }
 
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      let doneCount = 0;
+      const doneCount = plan.exerciseIds.filter(id => wLog.completedIds.includes(id)).length;
+      if ($('sessionProgressText')) $('sessionProgressText').textContent = `${doneCount} / ${plan.exerciseIds.length} bài`;
+
+      const muscleLabels = [...new Set(plan.exerciseIds.map(id => MUSCLE_CATALOG[getExerciseById(id)?.muscle]?.label).filter(Boolean))];
+      if ($('sessionMuscleTags')) {
+        $('sessionMuscleTags').innerHTML = muscleLabels.map(lbl => `<span class="px-2.5 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 text-[11px] font-extrabold"><i class="fa-solid fa-bolt text-lime-600 mr-1"></i>${escHtml(lbl)}</span>`).join('');
+      }
 
       listEl.innerHTML = plan.exerciseIds.map((exId, idx) => {
         const ex = getExerciseById(exId);
         if (!ex) return '';
-        const prevEntry = getLastRecordedExerciseEntry(exId, currentDate);
-        if (!wkRec.exercises[exId]) {
-          const defaultSets = Array.from({ length: ex.sets }, (_, sIdx) => ({
-            weight: prevEntry?.sets?.[sIdx]?.weight ?? prevEntry?.maxWeight ?? (ex.isBodyweight ? 0 : ''),
-            reps: prevEntry?.sets?.[sIdx]?.reps ?? '',
-            done: false
-          }));
-          wkRec.exercises[exId] = { sets: defaultSets, completed: false };
-        }
-        const exState = wkRec.exercises[exId];
-        if (exState.completed) doneCount++;
-
-        const prevBadge = prevEntry
-          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold"><i class="fa-solid fa-history mr-1"></i>Lần gần nhất (${formatDisplayDate(prevEntry.date)}): ${escHtml(formatPrevEntryWeight(ex, prevEntry))}</span>`
-          : `<span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-500 font-semibold">Chưa có lịch sử tạ</span>`;
-
-        const rowsHtml = exState.sets.map((st, sIdx) => {
-          const weightValStr = st.weightText !== undefined ? st.weightText : (st.weight ? String(st.weight) : '');
-          const weightCell = ex.isCardio
-            ? `<div class="flex items-center gap-1">
-                 <input type="number" step="1" min="0" value="${st.weight ?? ''}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'weight', this.value)" placeholder="15" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
-                 <span class="text-[10px] text-slate-400 font-bold">phút</span>
-               </div>`
-            : (ex.isBodyweight && !ex.allowExtraWeight)
-            ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">Trọng lượng cơ thể (BW)</span>`
-            : `<div class="flex items-center gap-1">
-                 <input type="text" value="${escHtml(weightValStr)}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight ? 'VD: +2,5kg' : 'VD: 2 x 2,5kg'}" class="w-28 sm:w-32 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
-               </div>`;
-
-          const repsPlaceholder = ex.isCardio ? '6.5' : ex.reps.split('–')[0];
-          const repsUnitLabel = ex.isCardio ? 'km/h' : 'reps';
-
-          return `
-            <tr class="${st.done ? 'bg-lime-500/10' : ''}">
-              <td class="py-1.5 px-2 font-extrabold text-slate-500">Hiệp ${sIdx + 1}</td>
-              <td class="py-1.5 px-2">${weightCell}</td>
-              <td class="py-1.5 px-2">
-                <div class="flex items-center gap-1">
-                  <input type="number" step="${ex.isCardio ? '0.1' : '1'}" min="0" value="${st.reps ?? ''}" onchange="updateWorkoutSetField('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${repsPlaceholder}" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-extrabold text-center">
-                  <span class="text-[10px] text-slate-400 font-bold">${repsUnitLabel}</span>
-                </div>
-              </td>
-              <td class="py-1.5 px-2 text-right">
-                <button onclick="toggleSetDone('${exId}', ${sIdx}, ${ex.restSec})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${st.done ? 'bg-lime-500 text-slate-950' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}">
-                  ${st.done ? '<i class="fa-solid fa-check"></i> Xong' : 'Đánh dấu'}
-                </button>
-              </td>
-            </tr>`;
+        const isDone = wLog.completedIds.includes(exId);
+        const savedExLog = wLog.exerciseLogs[exId] || { sets: [] };
+        const setsRows = Array.from({ length: ex.sets }, (_, sIdx) => {
+          const sVal = savedExLog.sets[sIdx] || { weight: '', reps: '' };
+          return `<div class="flex items-center gap-1.5 bg-slate-50/90 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200/80"><span class="text-[10px] font-extrabold text-slate-400 w-10 text-center">Hiệp ${sIdx + 1}</span><input type="text" value="${escHtml(sVal.weight)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : (ex.isCardio ? 'Tốc độ/Dốc' : 'Mức tạ (kg)')}" class="w-24 sm:w-28 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500"><span class="text-slate-300 text-xs">×</span><input type="text" value="${escHtml(sVal.reps)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${ex.isCardio ? 'Thời gian' : 'Số reps'}" class="w-20 sm:w-24 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500 text-center"></div>`;
         }).join('');
 
         return `
-          <div class="wk-card p-4 sm:p-5 border-l-4 ${exState.completed ? 'border-l-lime-500' : 'border-l-slate-300'}">
-            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-200/70">
-              <div>
+          <div class="wk-card p-4 sm:p-5 transition ${isDone ? 'ring-2 ring-lime-500/70 bg-lime-50/20' : ''}">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div class="space-y-2 flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-slate-900 text-lime-400 text-xs font-black flex items-center justify-center">${idx + 1}</span>
-                  <h4 class="wk-text-main font-extrabold text-sm sm:text-base text-slate-900">${ex.name}</h4>
-                  <button onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif" title="Xem GIF mô phỏng động tác chuẩn form">
-                    <i class="fa-solid fa-play text-[8px]"></i> Show
-                  </button>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-extrabold">${ex.tool}</span>
+                  <span class="w-6 h-6 rounded-lg ${isDone ? 'bg-lime-500 text-slate-950' : 'bg-slate-900 text-white'} text-xs font-black flex items-center justify-center">${idx + 1}</span>
+                  <h4 class="wk-text-main font-extrabold text-sm sm:text-base text-slate-900 ${isDone ? 'line-through opacity-75' : ''}">${escHtml(ex.name)}</h4>
+                  <button type="button" onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif" title="Xem hoạt ảnh mô phỏng động tác chuẩn form"><i class="fa-solid fa-play text-[8px]"></i> Show</button>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">${escHtml(ex.tool)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-lime-100 text-lime-800 text-[10px] font-extrabold">${escHtml(MUSCLE_CATALOG[ex.muscle]?.label || '')}</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-slate-500">
-                  <span><strong>${ex.sets} hiệp</strong> × <strong>${ex.reps}</strong></span>
-                  <span>• Tempo: <strong>${ex.tempo}</strong></span>
-                  <span>• RIR: <strong>${ex.rir}</strong></span>
-                  <span>• Nghỉ: <strong>${ex.rest}</strong></span>
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-bold">Mục tiêu: ${ex.sets} hiệp × ${escHtml(ex.reps)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold">Tempo: ${escHtml(ex.tempo)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 font-bold">RIR: ${escHtml(ex.rir)}</span>
+                  ${ex.restSec > 0 ? `<button onclick="startRestTimer(${ex.restSec})" class="px-2.5 py-0.5 rounded-full bg-slate-900 hover:bg-lime-500 text-lime-400 hover:text-slate-950 font-bold transition cursor-pointer"><i class="fa-solid fa-stopwatch mr-1"></i>Nghỉ ${escHtml(ex.rest)}</button>` : ''}
                 </div>
+                <p class="wk-text-sub text-xs text-slate-500 leading-relaxed"><i class="fa-regular fa-lightbulb text-amber-500 mr-1"></i>${escHtml(ex.note)}</p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                ${prevBadge}
-                <button onclick="openTrackerForExercise('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition cursor-pointer" title="Xem bảng tạ của bài tập này">
-                  <i class="fa-solid fa-table-list"></i> Bảng tạ
-                </button>
+              <div class="flex lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0">
+                <button onclick="toggleExerciseDone('${ex.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer ${isDone ? 'bg-lime-500 text-slate-950 shadow-sm' : 'bg-slate-100 hover:bg-lime-100 text-slate-700'}"><i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-regular fa-circle'}"></i>${isDone ? 'Đã xong' : 'Hoàn thành'}</button>
               </div>
             </div>
-
-            <div class="mt-3 overflow-x-auto">
-              <table class="w-full text-xs">
-                <thead>
-                  <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-100">
-                    <th class="py-1 px-2 text-left">Hiệp</th>
-                    <th class="py-1 px-2 text-left">${ex.isCardio ? 'Thời gian (phút)' : (ex.isBodyweight && !ex.allowExtraWeight ? 'Hình thức' : 'Mức tạ (kg)')}</th>
-                    <th class="py-1 px-2 text-left">${ex.isCardio ? 'Tốc độ (km/h)' : 'Số Reps đạt được'}</th>
-                    <th class="py-1 px-2 text-right">Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100/70">${rowsHtml}</tbody>
-              </table>
-            </div>
-
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span class="wk-text-sub text-slate-500"><i class="fa-solid fa-circle-info text-lime-600 mr-1"></i>${ex.note}</span>
-              <button onclick="addExtraSetToExercise('${exId}')" class="text-lime-700 hover:underline font-extrabold cursor-pointer">+ Thêm hiệp</button>
-            </div>
+            <div class="mt-3.5 pt-3 border-t border-slate-200/70 flex flex-wrap gap-2">${setsRows}</div>
           </div>`;
       }).join('');
-
-      if ($('sessionProgressText')) $('sessionProgressText').textContent = `${doneCount} / ${plan.exerciseIds.length} bài`;
-      updateDailyWorkoutWidget();
     }
 
-    function selectWorkoutDay(dow) {
-      selectedWorkoutDow = dow;
-      renderWorkoutTab();
-    }
-
-    function updateWorkoutSetField(exId, setIdx, field, rawVal) {
-      const dow = getActiveWorkoutDow();
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      if (!wkRec.exercises[exId]) return;
-      const ex = getExerciseById(exId);
-      if (field === 'weight' && ex && !ex.isCardio) {
-        const parsed = parseWeightExpression(rawVal);
-        wkRec.exercises[exId].sets[setIdx].weightText = parsed.text;
-        wkRec.exercises[exId].sets[setIdx].weight = parsed.numeric;
-      } else {
-        wkRec.exercises[exId].sets[setIdx][field] = rawVal === '' ? '' : parseFloat(rawVal);
-      }
+    function updateExerciseSetLog(exId, setIdx, field, value) {
+      const wLog = ensureWorkoutRecord(currentDate);
+      if (!wLog.exerciseLogs[exId]) wLog.exerciseLogs[exId] = { sets: [] };
+      if (!wLog.exerciseLogs[exId].sets[setIdx]) wLog.exerciseLogs[exId].sets[setIdx] = { weight: '', reps: '' };
+      wLog.exerciseLogs[exId].sets[setIdx][field] = value;
       saveDatabase();
     }
 
-    function toggleSetDone(exId, setIdx, restSec) {
-      const dow = getActiveWorkoutDow();
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      const exObj = wkRec.exercises[exId];
-      if (!exObj) return;
-      exObj.sets[setIdx].done = !exObj.sets[setIdx].done;
-      exObj.completed = exObj.sets.every(s => s.done);
-      if (exObj.sets[setIdx].done && restSec) startRestTimer(restSec);
+    function toggleExerciseDone(exId) {
+      const wLog = ensureWorkoutRecord(currentDate);
+      const idx = wLog.completedIds.indexOf(exId);
+      if (idx > -1) wLog.completedIds.splice(idx, 1);
+      else { wLog.completedIds.push(exId); const ex = getExerciseById(exId); if (ex && ex.restSec > 0) startRestTimer(ex.restSec); }
       saveDatabase();
-      renderWorkoutTab();
-    }
-
-    function addExtraSetToExercise(exId) {
-      const dow = getActiveWorkoutDow();
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      const exObj = wkRec.exercises[exId];
-      if (!exObj) return;
-      const last = exObj.sets[exObj.sets.length - 1] || { weight: '', weightText: '', reps: '', done: false };
-      exObj.sets.push({ weight: last.weight, weightText: last.weightText ?? '', reps: last.reps, done: false });
-      exObj.completed = false;
-      saveDatabase();
-      renderWorkoutTab();
     }
 
     function markAllExercisesDone() {
-      const dow = getActiveWorkoutDow();
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
       const plan = WORKOUT_PLAN[dow];
-      if (!plan || plan.isRest) return;
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      plan.exerciseIds.forEach(id => {
-        if (wkRec.exercises[id]) {
-          wkRec.exercises[id].completed = true;
-          wkRec.exercises[id].sets.forEach(s => s.done = true);
-        }
-      });
+      if (!plan || !plan.exerciseIds.length) return;
+      const wLog = ensureWorkoutRecord(currentDate);
+      wLog.completedIds = [...plan.exerciseIds];
       saveDatabase();
-      renderWorkoutTab();
-      showToast("Chúc mừng! Bạn đã hoàn thành toàn bộ buổi tập!", "success");
+      showToast("Đã đánh dấu hoàn thành toàn bộ buổi tập!");
     }
 
     function copyLastWeekWorkout() {
-      const dow = getActiveWorkoutDow();
-      const plan = WORKOUT_PLAN[dow];
-      if (!plan || plan.isRest) return;
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      let loaded = 0;
-      plan.exerciseIds.forEach(id => {
-        const prev = getLastRecordedExerciseEntry(id, shiftISODate(currentDate, -1));
-        if (prev && wkRec.exercises[id]) {
-          wkRec.exercises[id].sets.forEach((s, idx) => {
-            const prevSet = prev.sets?.[idx];
-            s.weight = prevSet?.weight ?? prev.maxWeight ?? s.weight;
-            s.weightText = prevSet?.weightText ?? prev.maxWeightText ?? (s.weight ? String(s.weight) : '');
-            s.reps = prevSet?.reps ?? prev.avgReps ?? s.reps;
-          });
-          loaded++;
-        }
-      });
+      const prevDate = shiftISODate(currentDate, -7);
+      const prevWorkout = appDatabase.history?.[prevDate]?.workout;
+      if (!prevWorkout || !prevWorkout.exerciseLogs) return showToast("Không tìm thấy dữ liệu buổi tập tuần trước!", "warn");
+      const curWorkout = ensureWorkoutRecord(currentDate);
+      curWorkout.exerciseLogs = JSON.parse(JSON.stringify(prevWorkout.exerciseLogs));
       saveDatabase();
-      renderWorkoutTab();
-      showToast(loaded ? `Đã nạp mức tạ từ buổi gần nhất cho ${loaded} bài!` : "Chưa có dữ liệu buổi trước để nạp!", loaded ? "success" : "warn");
+      showToast(`Đã nạp mức tạ & reps từ ngày ${formatDisplayDate(prevDate)}!`);
     }
 
-    function saveWorkoutSessionToHistory() {
-      const dow = getActiveWorkoutDow();
-      const plan = WORKOUT_PLAN[dow];
-      if (!plan || plan.isRest) return;
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      if (!appDatabase.exerciseHistory) appDatabase.exerciseHistory = {};
-
-      let savedCount = 0;
+    async function saveWorkoutSessionToHistory() {
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
+      const plan = WORKOUT_PLAN[dow] || WORKOUT_PLAN[1];
+      const wLog = ensureWorkoutRecord(currentDate);
+      wLog.dow = dow;
+      wLog.savedAt = new Date().toISOString();
       plan.exerciseIds.forEach(exId => {
         const ex = getExerciseById(exId);
-        const exState = wkRec.exercises[exId];
-        if (!ex || !exState) return;
-        const validSets = exState.sets.filter(s => (Number(s.reps) || 0) > 0 || (Number(s.weight) || 0) > 0 || (s.weightText && s.weightText.trim() !== ''));
-        if (!validSets.length) return;
-
-        let maxWeight = 0;
-        let maxWeightText = '';
-        validSets.forEach(s => {
-          const parsed = ex.isCardio ? { numeric: Number(s.weight) || 0, text: '' } : parseWeightExpression(s.weightText || s.weight);
-          s.weight = parsed.numeric;
-          if (!ex.isCardio) s.weightText = parsed.text;
-          if (parsed.numeric >= maxWeight) {
-            maxWeight = parsed.numeric;
-            maxWeightText = parsed.text;
-          }
-        });
-
-        const avgReps = round1(validSets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0) / validSets.length);
-        const totalVolume = Math.round(validSets.reduce((acc, s) => acc + ((Number(s.weight) || 1) * (Number(s.reps) || 0)), 0));
-
-        if (!appDatabase.exerciseHistory[exId]) appDatabase.exerciseHistory[exId] = [];
-        const existingIdx = appDatabase.exerciseHistory[exId].findIndex(item => item.date === currentDate);
-        const entry = {
-          date: currentDate,
-          sets: JSON.parse(JSON.stringify(validSets)),
-          maxWeight,
-          maxWeightText,
-          avgReps,
-          totalVolume
-        };
-        if (existingIdx >= 0) appDatabase.exerciseHistory[exId][existingIdx] = entry;
-        else appDatabase.exerciseHistory[exId].push(entry);
-        savedCount++;
+        if (!ex) return;
+        if (!wLog.exerciseLogs[exId]) {
+          wLog.exerciseLogs[exId] = { sets: Array.from({ length: ex.sets }, () => ({ weight: '', reps: '' })) };
+        }
       });
-
-      wkRec.savedToHistory = true;
       saveDatabase('all');
-      renderWorkoutTab();
-      showToast(savedCount ? `Đã lưu mức tạ ${savedCount} bài tập & đồng bộ GitHub!` : "Hãy nhập mức tạ hoặc số reps trước khi lưu!", savedCount ? "success" : "warn");
-    }
-
-    function updateDailyWorkoutWidget() {
-      const dow = getDayOfWeekFromISO(currentDate);
-      const plan = WORKOUT_PLAN[dow] || WORKOUT_PLAN[1];
-      if ($('dailyWorkoutBadge')) $('dailyWorkoutBadge').textContent = plan.dayName;
-      if ($('dailyWorkoutTitle')) $('dailyWorkoutTitle').textContent = plan.title;
-      if (plan.isRest) {
-        if ($('dailyWorkoutBar')) $('dailyWorkoutBar').style.width = '100%';
-        if ($('dailyWorkoutSub')) $('dailyWorkoutSub').textContent = 'Ngày nghỉ phục hồi cơ bắp & hạ mỡ máu.';
-        return;
+      showToast(`Đã lưu buổi tập "${plan.shortLabel}" ngày ${formatDisplayDate(currentDate)}!`, 'success');
+      if (githubConfig && activeUserSlot !== 'guest') {
+        clearTimeout(pushDebounceTimer);
+        hasPendingSync = false;
+        await pushToGithub(false);
       }
-      const wkRec = ensureWorkoutRecord(currentDate, dow);
-      const total = plan.exerciseIds.length;
-      const done = plan.exerciseIds.filter(id => wkRec.exercises?.[id]?.completed).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      if ($('dailyWorkoutBar')) $('dailyWorkoutBar').style.width = `${pct}%`;
-      if ($('dailyWorkoutSub')) $('dailyWorkoutSub').textContent = `Hoàn thành ${done}/${total} bài (${pct}%) • Nhấn nút bên dưới để ghi tạ & reps.`;
-    }
-
-    function setBodyViewSide(side) {
-      bodyViewSide = side;
-      renderMuscleExplorer();
-    }
-
-    function selectMuscleFromSvg(muscleKey, subKey = '') {
-      selectedPrimaryMuscle = muscleKey;
-      const cat = MUSCLE_CATALOG[muscleKey];
-      if (cat) {
-        bodyViewSide = cat.side;
-        selectedSubMuscle = subKey || cat.subs[0].id;
-      }
-      renderMuscleExplorer();
-    }
-
-    function selectPrimaryMusclePill(muscleKey) {
-      selectedPrimaryMuscle = muscleKey;
-      const cat = MUSCLE_CATALOG[muscleKey];
-      if (cat) {
-        bodyViewSide = cat.side;
-        selectedSubMuscle = cat.subs[0].id;
-      }
-      renderMuscleExplorer();
-    }
-
-    function selectSubMusclePill(subKey) {
-      selectedSubMuscle = subKey;
-      renderMuscleExplorer();
-    }
-
-    function renderMuscleExplorer() {
-      const cat = MUSCLE_CATALOG[selectedPrimaryMuscle] || MUSCLE_CATALOG.back;
-      const subObj = cat.subs.find(s => s.id === selectedSubMuscle) || cat.subs[0];
-
-      if ($('btnSideFront')) $('btnSideFront').classList.toggle('active', bodyViewSide === 'front');
-      if ($('btnSideBack')) $('btnSideBack').classList.toggle('active', bodyViewSide === 'back');
-
-      if ($('interactiveBodySvg')) {
-        $('interactiveBodySvg').innerHTML = buildAnatomicalBodySvg(bodyViewSide, subObj.parts, true);
-      }
-
-      if ($('selectedMuscleTitle')) $('selectedMuscleTitle').textContent = cat.label;
-      if ($('selectedMuscleCount')) $('selectedMuscleCount').textContent = cat.count;
-      if ($('libraryMuscleBadge')) $('libraryMuscleBadge').textContent = `${cat.label} • ${subObj.label}`;
-
-      if ($('primaryMusclePills')) {
-        $('primaryMusclePills').innerHTML = Object.keys(MUSCLE_CATALOG).map(k =>
-          `<button onclick="selectPrimaryMusclePill('${k}')" class="wk-pill ${k === selectedPrimaryMuscle ? 'active' : ''}">${MUSCLE_CATALOG[k].label}</button>`
-        ).join('');
-      }
-
-      if ($('subMusclePills')) {
-        $('subMusclePills').innerHTML = cat.subs.map(s =>
-          `<button onclick="selectSubMusclePill('${s.id}')" class="wk-subpill ${s.id === subObj.id ? 'active' : ''}">${s.label}</button>`
-        ).join('');
-      }
-
-      renderMuscleExerciseLibrary();
-    }
-
-    function renderMuscleExerciseLibrary() {
-      const listEl = $('muscleExerciseLibraryList');
-      if (!listEl) return;
-      const cat = MUSCLE_CATALOG[selectedPrimaryMuscle] || MUSCLE_CATALOG.back;
-      const subObj = cat.subs.find(s => s.id === selectedSubMuscle) || cat.subs[0];
-      const toolFilter = $('wkToolFilter')?.value || 'all';
-
-      const filtered = EXERCISE_DATABASE.filter(ex => {
-        const matchPart = ex.parts.some(p => subObj.parts.includes(p)) || ex.muscle === selectedPrimaryMuscle;
-        const matchTool = toolFilter === 'all' || ex.tool === toolFilter;
-        return matchPart && matchTool;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 italic">Không có bài tập nào khớp bộ lọc dụng cụ này.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(ex => {
-        const typeBadge = ex.isCardio
-          ? `<span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 text-[10px] font-extrabold">Cardio (Máy chạy bộ)</span>`
-          : ex.isBodyweight
-          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Bodyweight</span>`
-          : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Tạ (kg)</span>`;
-
-        return `
-          <div class="wk-surface p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="wk-text-main font-extrabold text-xs sm:text-sm text-slate-900">${ex.name}</span>
-                <button onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif" title="Xem GIF mô phỏng động tác chuẩn form">
-                  <i class="fa-solid fa-play text-[8px]"></i> Show
-                </button>
-                ${typeBadge}
-                <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-700 text-[10px] font-bold">${ex.tool}</span>
-              </div>
-              <p class="wk-text-sub text-[11px] text-slate-500">${ex.sets} hiệp × ${ex.reps} • Tempo ${ex.tempo} • ${ex.note}</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openTrackerForExercise('${ex.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-lime-500 hover:text-slate-950 text-white text-[11px] font-bold transition cursor-pointer">
-                <i class="fa-solid fa-table-list mr-1"></i> Bảng tạ
-              </button>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function openTrackerForExercise(exId) {
-      const ex = getExerciseById(exId);
-      if ($('trackerMuscleFilter')) $('trackerMuscleFilter').value = 'all';
-      if ($('trackerSearchInput')) $('trackerSearchInput').value = ex ? ex.name.split('(')[0].trim() : '';
-      switchWorkoutSubView('tracker');
-    }
-
-    function initAndRenderTracker() {
-      renderExerciseWeightTable();
     }
 
     function renderExerciseWeightTable() {
       const tbody = $('exerciseWeightTableBody');
       if (!tbody) return;
       const muscleFilter = $('trackerMuscleFilter')?.value || 'all';
-      const query = ($('trackerSearchInput')?.value || '').trim().toLowerCase();
-
-      const filtered = EXERCISE_DATABASE.filter(ex => {
-        const matchMuscle = muscleFilter === 'all' || ex.muscle === muscleFilter;
-        const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.tool.toLowerCase().includes(query);
-        return matchMuscle && matchQuery;
+      const searchQ = ($('trackerSearchInput')?.value || '').trim().toLowerCase();
+      const filteredEx = EXERCISE_DATABASE.filter(ex => {
+        if (muscleFilter !== 'all' && ex.muscle !== muscleFilter) return false;
+        if (searchQ && !ex.name.toLowerCase().includes(searchQ) && !ex.tool.toLowerCase().includes(searchQ)) return false;
+        return true;
       });
 
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 italic">Không tìm thấy bài tập phù hợp.</td></tr>`;
-        return;
-      }
+      tbody.innerHTML = filteredEx.map(ex => {
+        const sessions = getExerciseHistoryAcrossSessions(ex.id);
+        const latest = sessions[0] || null;
+        const latestSummary = latest ? latest.sets.map(s => `H${s.setNum}: <b>${escHtml(s.weight || '—')}</b> × ${escHtml(s.reps || '—')}`).join(' • ') : `<span class="text-slate-400 italic">Chưa ghi mức tạ</span>`;
+        const historyChips = sessions.length
+          ? sessions.slice(0, 5).map(sess => {
+              const compact = sess.sets.map(s => `${s.weight || 'BW'}/${s.reps || '0'}`).join(', ');
+              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-semibold mr-1 mb-1"><b>${formatDisplayDate(sess.dateKey).slice(0,5)}:</b> ${escHtml(compact)}</span>`;
+            }).join('')
+          : `<span class="text-slate-400 italic text-[11px]">Chưa có lịch sử buổi nào</span>`;
 
-      tbody.innerHTML = filtered.map(ex => {
-        const hist = [...(appDatabase.exerciseHistory?.[ex.id] || [])].sort((a, b) => b.date.localeCompare(a.date));
-        const latest = hist[0];
-        const muscleLabel = MUSCLE_CATALOG[ex.muscle]?.label || ex.muscle;
-
-        let latestHtml = `<span class="text-slate-400 italic">Chưa ghi nhận</span>`;
-        if (latest) {
-          if (ex.isCardio) {
-            latestHtml = `<span class="font-extrabold text-cyan-700">${latest.maxWeight} phút</span> <span class="text-[11px] text-slate-500">(${latest.avgReps} km/h • ${formatDisplayDate(latest.date)})</span>`;
-          } else if (ex.isBodyweight && !latest.maxWeight && !latest.maxWeightText) {
-            latestHtml = `<span class="font-extrabold text-emerald-700">Bodyweight</span> <span class="text-[11px] text-slate-500">(~${latest.avgReps} reps • ${formatDisplayDate(latest.date)})</span>`;
-          } else {
-            const wLabel = latest.maxWeightText
-              ? `${escHtml(latest.maxWeightText)} <span class="text-[10px] font-semibold text-slate-500">(= ${latest.maxWeight}kg)</span>`
-              : `${latest.maxWeight} kg`;
-            latestHtml = `<span class="font-extrabold text-lime-700">${wLabel}</span> <span class="text-[11px] text-slate-500">× ~${latest.avgReps} reps (${formatDisplayDate(latest.date)})</span>`;
-          }
-        }
-
-        const historyPills = hist.length
-          ? `<div class="flex flex-wrap gap-1.5">${hist.slice(0, 6).map(h => {
-              const wShort = ex.isCardio
-                ? `${h.maxWeight}p`
-                : (h.maxWeightText ? escHtml(h.maxWeightText) : (h.maxWeight > 0 ? `${h.maxWeight}kg` : 'BW'));
-              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px]">
-                <span class="text-slate-500">${formatDisplayDate(h.date).slice(0, 5)}:</span>
-                <strong class="text-slate-800">${wShort}</strong>
-                <span class="text-slate-500">×${h.avgReps}</span>
-                <button onclick="deleteExerciseHistoryEntry('${ex.id}', '${h.date}')" class="text-slate-400 hover:text-red-600 ml-0.5 cursor-pointer" title="Xóa buổi này">&times;</button>
-              </span>`;
-            }).join('')}</div>`
-          : `<span class="text-slate-400 italic text-[11px]">Chưa có dữ liệu các buổi trước</span>`;
-
-        return `<tr class="hover:bg-slate-50/80 transition">
-          <td class="p-3">
-            <div class="flex items-center gap-2">
-              <span class="wk-text-main font-extrabold text-slate-900">${escHtml(ex.name)}</span>
-              <button onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif" title="Xem GIF form chuẩn"><i class="fa-solid fa-play text-[8px]"></i> Show</button>
-            </div>
-          </td>
-          <td class="p-3">
-            <span class="px-2 py-0.5 rounded bg-lime-100 text-lime-800 text-[10px] font-extrabold">${escHtml(muscleLabel)}</span>
-            <span class="block text-[10px] text-slate-500 mt-1">${escHtml(ex.tool)}</span>
-          </td>
-          <td class="p-3">${latestHtml}</td>
-          <td class="p-3">${historyPills}</td>
-          <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="quickPromptLogWeight('${ex.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-lime-500 hover:text-slate-950 text-white text-[11px] font-bold transition cursor-pointer">
-              + Nhập tạ
-            </button>
-          </td>
-        </tr>`;
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-3"><div class="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap"><span>${escHtml(ex.name)}</span><button type="button" onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif"><i class="fa-solid fa-play text-[8px]"></i> Show</button></div><div class="text-[10px] text-slate-400 mt-0.5">Chuẩn: ${ex.sets} hiệp × ${escHtml(ex.reps)}</div></td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-lime-100 text-lime-800 font-bold text-[10px]">${escHtml(MUSCLE_CATALOG[ex.muscle]?.label || ex.muscle)}</span><div class="text-[10px] text-slate-500 mt-0.5">${escHtml(ex.tool)}</div></td>
+            <td class="p-3 text-[11px]">${latest ? `<div class="text-[10px] text-lime-700 font-bold mb-0.5">${formatDisplayDate(latest.dateKey)}</div>` : ''}${latestSummary}</td>
+            <td class="p-3 max-w-xs">${historyChips}</td>
+            <td class="p-3 text-right whitespace-nowrap"><button onclick="quickLogExerciseWeight('${ex.id}')" class="px-2.5 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">+ Ghi tạ</button></td>
+          </tr>`;
       }).join('');
     }
 
-    function quickPromptLogWeight(exId) {
+    function quickLogExerciseWeight(exId) {
       const ex = getExerciseById(exId);
       if (!ex) return;
-      const last = getLastRecordedExerciseEntry(exId, currentDate);
-      const defaultW = ex.isCardio ? (last?.maxWeight || '20') : (last?.maxWeightText || (last?.maxWeight ? String(last.maxWeight) : '2 x 2,5kg'));
-      const rawW = prompt(
-        ex.isCardio
-          ? `Nhập thời gian (phút) cho "${ex.name}" ngày ${formatDisplayDate(currentDate)}:`
-          : `Nhập mức tạ (VD: 2 x 2,5kg hoặc 15kg) cho "${ex.name}" ngày ${formatDisplayDate(currentDate)}:`,
-        defaultW
-      );
-      if (rawW === null) return;
-      const rawReps = prompt(
-        ex.isCardio ? 'Nhập tốc độ (km/h):' : 'Nhập số Reps trung bình mỗi hiệp:',
-        last?.avgReps ? String(last.avgReps) : (ex.isCardio ? '6.5' : '10')
-      );
-      if (rawReps === null) return;
-
-      const parsedW = ex.isCardio ? { numeric: parseFloat(rawW) || 0, text: '' } : parseWeightExpression(rawW);
-      const reps = parseFloat(rawReps) || 0;
-      if (parsedW.numeric <= 0 && reps <= 0) return showToast('Vui lòng nhập mức tạ hoặc số reps hợp lệ!', 'warn');
-
-      if (!appDatabase.exerciseHistory) appDatabase.exerciseHistory = {};
-      if (!appDatabase.exerciseHistory[ex.id]) appDatabase.exerciseHistory[ex.id] = [];
-
-      const setsCount = ex.sets || 3;
-      const setsArr = Array.from({ length: setsCount }, () => ({ weight: parsedW.numeric, weightText: parsedW.text, reps, done: true }));
-      const entry = {
-        date: currentDate,
-        sets: setsArr,
-        maxWeight: parsedW.numeric,
-        maxWeightText: parsedW.text,
-        avgReps: reps,
-        totalVolume: Math.round((parsedW.numeric || 1) * reps * setsCount)
-      };
-
-      const idx = appDatabase.exerciseHistory[ex.id].findIndex(item => item.date === currentDate);
-      if (idx >= 0) appDatabase.exerciseHistory[ex.id][idx] = entry;
-      else appDatabase.exerciseHistory[ex.id].push(entry);
-
-      saveDatabase();
-      renderExerciseWeightTable();
-      showToast(`Đã lưu mức tạ "${parsedW.text || parsedW.numeric}" cho ${ex.name}!`);
-    }
-
-    function deleteExerciseHistoryEntry(exId, dateStr) {
-      if (!appDatabase.exerciseHistory?.[exId]) return;
-      appDatabase.exerciseHistory[exId] = appDatabase.exerciseHistory[exId].filter(h => h.date !== dateStr);
-      saveDatabase();
-      renderExerciseWeightTable();
-      showToast("Đã xóa bản ghi buổi tập!", "warn");
+      const wLog = ensureWorkoutRecord(currentDate);
+      const prevSets = wLog.exerciseLogs[exId]?.sets || [];
+      const defaultW = prevSets[0]?.weight || (ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : '2 x 2,5kg');
+      const defaultR = prevSets[0]?.reps || '10';
+      const weightInput = prompt(`Nhập mức tạ cho "${ex.name}" (ngày ${formatDisplayDate(currentDate)}):`, defaultW);
+      if (weightInput === null) return;
+      const repsInput = prompt(`Nhập số reps / thời gian cho mỗi hiệp (${ex.sets} hiệp):`, defaultR);
+      if (repsInput === null) return;
+      wLog.exerciseLogs[exId] = { sets: Array.from({ length: ex.sets }, (_, idx) => ({ weight: weightInput.trim(), reps: (prevSets[idx]?.reps || repsInput).trim() })) };
+      if (!wLog.completedIds.includes(exId)) wLog.completedIds.push(exId);
+      saveDatabase('all');
+      showToast(`Đã cập nhật mức tạ "${ex.name}": ${weightInput} × ${repsInput}!`);
     }
 
     function startRestTimer(seconds) {
-      clearInterval(restTimerInterval);
+      stopRestTimer();
       restSecondsLeft = seconds;
       updateRestTimerDisplay();
+      showToast(`Bắt đầu nghỉ ${seconds} giây!`, 'water');
       restTimerInterval = setInterval(() => {
         restSecondsLeft--;
         updateRestTimerDisplay();
-        if (restSecondsLeft <= 0) {
-          clearInterval(restTimerInterval);
-          showToast("Hết giờ nghỉ giữa hiệp! Bắt đầu hiệp tiếp theo!", "success");
-        }
+        if (restSecondsLeft <= 0) { stopRestTimer(); showToast("Hết giờ nghỉ! Vào hiệp tiếp theo nào!", "success"); }
       }, 1000);
     }
-    function stopRestTimer() {
-      clearInterval(restTimerInterval);
-      restSecondsLeft = 0;
-      updateRestTimerDisplay();
-    }
+    function stopRestTimer() { if (restTimerInterval) { clearInterval(restTimerInterval); restTimerInterval = null; } restSecondsLeft = 0; updateRestTimerDisplay(); }
     function updateRestTimerDisplay() {
       const el = $('restTimerDisplay');
       if (!el) return;
-      const m = String(Math.floor(restSecondsLeft / 60)).padStart(2, '0');
-      const s = String(restSecondsLeft % 60).padStart(2, '0');
-      el.textContent = `${m}:${s}`;
+      const m = Math.floor(restSecondsLeft / 60), s = restSecondsLeft % 60;
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function setBodyViewSide(side) { bodyViewSide = side; $('btnSideFront')?.classList.toggle('active', side === 'front'); $('btnSideBack')?.classList.toggle('active', side === 'back'); renderMuscleMapView(); }
+    function selectMuscleGroup(muscleKey) {
+      selectedMuscleKey = muscleKey;
+      const info = MUSCLE_CATALOG[muscleKey] || MUSCLE_CATALOG.back;
+      selectedSubMuscleId = info.subs[0]?.id || 'all';
+      if (info.side !== bodyViewSide) { bodyViewSide = info.side; $('btnSideFront')?.classList.toggle('active', bodyViewSide === 'front'); $('btnSideBack')?.classList.toggle('active', bodyViewSide === 'back'); }
+      renderMuscleMapView();
+    }
+    function selectSubMuscle(subId) { selectedSubMuscleId = subId; renderMuscleMapView(); }
+
+    function renderMuscleMapView() {
+      const info = MUSCLE_CATALOG[selectedMuscleKey] || MUSCLE_CATALOG.back;
+      const activeSub = info.subs.find(s => s.id === selectedSubMuscleId) || info.subs[0];
+      const highlightSet = new Set(activeSub ? activeSub.parts : []);
+      renderHumanBodySvg($('interactiveBodySvg'), bodyViewSide, highlightSet, true);
+      if ($('selectedMuscleTitle')) $('selectedMuscleTitle').textContent = info.label;
+      if ($('selectedMuscleCount')) $('selectedMuscleCount').textContent = info.count;
+      if ($('libraryMuscleBadge')) $('libraryMuscleBadge').textContent = `${info.label}${activeSub && !activeSub.id.startsWith('all_') ? ' • ' + activeSub.label : ''}`;
+
+      if ($('primaryMusclePills')) {
+        $('primaryMusclePills').innerHTML = Object.keys(MUSCLE_CATALOG).map(k => `<button onclick="selectMuscleGroup('${k}')" class="wk-pill ${k === selectedMuscleKey ? 'active' : ''}">${escHtml(MUSCLE_CATALOG[k].label)}</button>`).join('');
+      }
+      if ($('subMusclePills')) {
+        $('subMusclePills').innerHTML = info.subs.map(s => `<button onclick="selectSubMuscle('${s.id}')" class="wk-subpill ${s.id === (activeSub && activeSub.id) ? 'active' : ''}">${escHtml(s.label)}</button>`).join('');
+      }
+      renderMuscleExerciseLibrary();
+    }
+
+    function renderMuscleExerciseLibrary() {
+      const listEl = $('muscleExerciseLibraryList');
+      if (!listEl) return;
+      const toolFilter = $('wkToolFilter')?.value || 'all';
+      const info = MUSCLE_CATALOG[selectedMuscleKey] || MUSCLE_CATALOG.back;
+      const activeSub = info.subs.find(s => s.id === selectedSubMuscleId) || info.subs[0];
+      const subParts = new Set(activeSub ? activeSub.parts : []);
+
+      let matches = EXERCISE_DATABASE.filter(ex => {
+        const matchMuscle = ex.muscle === selectedMuscleKey || (activeSub && !activeSub.id.startsWith('all_') && ex.parts.some(p => subParts.has(p)));
+        const matchTool = toolFilter === 'all' || ex.tool === toolFilter;
+        return matchMuscle && matchTool;
+      });
+      if (!matches.length) matches = EXERCISE_DATABASE.filter(ex => toolFilter === 'all' || ex.tool === toolFilter);
+
+      listEl.innerHTML = matches.map(ex => `
+        <div class="wk-surface p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start justify-between gap-3 hover:border-lime-500 transition">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-xs sm:text-sm text-slate-900">${escHtml(ex.name)}</span>
+              <button type="button" onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif"><i class="fa-solid fa-play text-[8px]"></i> Show</button>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-600">${escHtml(ex.tool)}</span>
+            </div>
+            <div class="text-[11px] text-lime-700 font-bold mt-1">${ex.sets} hiệp × ${escHtml(ex.reps)} • Tempo ${escHtml(ex.tempo)} • RIR ${escHtml(ex.rir)}</div>
+            <p class="text-[11px] text-slate-500 mt-1">${escHtml(ex.note)}</p>
+          </div>
+          <button onclick="addExerciseToCurrentSession('${ex.id}')" class="px-3 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 text-[11px] font-extrabold shrink-0 cursor-pointer transition">+ Thêm vào buổi</button>
+        </div>`).join('');
+    }
+
+    function addExerciseToCurrentSession(exId) {
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
+      const targetDow = WORKOUT_PLAN[dow]?.isRest ? 1 : dow;
+      if (!WORKOUT_PLAN[targetDow].exerciseIds.includes(exId)) {
+        WORKOUT_PLAN[targetDow].exerciseIds.push(exId);
+        showToast(`Đã thêm bài tập vào ${WORKOUT_PLAN[targetDow].dayName}!`);
+      } else {
+        showToast("Bài tập đã có trong buổi này!");
+      }
+      selectedWorkoutDow = targetDow;
+      switchWorkoutSubView('schedule');
+    }
+
+    function renderHumanBodySvg(svgEl, side, activePartsSet = new Set(), interactive = false) {
+      if (!svgEl) return;
+      const isAct = (p) => activePartsSet.has(p) ? 'active' : '';
+      const clickAttr = (mKey) => interactive ? `onclick="selectMuscleGroup('${mKey}')"` : '';
+      if (side === 'front') {
+        svgEl.innerHTML = `
+          <circle cx="110" cy="36" r="20" class="body-base"/>
+          <rect x="99" y="54" width="22" height="16" rx="6" class="body-base"/>
+          <path d="M72 74 Q110 68 148 74 L154 102 L134 108 L110 104 L86 108 L66 102 Z" class="muscle-part ${isAct('upper_chest')}" ${clickAttr('chest')}/>
+          <path d="M68 103 L110 105 L110 142 Q88 145 70 134 Z" class="muscle-part ${isAct('mid_chest')} ${isAct('lower_chest')}" ${clickAttr('chest')}/>
+          <path d="M152 103 L110 105 L110 142 Q132 145 150 134 Z" class="muscle-part ${isAct('mid_chest')} ${isAct('lower_chest')}" ${clickAttr('chest')}/>
+          <path d="M72 74 Q50 80 44 106 L66 110 L70 90 Z" class="muscle-part ${isAct('front_delt')} ${isAct('side_delt')}" ${clickAttr('shoulders')}/>
+          <path d="M148 74 Q170 80 176 106 L154 110 L150 90 Z" class="muscle-part ${isAct('front_delt')} ${isAct('side_delt')}" ${clickAttr('shoulders')}/>
+          <path d="M45 110 L65 112 L60 156 L40 152 Z" class="muscle-part ${isAct('biceps')}" ${clickAttr('biceps')}/>
+          <path d="M175 110 L155 112 L160 156 L180 152 Z" class="muscle-part ${isAct('biceps')}" ${clickAttr('biceps')}/>
+          <path d="M40 155 L59 158 L50 208 L32 202 Z" class="muscle-part ${isAct('forearms')}" ${clickAttr('biceps')}/>
+          <path d="M180 155 L161 158 L170 208 L188 202 Z" class="muscle-part ${isAct('forearms')}" ${clickAttr('biceps')}/>
+          <rect x="92" y="144" width="16" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <rect x="112" y="144" width="16" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <rect x="93" y="163" width="15" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <rect x="112" y="163" width="15" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <rect x="94" y="182" width="14" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <rect x="112" y="182" width="14" height="16" rx="4" class="muscle-part ${isAct('abs')}" ${clickAttr('abs')}/>
+          <path d="M72 138 L90 144 L90 198 L74 192 Z" class="muscle-part ${isAct('obliques')}" ${clickAttr('abs')}/>
+          <path d="M148 138 L130 144 L130 198 L146 192 Z" class="muscle-part ${isAct('obliques')}" ${clickAttr('abs')}/>
+          <path d="M72 204 L107 204 L104 298 L76 294 Z" class="muscle-part ${isAct('quads')}" ${clickAttr('quads')}/>
+          <path d="M113 204 L148 204 L144 294 L116 298 Z" class="muscle-part ${isAct('quads')}" ${clickAttr('quads')}/>
+          <path d="M77 304 L103 304 L99 384 L82 384 Z" class="muscle-part ${isAct('calves')}" ${clickAttr('quads')}/>
+          <path d="M117 304 L143 304 L138 384 L121 384 Z" class="muscle-part ${isAct('calves')}" ${clickAttr('quads')}/>`;
+      } else {
+        svgEl.innerHTML = `
+          <circle cx="110" cy="36" r="20" class="body-base"/>
+          <rect x="99" y="54" width="22" height="16" rx="6" class="body-base"/>
+          <polygon points="110,70 80,76 94,104 126,104 140,76" class="muscle-part ${isAct('traps')}" ${clickAttr('back')}/>
+          <path d="M72 74 Q48 80 43 106 L66 110 L72 90 Z" class="muscle-part ${isAct('rear_delt')} ${isAct('side_delt')}" ${clickAttr('shoulders')}/>
+          <path d="M148 74 Q172 80 177 106 L154 110 L148 90 Z" class="muscle-part ${isAct('rear_delt')} ${isAct('side_delt')}" ${clickAttr('shoulders')}/>
+          <path d="M82 105 L138 105 L132 142 L88 142 Z" class="muscle-part ${isAct('mid_back')}" ${clickAttr('back')}/>
+          <path d="M70 108 L88 112 L94 176 L68 164 Z" class="muscle-part ${isAct('lats')}" ${clickAttr('back')}/>
+          <path d="M150 108 L132 112 L126 176 L152 164 Z" class="muscle-part ${isAct('lats')}" ${clickAttr('back')}/>
+          <path d="M45 110 L65 112 L60 156 L40 152 Z" class="muscle-part ${isAct('triceps')}" ${clickAttr('triceps')}/>
+          <path d="M175 110 L155 112 L160 156 L180 152 Z" class="muscle-part ${isAct('triceps')}" ${clickAttr('triceps')}/>
+          <path d="M40 155 L59 158 L50 208 L32 202 Z" class="muscle-part ${isAct('forearms')}" ${clickAttr('triceps')}/>
+          <path d="M180 155 L161 158 L170 208 L188 202 Z" class="muscle-part ${isAct('forearms')}" ${clickAttr('triceps')}/>
+          <rect x="89" y="144" width="42" height="44" rx="8" class="muscle-part ${isAct('lower_back')}" ${clickAttr('back')}/>
+          <path d="M72 192 Q110 188 148 192 L150 232 Q110 238 70 232 Z" class="muscle-part ${isAct('glutes')}" ${clickAttr('glutes')}/>
+          <path d="M73 234 L107 234 L104 298 L77 294 Z" class="muscle-part ${isAct('hamstrings')}" ${clickAttr('hamstrings')}/>
+          <path d="M113 234 L147 234 L143 294 L116 298 Z" class="muscle-part ${isAct('hamstrings')}" ${clickAttr('hamstrings')}/>
+          <path d="M78 304 Q92 298 103 306 L98 366 L81 364 Z" class="muscle-part ${isAct('calves')}" ${clickAttr('hamstrings')}/>
+          <path d="M117 306 Q128 298 142 304 L139 364 L122 366 Z" class="muscle-part ${isAct('calves')}" ${clickAttr('hamstrings')}/>`;
+      }
+    }
+
+    function updateDailyWorkoutWidget() {
+      const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(currentDate);
+      const plan = WORKOUT_PLAN[dow] || WORKOUT_PLAN[1];
+      const wLog = ensureWorkoutRecord(currentDate);
+      if (plan.isRest || !plan.exerciseIds.length) {
+        if ($('dailyWorkoutBadge')) $('dailyWorkoutBadge').textContent = `${plan.dayName} • Nghỉ`;
+        if ($('dailyWorkoutTitle')) $('dailyWorkoutTitle').textContent = plan.title;
+        if ($('dailyWorkoutBar')) $('dailyWorkoutBar').style.width = '100%';
+        if ($('dailyWorkoutSub')) $('dailyWorkoutSub').textContent = plan.goal;
+        return;
+      }
+      const done = plan.exerciseIds.filter(id => wLog.completedIds.includes(id)).length;
+      const pct = Math.round((done / plan.exerciseIds.length) * 100);
+      if ($('dailyWorkoutBadge')) $('dailyWorkoutBadge').textContent = `${done}/${plan.exerciseIds.length} bài (${pct}%)`;
+      if ($('dailyWorkoutTitle')) $('dailyWorkoutTitle').textContent = `${plan.dayName}: ${plan.title}`;
+      if ($('dailyWorkoutBar')) $('dailyWorkoutBar').style.width = `${pct}%`;
+      if ($('dailyWorkoutSub')) $('dailyWorkoutSub').textContent = plan.goal;
     }
 
     // =========================================================================
-    // ANIMATED EXERCISE DEMO GIF ENGINE ("SHOW" BUTTON MODAL)
+    // ANIMATED EXERCISE GIF ENGINE (60FPS CANVAS STICKMAN + EQUIPMENT)
     // =========================================================================
-    let gifAnimFrameId = null;
-    let gifCurrentExId = null;
-    let gifPlaybackSpeed = 1.0;
-    let gifStartTime = 0;
+    let gifAnimFrameId = null, gifActiveExId = null, gifSpeedMultiplier = 1, gifSimTime = 0, gifLastTs = 0;
 
     function openExerciseGifModal(exId) {
       const ex = getExerciseById(exId);
       if (!ex) return;
-      gifCurrentExId = exId;
-      gifPlaybackSpeed = 1.0;
-      gifStartTime = performance.now();
-
+      gifActiveExId = exId; gifSimTime = 0; gifLastTs = performance.now();
       if ($('gifModalTitle')) $('gifModalTitle').textContent = ex.name;
       if ($('gifModalToolBadge')) $('gifModalToolBadge').textContent = ex.tool;
       if ($('gifModalNote')) $('gifModalNote').textContent = ex.note;
-      if ($('gifTempoTag')) $('gifTempoTag').textContent = `Tempo: ${ex.tempo}`;
-
-      const muscleLabels = (ex.parts || []).map(p => {
-        const map = {
-          upper_chest: 'Ngực trên', mid_chest: 'Ngực giữa', lower_chest: 'Ngực dưới',
-          lats: 'Xô (Lats)', mid_back: 'Lưng giữa', traps: 'Cầu vai', lower_back: 'Lưng dưới',
-          front_delt: 'Vai trước', side_delt: 'Vai giữa', rear_delt: 'Vai sau',
-          biceps: 'Tay trước', triceps: 'Tay sau', forearms: 'Cẳng tay',
-          quads: 'Đùi trước', hamstrings: 'Đùi sau', glutes: 'Cơ mông', calves: 'Bắp chân',
-          abs: 'Cơ bụng', obliques: 'Liên sườn'
-        };
-        return map[p] || p;
-      });
-      if ($('gifMusclesHighlight')) {
-        $('gifMusclesHighlight').textContent = `Cơ tác động: ${[...new Set(muscleLabels)].join(', ')}`;
-      }
-
-      updateGifSpeedButtons();
+      if ($('gifTempoTag')) $('gifTempoTag').textContent = `Tempo: ${ex.tempo} • ${ex.sets}×${ex.reps}`;
+      const mLabels = (ex.parts || []).map(p => p.replace('_', ' ').toUpperCase()).join(' • ');
+      if ($('gifMusclesHighlight')) $('gifMusclesHighlight').textContent = `Nhóm cơ: ${mLabels || (MUSCLE_CATALOG[ex.muscle]?.label || ex.muscle)}`;
       $('exerciseGifModal')?.classList.remove('hidden');
-
       if (gifAnimFrameId) cancelAnimationFrame(gifAnimFrameId);
-      const loop = (now) => {
-        if ($('exerciseGifModal')?.classList.contains('hidden')) return;
-        const elapsed = ((now - gifStartTime) / 1000) * gifPlaybackSpeed;
-        renderExerciseGifFrame(ex, elapsed);
-        gifAnimFrameId = requestAnimationFrame(loop);
-      };
-      gifAnimFrameId = requestAnimationFrame(loop);
+      gifAnimFrameId = requestAnimationFrame(renderExerciseGifLoop);
     }
 
     function closeExerciseGifModal() {
       $('exerciseGifModal')?.classList.add('hidden');
-      if (gifAnimFrameId) {
-        cancelAnimationFrame(gifAnimFrameId);
-        gifAnimFrameId = null;
-      }
-      gifCurrentExId = null;
+      gifActiveExId = null;
+      if (gifAnimFrameId) { cancelAnimationFrame(gifAnimFrameId); gifAnimFrameId = null; }
     }
 
     function setGifPlaybackSpeed(spd) {
-      gifPlaybackSpeed = spd;
-      gifStartTime = performance.now();
-      updateGifSpeedButtons();
-    }
-
-    function updateGifSpeedButtons() {
-      const slowBtn = $('gifSpdSlow');
-      const normBtn = $('gifSpdNorm');
-      if (!slowBtn || !normBtn) return;
-      if (gifPlaybackSpeed < 1) {
-        slowBtn.className = 'px-2.5 py-1.5 rounded-xl bg-lime-400 text-slate-950 text-[11px] font-extrabold cursor-pointer';
-        normBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer';
+      gifSpeedMultiplier = spd;
+      const slowBtn = $('gifSpdSlow'), normBtn = $('gifSpdNorm');
+      if (spd === 0.5) {
+        slowBtn.className = "px-2.5 py-1.5 rounded-xl bg-lime-400 text-slate-950 text-[11px] font-extrabold cursor-pointer";
+        normBtn.className = "px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer";
       } else {
-        slowBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer';
-        normBtn.className = 'px-2.5 py-1.5 rounded-xl bg-lime-400 text-slate-950 text-[11px] font-extrabold cursor-pointer';
+        normBtn.className = "px-2.5 py-1.5 rounded-xl bg-lime-400 text-slate-950 text-[11px] font-extrabold cursor-pointer";
+        slowBtn.className = "px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer";
       }
     }
 
-    function drawLimb(ctx, x1, y1, x2, y2, width, color, glow = false) {
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineWidth = width;
-      ctx.strokeStyle = color;
-      if (glow) {
-        ctx.shadowColor = '#a3e635';
-        ctx.shadowBlur = 12;
-      }
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawJoint(ctx, x, y, r = 4.5, color = '#f8fafc') {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawDumbbell(ctx, x, y, angle = 0) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillRect(-14, -2.5, 28, 5);
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.roundRect(-17, -8, 6, 16, 2);
-      ctx.roundRect(11, -8, 6, 16, 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawBarbellPlate(ctx, x, y, radius = 16) {
-      ctx.save();
-      ctx.fillStyle = '#1e293b';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#e2e8f0';
-      ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function renderExerciseGifFrame(ex, tSec) {
+    function renderExerciseGifLoop(ts) {
+      if (!gifActiveExId) return;
+      const dt = Math.min(0.05, ((ts - gifLastTs) / 1000) || 0.016);
+      gifLastTs = ts; gifSimTime += dt * gifSpeedMultiplier;
       const canvas = $('exerciseGifCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      const cycle = (tSec % 2.4) / 2.4;
-      const p = 0.5 - 0.5 * Math.cos(cycle * Math.PI * 2);
-      const isConcentric = cycle < 0.5;
-
-      const phaseEl = $('gifPhaseLabel');
-      if (phaseEl) {
-        if (ex.isCardio) {
-          phaseEl.textContent = ex.id === 'ex_treadmill_hiit' ? 'Chạy biến tốc HIIT' : 'Nhịp tim Zone 2 ổn định';
-        } else {
-          phaseEl.textContent = isConcentric ? 'Pha phát lực (Thở ra)' : 'Pha hạ chậm (Hít vào)';
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const phase = 0.5 - 0.5 * Math.cos(gifSimTime * 2.4);
+        const phaseBadge = $('gifPhaseLabel');
+        if (phaseBadge) {
+          const isConcentric = Math.sin(gifSimTime * 2.4) >= 0;
+          phaseBadge.textContent = isConcentric ? "Pha siết cơ / Phát lực" : "Pha hạ tạ / Kéo giãn";
+          phaseBadge.className = isConcentric ? "px-2 py-0.5 rounded bg-lime-400/20 text-lime-300 font-bold" : "px-2 py-0.5 rounded bg-sky-400/20 text-sky-300 font-bold";
         }
+        drawExerciseAnimationFrame(ctx, canvas.width, canvas.height, gifActiveExId, phase, gifSimTime);
       }
+      gifAnimFrameId = requestAnimationFrame(renderExerciseGifLoop);
+    }
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(24, 212);
-      ctx.lineTo(W - 24, 212);
-      ctx.stroke();
+    function drawLine(ctx, x1, y1, x2, y2, color, width = 5) {
+      ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+    }
+    function drawJoint(ctx, x, y, r, fill, stroke = '#090d16') {
+      ctx.save(); ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    function drawPlate(ctx, x, y, w, h, color = '#ef4444') {
+      ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 3); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    function drawDumbbell(ctx, x, y, angle = 0, color = '#a3e635') {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+      drawLine(ctx, -14, 0, 14, 0, '#94a3b8', 3);
+      drawPlate(ctx, -12, 0, 6, 16, color); drawPlate(ctx, 12, 0, 6, 16, color);
+      ctx.restore();
+    }
 
-      const bodyColor = '#cbd5e1';
-      const activeColor = '#a3e635';
-      const benchColor = '#475569';
-      const padColor = '#334155';
+    function drawExerciseAnimationFrame(ctx, w, h, exId, p, t) {
+      ctx.clearRect(0, 0, w, h);
+      const floorY = 204, bodyCol = '#e2e8f0', accent = '#a3e635', secondary = '#38bdf8';
+      drawLine(ctx, 20, floorY, w - 20, floorY, '#475569', 2.5);
 
-      switch (ex.id) {
+      switch (exId) {
         case 'ex_bb_bench': {
-          drawLimb(ctx, 110, 212, 110, 168, 6, benchColor);
-          drawLimb(ctx, 250, 212, 250, 168, 6, benchColor);
-          drawLimb(ctx, 90, 164, 265, 164, 10, padColor);
-          drawLimb(ctx, 125, 152, 200, 152, 13, activeColor, true);
-          drawLimb(ctx, 200, 152, 252, 154, 10, bodyColor);
-          drawLimb(ctx, 252, 154, 272, 210, 8, bodyColor);
-          drawJoint(ctx, 104, 148, 12, bodyColor);
-          const barY = 142 - p * 54;
-          const elbowX = 144 - p * 4;
-          const elbowY = 172 - p * 36;
-          drawLimb(ctx, 140, 150, elbowX, elbowY, 7, bodyColor);
-          drawLimb(ctx, elbowX, elbowY, 140, barY, 7, activeColor, true);
-          drawBarbellPlate(ctx, 140, barY, 17);
-          break;
-        }
-        case 'ex_inc_db_press':
-        case 'ex_dec_db_press': {
-          const isDec = ex.id === 'ex_dec_db_press';
-          drawLimb(ctx, 115, 212, 135, 168, 6, benchColor);
-          drawLimb(ctx, 235, 212, 225, 168, 6, benchColor);
-          const shX = 128, shY = isDec ? 174 : 118;
-          const hipX = 195, hipY = 158;
-          drawLimb(ctx, shX - 10, shY + 10, hipX + 45, hipY + 8, 10, padColor);
-          drawLimb(ctx, shX, shY, hipX, hipY, 13, activeColor, true);
-          drawLimb(ctx, hipX, hipY, 245, 158, 9, bodyColor);
-          drawLimb(ctx, 245, 158, 265, 210, 8, bodyColor);
-          drawJoint(ctx, shX - 14, shY - 14, 11, bodyColor);
-          const handY = (shY - 6) - p * 52;
-          const elbX = shX + 6, elbY = shY + 18 - p * 34;
-          drawLimb(ctx, shX, shY, elbX, elbY, 7, bodyColor);
-          drawLimb(ctx, elbX, elbY, shX + 2, handY, 7, activeColor, true);
-          drawDumbbell(ctx, shX + 2, handY, 0);
+          drawLine(ctx, 85, 152, 235, 152, '#334155', 7);
+          drawLine(ctx, 115, 152, 115, floorY, '#64748b', 4); drawLine(ctx, 210, 152, 210, floorY, '#64748b', 4);
+          const shX = 135, shY = 140, hipX = 215, hipY = 142;
+          drawLine(ctx, hipX, hipY, 255, 152, bodyCol, 6); drawLine(ctx, 255, 152, 255, floorY, bodyCol, 6);
+          drawLine(ctx, shX, shY, hipX, hipY, secondary, 7); drawJoint(ctx, shX - 18, shY - 6, 12, bodyCol);
+          const barY = shY - 22 - p * 46, elX = shX - 12, elY = shY - 8 - p * 22;
+          drawLine(ctx, shX, shY, elX, elY, accent, 6); drawLine(ctx, elX, elY, shX + 5, barY, bodyCol, 5);
+          drawLine(ctx, shX - 24, barY, shX + 34, barY, '#cbd5e1', 4); drawPlate(ctx, shX + 26, barY, 7, 22, '#ef4444');
           break;
         }
         case 'ex_pullup':
         case 'ex_chinup': {
-          drawLimb(ctx, 95, 26, 265, 26, 6, '#94a3b8');
-          drawLimb(ctx, 100, 26, 100, 212, 4, '#334155');
-          drawLimb(ctx, 260, 26, 260, 212, 4, '#334155');
-          const pullY = p * 46;
-          const shY = 88 - pullY;
-          const hipY = 148 - pullY;
-          drawJoint(ctx, 180, shY - 18, 11, bodyColor);
-          drawLimb(ctx, 180, shY, 180, hipY, 14, activeColor, true);
-          drawLimb(ctx, 174, hipY, 172, hipY + 52, 8, bodyColor);
-          drawLimb(ctx, 186, hipY, 188, hipY + 52, 8, bodyColor);
-          const gripW = ex.id === 'ex_chinup' ? 22 : 42;
-          drawLimb(ctx, 168, shY + 2, 180 - gripW - 8, shY - 14 + pullY * 0.4, 7, activeColor, true);
-          drawLimb(ctx, 180 - gripW - 8, shY - 14 + pullY * 0.4, 180 - gripW, 26, 7, bodyColor);
-          drawLimb(ctx, 192, shY + 2, 180 + gripW + 8, shY - 14 + pullY * 0.4, 7, activeColor, true);
-          drawLimb(ctx, 180 + gripW + 8, shY - 14 + pullY * 0.4, 180 + gripW, 26, 7, bodyColor);
+          drawLine(ctx, 90, 42, 270, 42, '#94a3b8', 5); drawLine(ctx, 105, 12, 105, 42, '#475569', 3); drawLine(ctx, 255, 12, 255, 42, '#475569', 3);
+          const lift = p * 34, shX = 180, shY = 98 - lift, hipX = 180, hipY = 152 - lift;
+          drawJoint(ctx, shX, shY - 22, 12, bodyCol); drawLine(ctx, shX, shY, hipX, hipY, accent, 7);
+          drawLine(ctx, hipX, hipY, 174, hipY + 34, bodyCol, 6); drawLine(ctx, 174, hipY + 34, 178, hipY + 62, bodyCol, 6);
+          const handX = exId === 'ex_chinup' ? 164 : 148, elX = 152 + p * 8, elY = shY - 12 - p * 10;
+          drawLine(ctx, shX, shY, elX, elY, secondary, 5); drawLine(ctx, elX, elY, handX, 42, bodyCol, 5);
           break;
         }
-        case 'ex_bb_row':
-        case 'ex_db_row': {
-          const hipX = 205, hipY = 132;
-          const shX = 132, shY = 104;
-          if (ex.id === 'ex_db_row') {
-            drawLimb(ctx, 120, 122, 215, 168, 10, padColor);
-            drawLimb(ctx, 140, 134, 135, 212, 6, benchColor);
-          }
-          drawLimb(ctx, hipX, hipY, 222, 172, 9, bodyColor);
-          drawLimb(ctx, 222, 172, 215, 210, 8, bodyColor);
-          drawLimb(ctx, shX, shY, hipX, hipY, 13, activeColor, true);
-          drawJoint(ctx, shX - 18, shY - 10, 11, bodyColor);
-          const handY = 166 - p * 44;
-          const elbX = shX + 18 * p, elbY = 136 - p * 54;
-          drawLimb(ctx, shX, shY, elbX, elbY, 7, activeColor, true);
-          drawLimb(ctx, elbX, elbY, shX + 4, handY, 7, bodyColor);
-          if (ex.id === 'ex_bb_row') drawBarbellPlate(ctx, shX + 4, handY, 15);
-          else drawDumbbell(ctx, shX + 4, handY, 0);
-          break;
-        }
-        case 'ex_bb_shrug': {
-          const lift = p * 12;
-          drawLimb(ctx, 172, 136, 170, 210, 8, bodyColor);
-          drawLimb(ctx, 188, 136, 190, 210, 8, bodyColor);
-          drawLimb(ctx, 180, 74 - lift * 0.4, 180, 136, 14, bodyColor);
-          drawLimb(ctx, 162, 74 - lift, 198, 74 - lift, 9, activeColor, true);
-          drawJoint(ctx, 180, 52 - lift * 0.3, 11, bodyColor);
-          drawLimb(ctx, 162, 74 - lift, 158, 138 - lift, 7, bodyColor);
-          drawLimb(ctx, 198, 74 - lift, 202, 138 - lift, 7, bodyColor);
-          drawLimb(ctx, 142, 138 - lift, 218, 138 - lift, 4, '#38bdf8');
-          drawBarbellPlate(ctx, 142, 138 - lift, 13);
-          drawBarbellPlate(ctx, 218, 138 - lift, 13);
-          break;
-        }
-        case 'ex_pushup_finisher':
-        case 'ex_inc_pushup':
-        case 'ex_diamond_pushup': {
-          const isInc = ex.id === 'ex_inc_pushup';
-          if (isInc) {
-            ctx.fillStyle = padColor;
-            ctx.fillRect(245, 164, 52, 48);
-          }
-          const footX = 262, footY = isInc ? 162 : 206;
-          const handX = 118, handY = 206;
-          const dip = (1 - p) * 26;
-          const shX = 122, shY = 152 + dip;
-          const hipX = 192, hipY = (isInc ? 156 : 178) + dip * 0.5;
-          drawLimb(ctx, footX, footY, hipX, hipY, 8, bodyColor);
-          drawLimb(ctx, hipX, hipY, shX, shY, 12, ex.id === 'ex_diamond_pushup' ? bodyColor : activeColor, true);
-          drawJoint(ctx, shX - 18, shY - 4, 10, bodyColor);
-          const elbX = shX + 16 * (1 - p), elbY = 180 + dip * 0.4;
-          drawLimb(ctx, shX, shY, elbX, elbY, 7, ex.id === 'ex_diamond_pushup' ? activeColor : bodyColor, true);
-          drawLimb(ctx, elbX, elbY, handX, handY, 7, activeColor, true);
-          break;
-        }
-        case 'ex_db_ohp': {
-          drawLimb(ctx, 150, 212, 150, 158, 6, benchColor);
-          drawLimb(ctx, 144, 158, 144, 92, 9, padColor);
-          drawLimb(ctx, 144, 158, 198, 158, 9, padColor);
-          drawLimb(ctx, 156, 98, 158, 150, 13, bodyColor);
-          drawLimb(ctx, 158, 150, 204, 152, 9, bodyColor);
-          drawLimb(ctx, 204, 152, 212, 210, 8, bodyColor);
-          drawJoint(ctx, 158, 76, 11, bodyColor);
-          const handY = 92 - p * 48;
-          const elbX = 176 - p * 14, elbY = 108 - p * 36;
-          drawLimb(ctx, 158, 98, elbX, elbY, 7, activeColor, true);
-          drawLimb(ctx, elbX, elbY, 162, handY, 7, activeColor, true);
-          drawDumbbell(ctx, 162, handY, 0);
-          break;
-        }
-        case 'ex_db_lat_raise': {
-          drawLimb(ctx, 172, 138, 170, 210, 8, bodyColor);
-          drawLimb(ctx, 188, 138, 190, 210, 8, bodyColor);
-          drawLimb(ctx, 180, 76, 180, 138, 14, bodyColor);
-          drawJoint(ctx, 180, 54, 11, bodyColor);
-          const ang = p * (Math.PI * 0.46);
-          const armLen = 56;
-          const lx = 164 - Math.sin(ang) * armLen, ly = 78 + Math.cos(ang) * armLen;
-          const rx = 196 + Math.sin(ang) * armLen, ry = 78 + Math.cos(ang) * armLen;
-          drawLimb(ctx, 164, 78, lx, ly, 7, activeColor, true);
-          drawLimb(ctx, 196, 78, rx, ry, 7, activeColor, true);
-          drawDumbbell(ctx, lx, ly, -ang);
-          drawDumbbell(ctx, rx, ry, ang);
-          break;
-        }
-        case 'ex_rear_delt_fly': {
-          drawLimb(ctx, 130, 120, 215, 168, 10, padColor);
-          drawLimb(ctx, 145, 132, 140, 212, 6, benchColor);
-          drawLimb(ctx, 136, 106, 206, 146, 13, bodyColor);
-          drawLimb(ctx, 206, 146, 232, 210, 8, bodyColor);
-          drawJoint(ctx, 118, 94, 11, bodyColor);
-          const handX = 136 + p * 34, handY = 166 - p * 54;
-          drawLimb(ctx, 138, 108, handX, handY, 7, activeColor, true);
-          drawDumbbell(ctx, handX, handY, 0);
-          break;
-        }
-        case 'ex_bb_curl':
-        case 'ex_inc_db_curl': {
-          const isInc = ex.id === 'ex_inc_db_curl';
-          const shX = isInc ? 152 : 176, shY = isInc ? 98 : 82;
-          const elbX = isInc ? 148 : 178, elbY = isInc ? 136 : 122;
-          if (isInc) {
-            drawLimb(ctx, 130, 92, 164, 158, 9, padColor);
-            drawLimb(ctx, 164, 158, 210, 158, 9, padColor);
-            drawLimb(ctx, 168, 158, 210, 158, 9, bodyColor);
-            drawLimb(ctx, 210, 158, 218, 210, 8, bodyColor);
-          } else {
-            drawLimb(ctx, 176, 140, 176, 210, 9, bodyColor);
-          }
-          drawLimb(ctx, shX, shY, isInc ? 168 : 176, isInc ? 158 : 140, 13, bodyColor);
-          drawJoint(ctx, shX, shY - 22, 11, bodyColor);
-          drawLimb(ctx, shX, shY, elbX, elbY, 7, activeColor, true);
-          const ang = -0.35 + p * 2.15;
-          const hx = elbX + Math.sin(ang) * 38;
-          const hy = elbY + Math.cos(ang) * 38;
-          drawLimb(ctx, elbX, elbY, hx, hy, 7, activeColor, true);
-          if (isInc) drawDumbbell(ctx, hx, hy, 0);
-          else drawBarbellPlate(ctx, hx, hy, 13);
-          break;
-        }
-        case 'ex_skullcrusher': {
-          drawLimb(ctx, 115, 212, 115, 166, 6, benchColor);
-          drawLimb(ctx, 245, 212, 245, 166, 6, benchColor);
-          drawLimb(ctx, 95, 162, 260, 162, 10, padColor);
-          drawLimb(ctx, 128, 150, 200, 150, 12, bodyColor);
-          drawLimb(ctx, 200, 150, 248, 152, 9, bodyColor);
-          drawLimb(ctx, 248, 152, 266, 210, 8, bodyColor);
-          drawJoint(ctx, 108, 146, 11, bodyColor);
-          const shX = 134, shY = 148;
-          const elbX = 132, elbY = 112;
-          drawLimb(ctx, shX, shY, elbX, elbY, 7, activeColor, true);
-          const ang = -1.35 + p * 1.35;
-          const hx = elbX + Math.sin(ang) * 34;
-          const hy = elbY - Math.cos(ang) * 34;
-          drawLimb(ctx, elbX, elbY, hx, hy, 7, activeColor, true);
-          drawDumbbell(ctx, hx, hy, 0);
-          break;
-        }
-        case 'ex_bb_squat':
-        case 'ex_bulgarian': {
-          const depth = (1 - p) * 44;
-          const footX = 182, footY = 210;
-          const kneeX = 156 - depth * 0.25, kneeY = 166 + depth * 0.35;
-          const hipX = 194 + depth * 0.3, hipY = 122 + depth;
-          const shX = 168 + depth * 0.15, shY = 68 + depth;
-          if (ex.id === 'ex_bulgarian') {
-            ctx.fillStyle = padColor;
-            ctx.fillRect(232, 168, 48, 44);
-            drawLimb(ctx, hipX, hipY, 224, 184, 7, bodyColor);
-            drawLimb(ctx, 224, 184, 246, 168, 7, bodyColor);
-          }
-          drawLimb(ctx, footX, footY, kneeX, kneeY, 8, bodyColor);
-          drawLimb(ctx, kneeX, kneeY, hipX, hipY, 10, activeColor, true);
-          drawLimb(ctx, hipX, hipY, shX, shY, 13, bodyColor);
-          drawJoint(ctx, shX - 4, shY - 20, 11, bodyColor);
-          drawLimb(ctx, shX, shY, shX - 6, shY + 24, 6, bodyColor);
-          if (ex.id === 'ex_bb_squat') drawBarbellPlate(ctx, shX + 4, shY - 2, 16);
-          else drawDumbbell(ctx, shX - 6, shY + 34, 0);
-          break;
-        }
-        case 'ex_bb_rdl': {
-          const hinge = (1 - p) * 1.15;
-          const hipX = 188, hipY = 122;
-          const kneeX = 180, kneeY = 168;
-          drawLimb(ctx, 182, 210, kneeX, kneeY, 8, bodyColor);
-          drawLimb(ctx, kneeX, kneeY, hipX, hipY, 10, activeColor, true);
-          const torsoLen = 58;
-          const shX = hipX - Math.sin(hinge) * torsoLen;
-          const shY = hipY - Math.cos(hinge) * torsoLen;
-          drawLimb(ctx, hipX, hipY, shX, shY, 13, activeColor, true);
-          drawJoint(ctx, shX - Math.sin(hinge) * 18, shY - Math.cos(hinge) * 18, 11, bodyColor);
-          const barX = shX - 6, barY = shY + 52;
-          drawLimb(ctx, shX, shY, barX, barY, 7, bodyColor);
-          drawBarbellPlate(ctx, barX, barY, 16);
-          break;
-        }
-        case 'ex_leg_ext': {
-          drawLimb(ctx, 135, 212, 135, 156, 6, benchColor);
-          drawLimb(ctx, 128, 156, 128, 92, 9, padColor);
-          drawLimb(ctx, 128, 156, 192, 156, 9, padColor);
-          drawLimb(ctx, 140, 98, 142, 148, 12, bodyColor);
-          drawLimb(ctx, 142, 148, 194, 148, 10, activeColor, true);
-          drawJoint(ctx, 142, 76, 11, bodyColor);
-          const ang = p * (Math.PI * 0.44);
-          const fx = 194 + Math.sin(ang) * 52;
-          const fy = 148 + Math.cos(ang) * 52;
-          drawLimb(ctx, 194, 148, fx, fy, 8, activeColor, true);
-          drawJoint(ctx, fx, fy - 4, 6, '#38bdf8');
-          break;
-        }
-        case 'ex_leg_curl': {
-          drawLimb(ctx, 110, 212, 110, 164, 6, benchColor);
-          drawLimb(ctx, 235, 212, 235, 164, 6, benchColor);
-          drawLimb(ctx, 92, 160, 245, 160, 10, padColor);
-          drawLimb(ctx, 120, 148, 188, 148, 12, bodyColor);
-          drawLimb(ctx, 188, 148, 238, 148, 10, activeColor, true);
-          drawJoint(ctx, 100, 144, 11, bodyColor);
-          const ang = p * (Math.PI * 0.55);
-          const fx = 238 + Math.cos(ang) * 48;
-          const fy = 148 - Math.sin(ang) * 48;
-          drawLimb(ctx, 238, 148, fx, fy, 8, activeColor, true);
-          drawJoint(ctx, fx, fy, 6, '#38bdf8');
-          break;
-        }
-        case 'ex_hip_thrust': {
-          ctx.fillStyle = padColor;
-          ctx.fillRect(88, 144, 48, 68);
-          const shX = 132, shY = 144;
-          const hipX = 186, hipY = 184 - p * 38;
-          const kneeX = 234, kneeY = 152;
-          drawLimb(ctx, shX, shY, hipX, hipY, 13, bodyColor);
-          drawLimb(ctx, hipX, hipY, kneeX, kneeY, 10, activeColor, true);
-          drawLimb(ctx, kneeX, kneeY, 242, 210, 8, bodyColor);
-          drawJoint(ctx, shX - 16, shY - 12, 11, bodyColor);
-          drawBarbellPlate(ctx, hipX, hipY - 6, 16);
-          break;
-        }
-        case 'ex_hanging_leg': {
-          drawLimb(ctx, 110, 24, 250, 24, 6, '#94a3b8');
-          drawLimb(ctx, 180, 24, 180, 62, 6, bodyColor);
-          drawLimb(ctx, 180, 62, 180, 118, 13, activeColor, true);
-          drawJoint(ctx, 166, 52, 10, bodyColor);
-          const ang = p * (Math.PI * 0.48);
-          const fx = 180 - Math.sin(ang) * 76;
-          const fy = 118 + Math.cos(ang) * 76;
-          drawLimb(ctx, 180, 118, fx, fy, 8, activeColor, true);
-          break;
-        }
-        case 'ex_decline_crunch': {
-          drawLimb(ctx, 115, 184, 245, 134, 10, padColor);
-          drawLimb(ctx, 232, 142, 232, 212, 6, benchColor);
-          const hipX = 186, hipY = 146;
-          drawLimb(ctx, hipX, hipY, 234, 128, 9, bodyColor);
-          drawLimb(ctx, 234, 128, 252, 162, 8, bodyColor);
-          const ang = 0.35 + p * 0.72;
-          const shX = hipX - Math.cos(ang) * 52;
-          const shY = hipY + 14 - Math.sin(ang) * 52;
-          drawLimb(ctx, hipX, hipY, shX, shY, 13, activeColor, true);
-          drawJoint(ctx, shX - 12, shY - 8, 10, bodyColor);
+        case 'ex_bb_squat': {
+          const hipY = 108 + p * 46, kneeX = 152 + p * 26, kneeY = 152 + p * 14, shX = 136 + p * 18, shY = hipY - 38;
+          drawLine(ctx, 146, floorY, kneeX, kneeY, bodyCol, 6); drawLine(ctx, kneeX, kneeY, 142, hipY, accent, 7);
+          drawLine(ctx, 142, hipY, shX, shY, secondary, 7); drawJoint(ctx, shX + 6, shY - 16, 12, bodyCol);
+          drawLine(ctx, shX, shY, shX + 12, shY + 24, bodyCol, 5); drawLine(ctx, shX + 12, shY + 24, shX - 4, shY + 12, bodyCol, 5);
+          drawPlate(ctx, shX - 2, shY - 6, 9, 26, '#ef4444');
           break;
         }
         case 'ex_treadmill_zone2':
         case 'ex_treadmill_incline_walk':
         case 'ex_treadmill_hiit': {
-          const isIncline = ex.id === 'ex_treadmill_incline_walk';
-          const isHiit = ex.id === 'ex_treadmill_hiit';
-          const spd = isHiit ? 11 : (isIncline ? 5.5 : 7.5);
-          const runPhase = (tSec * spd) % (Math.PI * 2);
-
-          const deckYLeft = isIncline ? 174 : 196;
-          const deckYRight = 198;
-          drawLimb(ctx, 96, deckYLeft, 266, deckYRight, 11, '#334155');
-          drawLimb(ctx, 112, deckYLeft - 4, 102, 102, 6, '#64748b');
-          drawLimb(ctx, 92, 98, 126, 106, 8, '#38bdf8');
-
-          const beltShift = ((tSec * spd * 14) % 24);
-          ctx.strokeStyle = '#94a3b8';
-          ctx.lineWidth = 2;
-          for (let bx = 110 + beltShift; bx < 258; bx += 24) {
-            const ratio = (bx - 96) / 170;
-            const by = deckYLeft + ratio * (deckYRight - deckYLeft);
-            ctx.beginPath();
-            ctx.moveTo(bx, by - 2);
-            ctx.lineTo(bx + 8, by - 2);
-            ctx.stroke();
-          }
-
-          const bounce = Math.abs(Math.sin(runPhase)) * (isHiit ? 8 : 4);
-          const lean = isHiit ? 12 : (isIncline ? 8 : 5);
-          const hipX = 182, hipY = 132 - bounce - (isIncline ? 10 : 0);
-          const shX = hipX - lean, shY = hipY - 46;
-
-          drawLimb(ctx, hipX, hipY, shX, shY, 13, bodyColor);
-          drawJoint(ctx, shX - 2, shY - 18, 10, bodyColor);
-
-          const stride1 = Math.sin(runPhase) * (isHiit ? 0.68 : 0.45);
-          const knee1X = hipX - Math.sin(stride1) * 28;
-          const knee1Y = hipY + Math.cos(stride1) * 28;
-          const foot1X = knee1X + Math.sin(stride1 - 0.35) * 28;
-          const foot1Y = Math.min(186, knee1Y + Math.cos(stride1 - 0.35) * 28);
-          drawLimb(ctx, hipX, hipY, knee1X, knee1Y, 9, activeColor, true);
-          drawLimb(ctx, knee1X, knee1Y, foot1X, foot1Y, 8, activeColor, true);
-
-          const stride2 = Math.sin(runPhase + Math.PI) * (isHiit ? 0.68 : 0.45);
-          const knee2X = hipX - Math.sin(stride2) * 28;
-          const knee2Y = hipY + Math.cos(stride2) * 28;
-          const foot2X = knee2X + Math.sin(stride2 - 0.35) * 28;
-          const foot2Y = Math.min(186, knee2Y + Math.cos(stride2 - 0.35) * 28);
-          drawLimb(ctx, hipX, hipY, knee2X, knee2Y, 8, '#94a3b8');
-          drawLimb(ctx, knee2X, knee2Y, foot2X, foot2Y, 7, '#94a3b8');
-
-          const armSwing = Math.sin(runPhase + Math.PI) * 16;
-          drawLimb(ctx, shX, shY + 4, shX + armSwing, shY + 24, 6, activeColor);
-          drawLimb(ctx, shX + armSwing, shY + 24, shX + armSwing - 14, shY + 14, 6, activeColor);
+          const incline = exId === 'ex_treadmill_incline_walk' ? -0.14 : 0;
+          ctx.save(); ctx.translate(180, floorY - 12); ctx.rotate(incline);
+          drawLine(ctx, -110, 0, 110, 0, '#94a3b8', 7); drawLine(ctx, 92, 0, 104, -82, '#64748b', 5); drawLine(ctx, 84, -84, 116, -84, '#38bdf8', 5);
+          const stride = Math.sin(t * (exId === 'ex_treadmill_hiit' ? 11 : 6.5));
+          const bob = Math.abs(Math.cos(t * (exId === 'ex_treadmill_hiit' ? 11 : 6.5))) * 6;
+          const hipX = -10, hipY = -88 - bob, shX = -4, shY = -132 - bob;
+          drawJoint(ctx, shX + 4, shY - 16, 11, bodyCol); drawLine(ctx, hipX, hipY, shX, shY, accent, 7);
+          drawLine(ctx, hipX, hipY, hipX + stride * 28, -44, bodyCol, 6); drawLine(ctx, hipX + stride * 28, -44, hipX + stride * 34, 0, bodyCol, 5);
+          drawLine(ctx, hipX, hipY, hipX - stride * 28, -44, secondary, 6); drawLine(ctx, hipX - stride * 28, -44, hipX - stride * 22, 0, secondary, 5);
+          drawLine(ctx, shX, shY, shX - stride * 24, shY + 28, bodyCol, 5);
+          ctx.restore();
           break;
         }
         default: {
-          drawLimb(ctx, 180, 74, 180, 144, 14, activeColor, true);
-          drawJoint(ctx, 180, 52, 11, bodyColor);
+          const shX = 180, shY = 82, hipX = 180, hipY = 138;
+          drawJoint(ctx, shX, shY - 18, 12, bodyCol); drawLine(ctx, shX, shY, hipX, hipY, secondary, 7);
+          drawLine(ctx, hipX, hipY, 168, 170, bodyCol, 6); drawLine(ctx, 168, 170, 172, floorY, bodyCol, 6);
+          drawLine(ctx, hipX, hipY, 192, 170, bodyCol, 6); drawLine(ctx, 192, 170, 188, floorY, bodyCol, 6);
+          const handX = shX - 24 - p * 18, handY = shY + 24 - p * 36;
+          drawLine(ctx, shX, shY, handX, handY, accent, 5);
+          drawDumbbell(ctx, handX, handY, -0.3 + p * 0.4, accent);
+          break;
         }
       }
     }
 
-    // --- KHỞI TẠO ---
-    if (isDesktopViewport()) applySidebarState(localStorage.getItem('healthtrack_sidebar_hidden') === '1');
-    const restoredSlot = restoreAuthSession();
-
-    if (restoredSlot === 'owner') {
-      githubConfig = JSON.parse(localStorage.getItem(OWNER_GH_KEY) || 'null');
-      const ownerDb = JSON.parse(localStorage.getItem(OWNER_DB_KEY) || 'null');
-      if (ownerDb) appDatabase = { ...appDatabase, ...ownerDb };
-      if (!appDatabase.patientProfile) appDatabase.patientProfile = JSON.parse(JSON.stringify(DEFAULT_OWNER_PROFILE));
-      if (!appDatabase.patientProfile.targets) appDatabase.patientProfile.targets = { ...DEFAULT_OWNER_PROFILE.targets };
-      closeAuthLoginModal();
-      updateCurrentUserUI();
-      loadDateState(currentDate);
-      renderQuickPills();
-      updateCustomFoodBadge();
-      updateHistoryBadge();
-      if (githubConfig?.owner && githubConfig?.repo && githubConfig?.token) {
-        updateGithubStatusUI('synced', `GitHub: ${githubConfig.owner}/${githubConfig.repo}`);
-        pullFromGithub(false);
-        startPeriodicGithubSync(20000);
+    // =========================================================================
+    // INITIALIZATION BOOTSTRAP
+    // =========================================================================
+    (async function initApp() {
+      const savedSlot = restoreAuthSession();
+      if (savedSlot === 'guest') {
+        githubConfig = null;
+        const gDb = JSON.parse(localStorage.getItem(GUEST_DB_KEY) || 'null');
+        if (gDb) appDatabase = gDb;
+        updateCurrentUserUI();
+        updateGithubStatusUI('offline', 'Chế độ cục bộ (Không đồng bộ GitHub)');
+      } else if (savedSlot === 'owner') {
+        activeUserSlot = 'owner';
+        githubConfig = JSON.parse(localStorage.getItem(OWNER_GH_KEY) || 'null');
+        const oDb = JSON.parse(localStorage.getItem(OWNER_DB_KEY) || 'null');
+        if (oDb) appDatabase = { ...appDatabase, ...oDb };
+        updateCurrentUserUI();
+        if (githubConfig?.owner && githubConfig?.repo && githubConfig?.token) {
+          updateGithubStatusUI('synced', `GitHub: ${githubConfig.owner}/${githubConfig.repo}`);
+          await pullFromGithub(false);
+          startPeriodicGithubSync(20000);
+        } else {
+          updateGithubStatusUI('offline', 'Chưa kết nối GitHub');
+        }
       } else {
-        updateGithubStatusUI('offline', 'Chưa kết nối GitHub');
+        githubConfig = JSON.parse(localStorage.getItem(OWNER_GH_KEY) || 'null');
+        updateCurrentUserUI();
+        if (githubConfig?.owner && githubConfig?.repo && githubConfig?.token) {
+          updateGithubStatusUI('synced', `GitHub: ${githubConfig.owner}/${githubConfig.repo}`);
+          await pullFromGithub(false);
+          startPeriodicGithubSync(20000);
+        } else {
+          updateGithubStatusUI('offline', 'Chưa kết nối GitHub');
+        }
       }
-    } else if (restoredSlot === 'guest') {
-      githubConfig = null;
-      currentFileSha = null;
-      const guestDb = JSON.parse(localStorage.getItem(GUEST_DB_KEY) || 'null');
-      if (guestDb) appDatabase = guestDb;
-      closeAuthLoginModal();
-      updateCurrentUserUI();
-      loadDateState(currentDate);
-      renderQuickPills();
-      updateCustomFoodBadge();
-      updateHistoryBadge();
-      updateGithubStatusUI('offline', 'Chế độ cục bộ (Không đồng bộ GitHub)');
-    } else {
-      githubConfig = JSON.parse(localStorage.getItem(OWNER_GH_KEY) || 'null');
-      updateCurrentUserUI();
-      loadDateState(currentDate);
-      renderQuickPills();
-      updateCustomFoodBadge();
-      updateHistoryBadge();
-      openAuthLoginModal('owner');
-    }
+
+      refreshAllViews();
+      applySidebarState(isDesktopViewport() ? localStorage.getItem('healthtrack_sidebar_hidden') === '1' : true);
+
+      if (!savedSlot) {
+        openAuthLoginModal('owner');
+      }
+    })();
   </script>
 </body>
 </html>
