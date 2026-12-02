@@ -2751,7 +2751,7 @@
       }
 
       if (renderScope === 'all') refreshAllViews();
-      else refreshActiveView();
+      else if (renderScope !== 'none') refreshActiveView();
 
       if (githubConfig && activeUserSlot !== 'guest') {
         hasPendingSync = true;
@@ -2845,7 +2845,10 @@
           localStorage.setItem(OWNER_DB_KEY, JSON.stringify(appDatabase));
         }
         updateCurrentUserUI();
-        refreshAllViews();
+        const isEditingWorkoutInput = activeTabId === 'tab-workout' && document.activeElement && document.activeElement.tagName === 'INPUT';
+        if (!isEditingWorkoutInput) {
+          refreshAllViews();
+        }
         updateGithubStatusUI('synced', `GitHub Synced (${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`);
         if (notify) showToast("Đã tải dữ liệu mới nhất từ GitHub!");
       } catch (err) {
@@ -3720,7 +3723,7 @@
         const savedExLog = wLog.exerciseLogs[exId] || { sets: [] };
         const setsRows = Array.from({ length: ex.sets }, (_, sIdx) => {
           const sVal = savedExLog.sets[sIdx] || { weight: '', reps: '' };
-          return `<div class="flex items-center gap-1.5 bg-slate-50/90 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200/80"><span class="text-[10px] font-extrabold text-slate-400 w-10 text-center">Hiệp ${sIdx + 1}</span><input type="text" value="${escHtml(sVal.weight)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : (ex.isCardio ? 'Tốc độ/Dốc' : 'Mức tạ (kg)')}" class="w-24 sm:w-28 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500"><span class="text-slate-300 text-xs">×</span><input type="text" value="${escHtml(sVal.reps)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${ex.isCardio ? 'Thời gian' : 'Số reps'}" class="w-20 sm:w-24 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500 text-center"></div>`;
+          return `<div class="flex items-center gap-1.5 bg-slate-50/90 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200/80"><span class="text-[10px] font-extrabold text-slate-400 w-10 text-center">Hiệp ${sIdx + 1}</span><input type="text" value="${escHtml(sVal.weight)}" oninput="updateExerciseSetLog('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : (ex.isCardio ? 'Tốc độ/Dốc' : 'Mức tạ (kg)')}" class="w-24 sm:w-28 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500"><span class="text-slate-300 text-xs">×</span><input type="text" value="${escHtml(sVal.reps)}" oninput="updateExerciseSetLog('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${ex.isCardio ? 'Thời gian' : 'Số reps'}" class="w-20 sm:w-24 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500 text-center"></div>`;
         }).join('');
 
         return `
@@ -3756,7 +3759,7 @@
       if (!wLog.exerciseLogs[exId]) wLog.exerciseLogs[exId] = { sets: [] };
       if (!wLog.exerciseLogs[exId].sets[setIdx]) wLog.exerciseLogs[exId].sets[setIdx] = { weight: '', reps: '' };
       wLog.exerciseLogs[exId].sets[setIdx][field] = value;
-      saveDatabase();
+      saveDatabase('none');
     }
 
     function toggleExerciseDone(exId) {
