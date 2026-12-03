@@ -1830,6 +1830,97 @@
     </div>
   </div>
 
+
+  <!-- MODAL 5: BỘ TÍNH TẠ LẮP GHÉP & GHI NHỚ CÔNG THỨC (PLATE BUILDER) -->
+  <div id="plateBuilderModal" onclick="if(event.target===this) closePlateBuilderModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 text-slate-100 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-700/90 fade-in my-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-lime-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">Tạ Lắp Ghép</span>
+            <span id="pbTargetBadge" class="text-[11px] text-lime-300 font-bold">Hiệp 1</span>
+          </div>
+          <h3 id="pbExerciseTitle" class="font-extrabold text-white text-sm sm:text-base mt-1 leading-snug">Tên bài tập</h3>
+        </div>
+        <button onclick="closePlateBuilderModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-lg font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Khung nhắc công thức buổi trước (nếu có) -->
+      <div id="pbLastSessionBanner" class="hidden mt-3 p-3 rounded-2xl bg-sky-950/70 border border-sky-500/40 flex items-center justify-between gap-2 text-xs">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase font-extrabold text-sky-300"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Công thức buổi gần nhất (<span id="pbLastDateText">--</span>)</div>
+          <div id="pbLastRecipeText" class="font-bold text-white truncate mt-0.5">--</div>
+        </div>
+        <button type="button" onclick="loadLastPlateRecipeIntoBuilder()" class="px-2.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer transition">
+          Nạp lại
+        </button>
+      </div>
+
+      <!-- Tổng trọng lượng trực quan -->
+      <div class="mt-3.5 p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 text-center">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Tổng trọng lượng thực tế</div>
+        <div class="flex items-baseline justify-center gap-1.5 mt-1">
+          <span id="pbTotalWeightDisplay" class="text-3xl sm:text-4xl font-black text-lime-400 font-mono-code">0</span>
+          <span class="text-sm font-extrabold text-slate-300">kg</span>
+        </div>
+        <div id="pbFormulaSummary" class="text-[11px] text-amber-300 font-semibold mt-1.5 min-h-[16px]">Chưa lắp bánh tạ</div>
+      </div>
+
+      <!-- Bước 1: Chọn kiểu thanh đòn / tay cầm -->
+      <div class="mt-4 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-300 uppercase text-[11px]">1. Kiểu lắp & Trọng lượng đòn/tay cầm:</span>
+          <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+            <button type="button" onclick="setPlateBuilderMode('double')" id="pbModeDouble" class="px-2.5 py-1 rounded-lg bg-lime-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">2 Bên (Đòn / Tạ đơn)</button>
+            <button type="button" onclick="setPlateBuilderMode('single')" id="pbModeSingle" class="px-2.5 py-1 rounded-lg text-slate-300 font-bold text-[10px] cursor-pointer">1 Cụm (Đá chân / Kẹp)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="setPlateBarWeight(0)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">0kg (Không đòn)</button>
+          <button type="button" onclick="setPlateBarWeight(1.5)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">1.5kg (Tay đơn)</button>
+          <button type="button" onclick="setPlateBarWeight(2)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">2kg (Tay đơn)</button>
+          <button type="button" onclick="setPlateBarWeight(8)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">8kg (Đòn ngắn)</button>
+          <button type="button" onclick="setPlateBarWeight(10)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">10kg (Đòn)</button>
+          <button type="button" onclick="setPlateBarWeight(15)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">15kg (Đòn)</button>
+          <button type="button" onclick="setPlateBarWeight(20)" class="pb-bar-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold cursor-pointer">20kg (Olympic)</button>
+          <div class="flex items-center gap-1 ml-auto">
+            <span class="text-[10px] text-slate-400">Khác:</span>
+            <input type="number" step="0.5" min="0" max="50" id="pbCustomBarInput" oninput="setPlateBarWeight(parseFloat(this.value)||0, true)" class="w-16 px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white font-bold text-center text-xs">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bước 2: Chọn số lượng từng bánh tạ (tính trên 1 bên) -->
+      <div class="mt-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-300 uppercase text-[11px]">2. Số lượng bánh tạ (<span id="pbSideHintText" class="text-lime-400">tính trên MỖI BÊN</span>):</span>
+          <button type="button" onclick="resetPlateCounts()" class="text-[11px] text-rose-400 hover:text-rose-300 font-bold cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Tháo hết tạ</button>
+        </div>
+        <div id="pbPlatesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Bước 3: Số Reps & Phạm vi áp dụng -->
+      <div class="mt-4 p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <label class="font-bold text-slate-300">Số Reps / Hiệp:</label>
+          <input type="text" id="pbRepsInput" placeholder="VD: 10" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-600 text-white font-extrabold text-center focus:outline-none focus:border-lime-400">
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="pbApplyAllSets" checked class="w-4 h-4 accent-lime-400 rounded">
+          <span class="font-bold text-lime-300">Áp dụng cho tất cả các hiệp</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 mt-5 pt-3 border-t border-slate-800">
+        <button type="button" onclick="closePlateBuilderModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">Hủy</button>
+        <button type="button" onclick="confirmPlateBuilderSelection()" class="px-5 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-black shadow-lg shadow-lime-500/20 flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-check"></i> Lưu Mức Tạ & Công Thức
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // HEALTHTRACK PRO ENGINE v6.2
@@ -2007,6 +2098,7 @@
       customFoods: [],
       editedDefaultFoods: {},
       deletedDefaultIds: [],
+      exercisePlateMemory: {},
       history: {}
     };
 
@@ -3605,6 +3697,314 @@
       if ($('wkDarkText')) $('wkDarkText').textContent = isDark ? 'Chế độ sáng' : 'Chế độ đêm';
     }
 
+    // =========================================================================
+    // MODULAR PLATE CALCULATOR & PER-EXERCISE LAST-RECIPE MEMORY ENGINE
+    // =========================================================================
+    const PLATE_DENOMINATIONS = [0.5, 1, 1.25, 2, 2.5, 5, 10];
+    let pbState = {
+      exId: null,
+      setIdx: 0,
+      mode: 'double', // 'double' (2 sides: barbell/dumbbell) | 'single' (1 stack: leg ext/curl/weighted pullup)
+      barWeight: 10,
+      plates: {}, // e.g. { "2.5": 2, "0.5": 1 } -> per side!
+      lastRecipe: null
+    };
+
+    function getSavedExercisePresets() {
+      if (!appDatabase.exercisePlateMemory || typeof appDatabase.exercisePlateMemory !== 'object') {
+        appDatabase.exercisePlateMemory = {};
+      }
+      return appDatabase.exercisePlateMemory;
+    }
+
+    function formatPlateRecipeText(cfg) {
+      if (!cfg) return '';
+      const mode = cfg.mode || 'double';
+      const bar = Number(cfg.barWeight) || 0;
+      const plates = cfg.plates || {};
+      const parts = [];
+      if (bar > 0) parts.push(`Đòn/Tay ${bar}kg`);
+      const sortedWeights = Object.keys(plates).map(Number).filter(w => plates[w] > 0).sort((a, b) => b - a);
+      sortedWeights.forEach(w => {
+        const cnt = plates[w];
+        parts.push(`${cnt}×${w}kg`);
+      });
+      if (!parts.length) return '0 kg (Không tạ)';
+      const suffix = sortedWeights.length > 0 ? (mode === 'double' ? ' /bên' : '') : '';
+      return parts.join(' + ') + suffix;
+    }
+
+    function computePlateTotalWeight(cfg) {
+      if (!cfg) return 0;
+      const bar = Number(cfg.barWeight) || 0;
+      const mult = cfg.mode === 'single' ? 1 : 2;
+      const plates = cfg.plates || {};
+      let platesSum = 0;
+      Object.keys(plates).forEach(w => {
+        platesSum += (Number(w) || 0) * (Number(plates[w]) || 0) * mult;
+      });
+      return round1(bar + platesSum);
+    }
+
+    function getLatestRecipeForExercise(exId) {
+      // 1. Check dedicated persistent memory first
+      const mem = getSavedExercisePresets()[exId];
+      if (mem && mem.plateConfig) return mem;
+
+      // 2. Fallback: scan history from newest to oldest
+      const history = appDatabase.history || {};
+      const dates = Object.keys(history).sort((a, b) => b.localeCompare(a));
+      for (const d of dates) {
+        const log = history[d]?.workout?.exerciseLogs?.[exId];
+        if (!log) continue;
+        if (log.plateConfig) {
+          return { dateKey: d, plateConfig: log.plateConfig, totalWeight: computePlateTotalWeight(log.plateConfig), sets: log.sets || [] };
+        }
+        if (Array.isArray(log.sets)) {
+          const validSet = log.sets.find(s => s && (s.plateConfig || (s.weight && s.weight.trim() !== '')));
+          if (validSet) {
+            return {
+              dateKey: d,
+              plateConfig: validSet.plateConfig || null,
+              weightText: validSet.weight || '',
+              repsText: validSet.reps || '',
+              sets: log.sets
+            };
+          }
+        }
+      }
+      return null;
+    }
+
+    function getDefaultPlateConfigForExercise(ex) {
+      if (!ex) return { mode: 'double', barWeight: 10, plates: {} };
+      if (ex.tool === 'Tạ đòn') return { mode: 'double', barWeight: 10, plates: {} };
+      if (ex.tool === 'Tạ đơn') return { mode: 'double', barWeight: 2, plates: {} };
+      if (ex.tool === 'Ghế đa năng') {
+        if (ex.id === 'ex_leg_ext' || ex.id === 'ex_leg_curl') return { mode: 'single', barWeight: 0, plates: {} };
+        if (ex.id === 'ex_hip_thrust') return { mode: 'double', barWeight: 10, plates: {} };
+        return { mode: 'double', barWeight: 2, plates: {} };
+      }
+      return { mode: 'single', barWeight: 0, plates: {} };
+    }
+
+    function openPlateBuilderModal(exId, setIdx = 0, autoLoadLast = false) {
+      const ex = getExerciseById(exId);
+      if (!ex) return;
+      pbState.exId = exId;
+      pbState.setIdx = setIdx;
+
+      const wLog = ensureWorkoutRecord(currentDate);
+      const curSet = wLog.exerciseLogs[exId]?.sets?.[setIdx] || {};
+      const latestMem = getLatestRecipeForExercise(exId);
+      pbState.lastRecipe = latestMem;
+
+      // Determine initial config
+      let initCfg = null;
+      if (autoLoadLast && latestMem?.plateConfig) {
+        initCfg = JSON.parse(JSON.stringify(latestMem.plateConfig));
+      } else if (curSet.plateConfig) {
+        initCfg = JSON.parse(JSON.stringify(curSet.plateConfig));
+      } else if (wLog.exerciseLogs[exId]?.plateConfig) {
+        initCfg = JSON.parse(JSON.stringify(wLog.exerciseLogs[exId].plateConfig));
+      } else if (latestMem?.plateConfig) {
+        initCfg = JSON.parse(JSON.stringify(latestMem.plateConfig));
+      } else {
+        initCfg = getDefaultPlateConfigForExercise(ex);
+      }
+
+      pbState.mode = initCfg.mode || 'double';
+      pbState.barWeight = Number(initCfg.barWeight) || 0;
+      pbState.plates = { ...(initCfg.plates || {}) };
+
+      if ($('pbExerciseTitle')) $('pbExerciseTitle').textContent = ex.name;
+      if ($('pbTargetBadge')) $('pbTargetBadge').textContent = `Hiệp ${setIdx + 1} / ${ex.sets}`;
+
+      // Show last session banner if exists
+      const banner = $('pbLastSessionBanner');
+      if (banner) {
+        if (latestMem && latestMem.plateConfig) {
+          const totalW = computePlateTotalWeight(latestMem.plateConfig);
+          const recipeStr = formatPlateRecipeText(latestMem.plateConfig);
+          if ($('pbLastDateText')) $('pbLastDateText').textContent = latestMem.dateKey ? formatDisplayDate(latestMem.dateKey) : 'Gần nhất';
+          if ($('pbLastRecipeText')) $('pbLastRecipeText').textContent = `${totalW} kg (${recipeStr})`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      const defaultReps = curSet.reps || (latestMem?.sets?.[setIdx]?.reps) || (latestMem?.repsText) || String(ex.reps).split('–')[0].replace(/[^\d]/g, '') || '10';
+      if ($('pbRepsInput')) $('pbRepsInput').value = defaultReps;
+      if ($('pbApplyAllSets')) $('pbApplyAllSets').checked = (setIdx === 0);
+
+      renderPlateBuilderUI();
+      $('plateBuilderModal')?.classList.remove('hidden');
+    }
+
+    function closePlateBuilderModal() {
+      $('plateBuilderModal')?.classList.add('hidden');
+    }
+
+    function loadLastPlateRecipeIntoBuilder() {
+      if (!pbState.lastRecipe?.plateConfig) return;
+      const cfg = JSON.parse(JSON.stringify(pbState.lastRecipe.plateConfig));
+      pbState.mode = cfg.mode || 'double';
+      pbState.barWeight = Number(cfg.barWeight) || 0;
+      pbState.plates = { ...(cfg.plates || {}) };
+      renderPlateBuilderUI();
+      showToast("Đã nạp công thức bánh tạ từ buổi trước!");
+    }
+
+    function setPlateBuilderMode(mode) {
+      pbState.mode = mode;
+      renderPlateBuilderUI();
+    }
+
+    function setPlateBarWeight(w, fromInput = false) {
+      pbState.barWeight = Math.max(0, round1(w));
+      renderPlateBuilderUI(fromInput);
+    }
+
+    function changePlateCount(plateWeight, delta) {
+      const key = String(plateWeight);
+      const cur = Number(pbState.plates[key]) || 0;
+      const next = Math.max(0, Math.min(20, cur + delta));
+      if (next === 0) delete pbState.plates[key];
+      else pbState.plates[key] = next;
+      renderPlateBuilderUI();
+    }
+
+    function resetPlateCounts() {
+      pbState.plates = {};
+      renderPlateBuilderUI();
+    }
+
+    function renderPlateBuilderUI(skipInputUpdate = false) {
+      const isDouble = pbState.mode === 'double';
+      if ($('pbModeDouble')) {
+        $('pbModeDouble').className = isDouble
+          ? "px-2.5 py-1 rounded-lg bg-lime-400 text-slate-950 font-extrabold text-[10px] cursor-pointer"
+          : "px-2.5 py-1 rounded-lg text-slate-300 font-bold text-[10px] cursor-pointer";
+      }
+      if ($('pbModeSingle')) {
+        $('pbModeSingle').className = !isDouble
+          ? "px-2.5 py-1 rounded-lg bg-lime-400 text-slate-950 font-extrabold text-[10px] cursor-pointer"
+          : "px-2.5 py-1 rounded-lg text-slate-300 font-bold text-[10px] cursor-pointer";
+      }
+      if ($('pbSideHintText')) {
+        $('pbSideHintText').textContent = isDouble ? "tính trên MỖI BÊN (hệ thống tự ×2)" : "tính TỔNG số bánh lắp vào";
+      }
+
+      document.querySelectorAll('.pb-bar-btn').forEach(btn => {
+        const val = parseFloat(btn.textContent);
+        const active = val === pbState.barWeight;
+        btn.className = `pb-bar-btn px-2.5 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition ${
+          active ? 'bg-lime-400 text-slate-950 border-lime-300 font-extrabold' : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+        }`;
+      });
+      if (!skipInputUpdate && $('pbCustomBarInput')) {
+        $('pbCustomBarInput').value = pbState.barWeight;
+      }
+
+      const grid = $('pbPlatesGrid');
+      if (grid) {
+        grid.innerHTML = PLATE_DENOMINATIONS.map(w => {
+          const cnt = Number(pbState.plates[String(w)]) || 0;
+          const totalThisPlate = round1(w * cnt * (isDouble ? 2 : 1));
+          return `
+            <div class="p-2.5 rounded-2xl border transition flex items-center justify-between ${cnt > 0 ? 'bg-lime-500/15 border-lime-400/60' : 'bg-slate-800/80 border-slate-700/80'}">
+              <div>
+                <div class="font-black text-sm ${cnt > 0 ? 'text-lime-300' : 'text-white'}">${w} kg</div>
+                <div class="text-[10px] text-slate-400">${cnt > 0 ? (isDouble ? `${cnt} bánh/bên = +${totalThisPlate}kg` : `${cnt} bánh = +${totalThisPlate}kg`) : '0 bánh'}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changePlateCount(${w}, -1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-black flex items-center justify-center cursor-pointer">-</button>
+                <span class="w-5 text-center font-mono-code font-extrabold text-sm ${cnt > 0 ? 'text-lime-400' : 'text-slate-400'}">${cnt}</span>
+                <button type="button" onclick="changePlateCount(${w}, 1)" class="w-7 h-7 rounded-lg bg-lime-400 hover:bg-lime-300 text-slate-950 font-black flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const cfg = { mode: pbState.mode, barWeight: pbState.barWeight, plates: pbState.plates };
+      const total = computePlateTotalWeight(cfg);
+      if ($('pbTotalWeightDisplay')) $('pbTotalWeightDisplay').textContent = total;
+      if ($('pbFormulaSummary')) $('pbFormulaSummary').textContent = formatPlateRecipeText(cfg);
+    }
+
+    function confirmPlateBuilderSelection() {
+      const ex = getExerciseById(pbState.exId);
+      if (!ex) return;
+      const cfg = {
+        mode: pbState.mode,
+        barWeight: pbState.barWeight,
+        plates: JSON.parse(JSON.stringify(pbState.plates))
+      };
+      const totalWeight = computePlateTotalWeight(cfg);
+      const recipeText = formatPlateRecipeText(cfg);
+      const weightDisplay = `${totalWeight} kg`;
+      const repsVal = ($('pbRepsInput')?.value || '').trim();
+      const applyAll = !!$('pbApplyAllSets')?.checked;
+
+      const wLog = ensureWorkoutRecord(currentDate);
+      if (!wLog.exerciseLogs[ex.id]) wLog.exerciseLogs[ex.id] = { sets: [] };
+      wLog.exerciseLogs[ex.id].plateConfig = cfg;
+
+      for (let i = 0; i < ex.sets; i++) {
+        if (!wLog.exerciseLogs[ex.id].sets[i]) {
+          wLog.exerciseLogs[ex.id].sets[i] = { weight: '', reps: '' };
+        }
+        if (applyAll || i === pbState.setIdx) {
+          wLog.exerciseLogs[ex.id].sets[i].weight = weightDisplay;
+          wLog.exerciseLogs[ex.id].sets[i].plateConfig = JSON.parse(JSON.stringify(cfg));
+          if (repsVal) wLog.exerciseLogs[ex.id].sets[i].reps = repsVal;
+        }
+      }
+
+      // Save permanently into per-exercise memory so next week after unmounting plates, user remembers!
+      const presets = getSavedExercisePresets();
+      presets[ex.id] = {
+        dateKey: currentDate,
+        totalWeight,
+        weightDisplay,
+        recipeText,
+        plateConfig: cfg,
+        reps: repsVal || (wLog.exerciseLogs[ex.id].sets[0]?.reps || '')
+      };
+
+      saveDatabase('all');
+      closePlateBuilderModal();
+      showToast(`Đã lưu ${weightDisplay} (${recipeText}) cho "${ex.name}"!`);
+    }
+
+    function applyLastRecipeDirectly(exId) {
+      const ex = getExerciseById(exId);
+      const latest = getLatestRecipeForExercise(exId);
+      if (!ex || !latest) return showToast("Chưa có dữ liệu công thức buổi trước!", "warn");
+
+      const wLog = ensureWorkoutRecord(currentDate);
+      if (!wLog.exerciseLogs[exId]) wLog.exerciseLogs[exId] = { sets: [] };
+
+      const cfg = latest.plateConfig ? JSON.parse(JSON.stringify(latest.plateConfig)) : null;
+      const wText = cfg ? `${computePlateTotalWeight(cfg)} kg` : (latest.weightDisplay || latest.weightText || '');
+      const rText = latest.reps || latest.repsText || (latest.sets?.[0]?.reps || '');
+
+      if (cfg) wLog.exerciseLogs[exId].plateConfig = cfg;
+
+      for (let i = 0; i < ex.sets; i++) {
+        const prevSet = latest.sets?.[i];
+        wLog.exerciseLogs[exId].sets[i] = {
+          weight: prevSet?.weight || wText,
+          reps: prevSet?.reps || rText,
+          ...(cfg ? { plateConfig: JSON.parse(JSON.stringify(prevSet?.plateConfig || cfg)) } : {})
+        };
+      }
+
+      saveDatabase('all');
+      showToast(`Đã nạp lại mức tạ buổi trước (${wText})!`);
+    }
+
     function ensureWorkoutRecord(dateStr) {
       const rec = ensureDayRecord(dateStr);
       const dow = selectedWorkoutDow !== null ? selectedWorkoutDow : getDayOfWeekFromISO(dateStr);
@@ -3646,8 +4046,13 @@
         const w = history[dateKey]?.workout;
         const log = w?.exerciseLogs?.[exId];
         if (!log || !Array.isArray(log.sets)) return;
-        const formattedSets = log.sets.map((s, i) => ({ setNum: i + 1, weight: (s.weight || '').trim(), reps: (s.reps || '').trim() })).filter(s => s.weight || s.reps);
-        if (formattedSets.length) out.push({ dateKey, sets: formattedSets });
+        const formattedSets = log.sets.map((s, i) => ({
+          setNum: i + 1,
+          weight: (s.weight || '').trim(),
+          reps: (s.reps || '').trim(),
+          recipe: s.plateConfig ? formatPlateRecipeText(s.plateConfig) : ''
+        })).filter(s => s.weight || s.reps);
+        if (formattedSets.length) out.push({ dateKey, sets: formattedSets, recipe: log.plateConfig ? formatPlateRecipeText(log.plateConfig) : '' });
       });
       return out;
     }
@@ -3718,9 +4123,49 @@
         if (!ex) return '';
         const isDone = wLog.completedIds.includes(exId);
         const savedExLog = wLog.exerciseLogs[exId] || { sets: [] };
+        const supportsPlates = (!ex.isBodyweight || ex.allowExtraWeight) && !ex.isCardio;
+
+        // Check persistent last-session recipe for this exercise
+        const latestRecipe = supportsPlates ? getLatestRecipeForExercise(exId) : null;
+        let lastRecipeBannerHtml = '';
+        if (supportsPlates && latestRecipe) {
+          const rText = latestRecipe.plateConfig
+            ? `${computePlateTotalWeight(latestRecipe.plateConfig)} kg (${formatPlateRecipeText(latestRecipe.plateConfig)})`
+            : `${latestRecipe.weightDisplay || latestRecipe.weightText || 'Chưa rõ'}`;
+          const dLabel = latestRecipe.dateKey ? formatDisplayDate(latestRecipe.dateKey) : 'Gần nhất';
+          lastRecipeBannerHtml = `
+            <div class="mt-2 p-2.5 rounded-xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-1.5 text-sky-900 dark:text-sky-200">
+                <i class="fa-solid fa-clock-rotate-left text-sky-600"></i>
+                <span>Công thức lần trước (<b>${dLabel}</b>): <strong class="text-blue-700 dark:text-lime-300">${escHtml(rText)}</strong></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="applyLastRecipeDirectly('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-[10px] cursor-pointer transition">
+                  <i class="fa-solid fa-bolt mr-0.5"></i> Lắp y chang
+                </button>
+                <button type="button" onclick="openPlateBuilderModal('${ex.id}', 0, true)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-lime-100 text-slate-800 border border-slate-300 font-extrabold text-[10px] cursor-pointer transition">
+                  <i class="fa-solid fa-sliders mr-0.5"></i> Tăng/Giảm bánh
+                </button>
+              </div>
+            </div>`;
+        }
+
         const setsRows = Array.from({ length: ex.sets }, (_, sIdx) => {
           const sVal = savedExLog.sets[sIdx] || { weight: '', reps: '' };
-          return `<div class="flex items-center gap-1.5 bg-slate-50/90 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200/80"><span class="text-[10px] font-extrabold text-slate-400 w-10 text-center">Hiệp ${sIdx + 1}</span><input type="text" value="${escHtml(sVal.weight)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : (ex.isCardio ? 'Tốc độ/Dốc' : 'Mức tạ (kg)')}" class="w-24 sm:w-28 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500"><span class="text-slate-300 text-xs">×</span><input type="text" value="${escHtml(sVal.reps)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${ex.isCardio ? 'Thời gian' : 'Số reps'}" class="w-20 sm:w-24 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500 text-center"></div>`;
+          const setRecipeHint = sVal.plateConfig ? formatPlateRecipeText(sVal.plateConfig) : '';
+          const weightControlHtml = supportsPlates
+            ? `<button type="button" onclick="openPlateBuilderModal('${ex.id}', ${sIdx}, false)" class="px-2.5 py-1 text-xs font-extrabold rounded-lg border transition cursor-pointer flex items-center gap-1.5 ${sVal.weight ? 'bg-lime-100/90 border-lime-400 text-slate-900' : 'bg-white border-slate-300 hover:border-lime-500 text-slate-700'}" title="${escHtml(setRecipeHint || 'Bấm để chọn bánh tạ lắp ghép')}">
+                <i class="fa-solid fa-weight-hanging text-lime-600 text-[10px]"></i>
+                <span>${escHtml(sVal.weight || 'Chọn bánh tạ')}</span>
+              </button>`
+            : `<input type="text" value="${escHtml(sVal.weight)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'weight', this.value)" placeholder="${ex.isCardio ? 'Tốc độ/Dốc' : 'Bodyweight'}" class="w-24 sm:w-28 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500">`;
+
+          return `<div class="flex items-center gap-1.5 bg-slate-50/90 dark:bg-slate-900/50 p-1.5 rounded-xl border border-slate-200/80">
+            <span class="text-[10px] font-extrabold text-slate-400 w-10 text-center">Hiệp ${sIdx + 1}</span>
+            ${weightControlHtml}
+            <span class="text-slate-300 text-xs">×</span>
+            <input type="text" value="${escHtml(sVal.reps)}" onchange="updateExerciseSetLog('${exId}', ${sIdx}, 'reps', this.value)" placeholder="${ex.isCardio ? 'Thời gian' : 'Số reps'}" class="w-16 sm:w-20 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:border-lime-500 text-center">
+          </div>`;
         }).join('');
 
         return `
@@ -3741,8 +4186,10 @@
                   ${ex.restSec > 0 ? `<button onclick="startRestTimer(${ex.restSec})" class="px-2.5 py-0.5 rounded-full bg-slate-900 hover:bg-lime-500 text-lime-400 hover:text-slate-950 font-bold transition cursor-pointer"><i class="fa-solid fa-stopwatch mr-1"></i>Nghỉ ${escHtml(ex.rest)}</button>` : ''}
                 </div>
                 <p class="wk-text-sub text-xs text-slate-500 leading-relaxed"><i class="fa-regular fa-lightbulb text-amber-500 mr-1"></i>${escHtml(ex.note)}</p>
+                ${lastRecipeBannerHtml}
               </div>
               <div class="flex lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0">
+                ${supportsPlates ? `<button type="button" onclick="openPlateBuilderModal('${ex.id}', 0, false)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-lime-400 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition"><i class="fa-solid fa-compact-disc"></i> Lắp bánh tạ</button>` : ''}
                 <button onclick="toggleExerciseDone('${ex.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer ${isDone ? 'bg-lime-500 text-slate-950 shadow-sm' : 'bg-slate-100 hover:bg-lime-100 text-slate-700'}"><i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-regular fa-circle'}"></i>${isDone ? 'Đã xong' : 'Hoàn thành'}</button>
               </div>
             </div>
@@ -3823,6 +4270,8 @@
       tbody.innerHTML = filteredEx.map(ex => {
         const sessions = getExerciseHistoryAcrossSessions(ex.id);
         const latest = sessions[0] || null;
+        const latestMem = getLatestRecipeForExercise(ex.id);
+        const recipeNote = latestMem?.plateConfig ? `<div class="text-[10px] text-blue-700 font-semibold mt-0.5"><i class="fa-solid fa-compact-disc mr-1"></i>${escHtml(formatPlateRecipeText(latestMem.plateConfig))}</div>` : '';
         const latestSummary = latest ? latest.sets.map(s => `H${s.setNum}: <b>${escHtml(s.weight || '—')}</b> × ${escHtml(s.reps || '—')}`).join(' • ') : `<span class="text-slate-400 italic">Chưa ghi mức tạ</span>`;
         const historyChips = sessions.length
           ? sessions.slice(0, 5).map(sess => {
@@ -3831,13 +4280,18 @@
             }).join('')
           : `<span class="text-slate-400 italic text-[11px]">Chưa có lịch sử buổi nào</span>`;
 
+        const supportsPlates = (!ex.isBodyweight || ex.allowExtraWeight) && !ex.isCardio;
+        const actionBtn = supportsPlates
+          ? `<button onclick="openPlateBuilderModal('${ex.id}', 0, false)" class="px-2.5 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">+ Lắp tạ</button>`
+          : `<button onclick="quickLogExerciseWeight('${ex.id}')" class="px-2.5 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">+ Ghi thông số</button>`;
+
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="p-3"><div class="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap"><span>${escHtml(ex.name)}</span><button type="button" onclick="openExerciseGifModal('${ex.id}')" class="btn-show-gif"><i class="fa-solid fa-play text-[8px]"></i> Show</button></div><div class="text-[10px] text-slate-400 mt-0.5">Chuẩn: ${ex.sets} hiệp × ${escHtml(ex.reps)}</div></td>
             <td class="p-3"><span class="px-2 py-0.5 rounded bg-lime-100 text-lime-800 font-bold text-[10px]">${escHtml(MUSCLE_CATALOG[ex.muscle]?.label || ex.muscle)}</span><div class="text-[10px] text-slate-500 mt-0.5">${escHtml(ex.tool)}</div></td>
-            <td class="p-3 text-[11px]">${latest ? `<div class="text-[10px] text-lime-700 font-bold mb-0.5">${formatDisplayDate(latest.dateKey)}</div>` : ''}${latestSummary}</td>
+            <td class="p-3 text-[11px]">${latest ? `<div class="text-[10px] text-lime-700 font-bold mb-0.5">${formatDisplayDate(latest.dateKey)}</div>` : ''}${latestSummary}${recipeNote}</td>
             <td class="p-3 max-w-xs">${historyChips}</td>
-            <td class="p-3 text-right whitespace-nowrap"><button onclick="quickLogExerciseWeight('${ex.id}')" class="px-2.5 py-1.5 rounded-xl bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">+ Ghi tạ</button></td>
+            <td class="p-3 text-right whitespace-nowrap">${actionBtn}</td>
           </tr>`;
       }).join('');
     }
@@ -3845,18 +4299,22 @@
     function quickLogExerciseWeight(exId) {
       const ex = getExerciseById(exId);
       if (!ex) return;
+      const supportsPlates = (!ex.isBodyweight || ex.allowExtraWeight) && !ex.isCardio;
+      if (supportsPlates) {
+        return openPlateBuilderModal(exId, 0, false);
+      }
       const wLog = ensureWorkoutRecord(currentDate);
       const prevSets = wLog.exerciseLogs[exId]?.sets || [];
-      const defaultW = prevSets[0]?.weight || (ex.isBodyweight && !ex.allowExtraWeight ? 'Bodyweight' : '2 x 2,5kg');
-      const defaultR = prevSets[0]?.reps || '10';
-      const weightInput = prompt(`Nhập mức tạ cho "${ex.name}" (ngày ${formatDisplayDate(currentDate)}):`, defaultW);
+      const defaultW = prevSets[0]?.weight || (ex.isCardio ? 'Dốc 8% • 5.5 km/h' : 'Bodyweight');
+      const defaultR = prevSets[0]?.reps || '15 phút';
+      const weightInput = prompt(`Nhập thông số cho "${ex.name}" (ngày ${formatDisplayDate(currentDate)}):`, defaultW);
       if (weightInput === null) return;
       const repsInput = prompt(`Nhập số reps / thời gian cho mỗi hiệp (${ex.sets} hiệp):`, defaultR);
       if (repsInput === null) return;
       wLog.exerciseLogs[exId] = { sets: Array.from({ length: ex.sets }, (_, idx) => ({ weight: weightInput.trim(), reps: (prevSets[idx]?.reps || repsInput).trim() })) };
       if (!wLog.completedIds.includes(exId)) wLog.completedIds.push(exId);
       saveDatabase('all');
-      showToast(`Đã cập nhật mức tạ "${ex.name}": ${weightInput} × ${repsInput}!`);
+      showToast(`Đã cập nhật "${ex.name}": ${weightInput} × ${repsInput}!`);
     }
 
     function startRestTimer(seconds) {
